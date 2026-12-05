@@ -182,7 +182,7 @@ function homePage(page) {
   const s = UI.core.home;
   const c = hi ? s.hi : s;
   const path = (p) => (hi ? L(p) : p);
-  const all = [...UI.services, ...UI.locations];
+  const all = [...UI.services, ...UI.servicesExtended, ...UI.locations];
   const lookup = Object.fromEntries(all.map((x) => [x.slug, x]));
 
   return `<main>
