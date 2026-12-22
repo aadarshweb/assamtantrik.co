@@ -16,6 +16,7 @@ const UI = require('./content/ui');
 const { RENDERERS, notFoundPage } = require('./content/render');
 
 const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const escAttr = (s) =>
@@ -345,6 +346,67 @@ function write(rel, content) {
   return Buffer.byteLength(content, 'utf8');
 }
 
+function copyToPublic() {
+  // Clean public directory
+  if (fs.existsSync(PUBLIC_DIR)) {
+    fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
+  }
+  fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+
+  // Files/directories to copy from root to public
+  const toCopy = [
+    // HTML files (including hi/)
+    { src: 'hi', dest: 'hi', isDir: true },
+    // Root HTML files
+    { src: '404.html', dest: '404.html', isDir: false },
+    { src: 'index.html', dest: 'index.html', isDir: false },
+    { src: 'about.html', dest: 'about.html', isDir: false },
+    { src: 'best-tantrik-mayong.html', dest: 'best-tantrik-mayong.html', isDir: false },
+    { src: 'black-magic-removal-kamakhya.html', dest: 'black-magic-removal-kamakhya.html', isDir: false },
+    { src: 'contact.html', dest: 'contact.html', isDir: false },
+    { src: 'disclaimer.html', dest: 'disclaimer.html', isDir: false },
+    { src: 'history-of-mayong-black-magic-assam.html', dest: 'history-of-mayong-black-magic-assam.html', isDir: false },
+    { src: 'husband-wife-dispute-mayong.html', dest: 'husband-wife-dispute-mayong.html', isDir: false },
+    { src: 'kundli-consultation.html', dest: 'kundli-consultation.html', isDir: false },
+    { src: 'love-problem-solution-kamakhya.html', dest: 'love-problem-solution-kamakhya.html', isDir: false },
+    { src: 'privacy-policy.html', dest: 'privacy-policy.html', isDir: false },
+    { src: 'real-tantrik-astrologer-assam.html', dest: 'real-tantrik-astrologer-assam.html', isDir: false },
+    { src: 'services.html', dest: 'services.html', isDir: false },
+    { src: 'tantrik-baba-guwahati.html', dest: 'tantrik-baba-guwahati.html', isDir: false },
+    { src: 'terms.html', dest: 'terms.html', isDir: false },
+    { src: 'vashikaran-specialist-mayong.html', dest: 'vashikaran-specialist-mayong.html', isDir: false },
+    { src: 'verify.html', dest: 'verify.html', isDir: false },
+    // Assets
+    { src: 'css', dest: 'css', isDir: true },
+    { src: 'js', dest: 'js', isDir: true },
+    { src: 'images/logo.png', dest: 'images/logo.png', isDir: false },
+    { src: 'images/og-cover.jpg', dest: 'images/og-cover.jpg', isDir: false },
+    // Favicons
+    { src: 'favicon.ico', dest: 'favicon.ico', isDir: false },
+    { src: 'favicon.png', dest: 'favicon.png', isDir: false },
+    { src: 'favicon-48.png', dest: 'favicon-48.png', isDir: false },
+    { src: 'favicon-192.png', dest: 'favicon-192.png', isDir: false },
+    // Config files
+    { src: 'manifest.json', dest: 'manifest.json', isDir: false },
+    { src: 'robots.txt', dest: 'robots.txt', isDir: false },
+    { src: 'sitemap.xml', dest: 'sitemap.xml', isDir: false },
+    { src: '_redirects', dest: '_redirects', isDir: false },
+    { src: '_headers', dest: '_headers', isDir: false },
+  ];
+
+  for (const item of toCopy) {
+    const srcPath = path.join(ROOT, item.src);
+    const destPath = path.join(PUBLIC_DIR, item.dest);
+    if (!fs.existsSync(srcPath)) continue;
+    if (item.isDir) {
+      fs.cpSync(srcPath, destPath, { recursive: true });
+    } else {
+      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
 function main() {
   const pages = UI.allPages();
   const indexable = UI.indexablePages();
@@ -380,6 +442,9 @@ function main() {
   console.log(`  total html       : ${(total / 1024).toFixed(1)} KB`);
   const big = written.filter(([, b]) => b > 90 * 1024);
   if (big.length) console.log(`  WARNING over 90KB: ${big.map(([n, b]) => `${n} ${(b / 1024).toFixed(0)}KB`).join(', ')}`);
+
+  copyToPublic();
+  console.log(`  public/ directory created with ${fs.readdirSync(PUBLIC_DIR).length} top-level entries`);
 }
 
 if (require.main === module) main();

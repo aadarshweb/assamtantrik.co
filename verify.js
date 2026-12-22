@@ -53,7 +53,7 @@ const noindexFiles = new Set(noindex.map((p) => norm(p.file + '.html')));
 const htmlFiles = [];
 (function walk(dir, base) {
   for (const f of fs.readdirSync(dir)) {
-    if (f === 'node_modules' || f === '.git' || f === '.kilo' || f === 'content' || f === 'graphify-out') continue;
+    if (f === 'node_modules' || f === '.git' || f === '.kilo' || f === 'content' || f === 'graphify-out' || f === 'public') continue;
     const full = path.join(dir, f);
     if (fs.statSync(full).isDirectory()) walk(full, path.join(base, f));
     else if (f.endsWith('.html')) htmlFiles.push(path.join(base, f));
@@ -62,7 +62,7 @@ const htmlFiles = [];
 
 // ---------------------------------------------------------------------------
 section('1. Support files');
-for (const f of ['robots.txt', 'sitemap.xml', 'manifest.json', '_redirects', 'css/style.css', 'js/script.js', 'functions/[[path]].js', '404.html', 'favicon.ico', 'favicon.png', 'favicon-48.png', 'favicon-192.png', 'images/logo.png', 'images/og-cover.jpg']) {
+for (const f of ['robots.txt', 'sitemap.xml', 'manifest.json', '_redirects', 'css/style.css', 'js/script.js', 'worker.js', '404.html', 'favicon.ico', 'favicon.png', 'favicon-48.png', 'favicon-192.png', 'images/logo.png', 'images/og-cover.jpg']) {
   if (exists(f)) ok(f);
   else fail('missing ' + f);
 }
@@ -442,14 +442,14 @@ if (!failures) ok('hreflang is reciprocal');
 }
 
 // Retired URLs with no replacement must answer 410, not an endless 404 or a
-// misleading redirect. Cloudflare _redirects cannot express 410, so the Pages
-// Function owns this list. Assert every retired clean + .html path is there
+// misleading redirect. Cloudflare _redirects cannot express 410, so the Worker
+// owns this list. Assert every retired clean + .html path is there
 // and that merged categories remain 301s, not 410s.
 {
-  const fn = read('functions/[[path]].js');
+  const fn = read('worker.js');
   const setBlock = (fn.match(/const GONE = new Set\(\[([\s\S]*?)\]\);/) || [])[1];
   if (!setBlock) {
-    fail('functions/[[path]].js: GONE set not found');
+    fail('worker.js: GONE set not found');
   } else {
     const entries = [...setBlock.matchAll(/'([^']+)'/g)].map((m) => m[1]);
     const retired = [
@@ -469,14 +469,14 @@ if (!failures) ok('hreflang is reciprocal');
     const got = new Set(entries);
     let bad = 0;
     for (const u of wanted) {
-      if (!got.has(u)) { bad++; fail('functions/[[path]].js: missing 410 entry ' + u); }
+      if (!got.has(u)) { bad++; fail('worker.js: missing 410 entry ' + u); }
     }
     for (const u of got) {
-      if (!wanted.has(u)) { bad++; fail('functions/[[path]].js: unexpected 410 entry ' + u); }
+      if (!wanted.has(u)) { bad++; fail('worker.js: unexpected 410 entry ' + u); }
     }
-    if (!/export async function onRequest/.test(fn)) fail('functions/[[path]].js: no onRequest export');
-    if (!/status:\s*410/.test(fn)) fail('functions/[[path]].js: response status is not 410');
-    if (!/X-Robots-Tag['"]\s*:\s*['"]noindex/.test(fn)) fail('functions/[[path]].js: missing X-Robots-Tag: noindex');
+    if (!/export default/.test(fn)) fail('worker.js: no default export');
+    if (!/status:\s*410/.test(fn)) fail('worker.js: response status is not 410');
+    if (!/X-Robots-Tag['"]\s*:\s*['"]noindex/.test(fn)) fail('worker.js: missing X-Robots-Tag: noindex');
     if (!bad) ok('410 handler covers all ' + got.size + ' retired URL forms and passes the rest through');
   }
 }
@@ -484,7 +484,7 @@ if (!failures) ok('hreflang is reciprocal');
 // ---------------------------------------------------------------------------
 section('7. Encoding: no BOM, no mojibake, no replacement chars');
 const MOJIBAKE = /[\u00C2\u00C3\u00E2][\u0080-\u00BF]|[\uFFFD]|â€|Ã¢/;
-for (const f of [...htmlFiles, 'css/style.css', 'js/script.js', 'functions/[[path]].js', 'sitemap.xml', 'robots.txt', 'manifest.json']) {
+for (const f of [...htmlFiles, 'css/style.css', 'js/script.js', 'worker.js', 'sitemap.xml', 'robots.txt', 'manifest.json']) {
   const buf = fs.readFileSync(path.join(ROOT, f));
   if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) fail(f + ': has a UTF-8 BOM');
   const text = buf.toString('utf8');

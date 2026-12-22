@@ -1,10 +1,5 @@
-// Cloudflare Pages Function: permanent removal for retired URLs.
-//
-// Cloudflare's _redirects file cannot return a 410 status. The pages folded into
-// /services still 301 (see _redirects). The paths below were withdrawn with no
-// replacement, so they answer 410 Gone: search engines drop them instead of
-// reporting an endless "Not found (404)" or a misleading redirect. Every other
-// request is passed through to the static site and _redirects.
+// Cloudflare Worker with Static Assets: 410 handler for retired URLs.
+// Replaces functions/[[path]].js for Workers Builds.
 
 const GONE = new Set([
   '/ambubachi-mela-2025-guide',
@@ -82,15 +77,38 @@ const HEADERS = {
   'Cache-Control': 'public, max-age=3600',
 };
 
-export async function onRequest(context) {
-  const url = new URL(context.request.url);
-  let path = url.pathname;
-  if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    let path = url.pathname;
+    // Normalize trailing slashes (except root)
+    if (path.length > 1 && path.endsWith('/')) {
+      path = path.slice(0, -1);
+    }
 
-  if (GONE.has(path)) {
-    return new Response(PAGE, { status: 410, headers: HEADERS });
-  }
-  return context.next();
-}
+    if (GONE.has(path)) {
+      // Return 410 with the same HTML and headers
+      if (request.method === 'HEAD') {
+        return new Response(null, { status: 410, headers: HEADERS });
+      }
+      return new Response(PAGE, { status: 410, headers: HEADERS });
+    }
 
-export { GONE };
+    // Otherwise, try to serve from static assets
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) {
+      return res;
+    }
+
+    // Fallback to custom 404 page
+    const notFoundReq = new Request(new URL('/404.html', request.url), request);
+    const notFoundRes = await env.ASSETS.fetch(notFoundReq);
+    if (request.method === 'HEAD') {
+      return new Response(null, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+    return new Response(notFoundRes.body, {
+      status: 404,
+      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    });
+  },
+};
