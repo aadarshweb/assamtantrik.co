@@ -171,9 +171,10 @@ header {
 
 .logo-wrapper img {
   height: 40px;
-  width: auto;
+  width: 40px;
   flex: 0 0 auto;
-  border-radius: 6px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .brand-name {
@@ -381,6 +382,7 @@ html[lang='hi'] .hero h1 {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.25;
+  font-variant-numeric: lining-nums tabular-nums;
   text-decoration: none;
 }
 
@@ -404,8 +406,7 @@ html[lang='hi'] .hero h1 {
   padding: clamp(24px, 3vw, 34px);
   background: #F2ECE2;
   border: 1px solid #DDD3C3;
-  border-left: 2px solid #9A7435;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: var(--shadow-soft);
 }
 
@@ -429,6 +430,7 @@ html[lang='hi'] .hero h1 {
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
   text-decoration: none;
 }
 
@@ -867,6 +869,7 @@ a.service-card h3 {
   min-height: 44px;
   color: var(--primary-color);
   font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
   text-decoration: none;
   word-break: break-word;
 }
@@ -1074,9 +1077,10 @@ footer {
 
 .footer-brand img {
   width: 44px;
-  height: auto;
+  height: 44px;
   flex: 0 0 auto;
-  border-radius: 6px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .footer-blurb {
@@ -1312,8 +1316,8 @@ footer {
   }
 
   .mobile-cta-bar .mcta svg {
-    width: 19px;
-    height: 19px;
+    width: 22px;
+    height: 22px;
     fill: currentColor;
   }
 
