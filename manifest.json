@@ -1,7 +1,7 @@
 {
-  "name": "Deepak Tantrik - Best Tantrik in Kamakhya Temple and Mayong",
+  "name": "Deepak Tantrik - Traditional Practitioner in Mayong and Guwahati",
   "short_name": "Deepak Tantrik",
-  "description": "Best tantrik in Kamakhya Temple and Mayong, Assam. Black magic removal, vashikaran, love problem solution.",
+  "description": "Deepak Tantrik, a traditional practitioner from Mayong serving Kamakhya and Guwahati, Assam. Call or WhatsApp +91 9706801250.",
   "icons": [
     {
       "src": "/favicon-48.png",
@@ -18,6 +18,6 @@
   "scope": "/",
   "display": "browser",
   "lang": "en",
-  "theme_color": "#0b121e",
-  "background_color": "#0b121e"
+  "theme_color": "#FAF7F2",
+  "background_color": "#FAF7F2"
 }

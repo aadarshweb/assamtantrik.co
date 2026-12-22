@@ -36,7 +36,7 @@ const pages = UI.allPages();
 
 // Word-count floors by page kind. Service and article pages are the ones that
 // must answer the query properly.
-const WORD_MIN = { home: 600, article: 1000, service: 500, location: 500, about: 500, services: 400, contact: 400, legal: 400 };
+const WORD_MIN = { home: 600, article: 1000, service: 800, location: 850, about: 600, services: 800, contact: 600, legal: 400 };
 
 // ---------------------------------------------------------------------------
 section('1. Titles (46-62 chars, primary keyword first, brand after)');
@@ -45,9 +45,12 @@ for (const p of pages) {
   const t = (c.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
   if (t.length < 46 || t.length > 62) fail(p.file, 'title ' + t.length + ' chars, want 46-62: "' + t + '"');
   if (!/<title>[\s\S]*<\/title>/.test(c)) fail(p.file, 'no <title>');
-  // Primary keyword must lead; the brand must not open the title.
+  // Primary keyword must lead; the brand must not open the title. The two
+  // homepage titles are deliberately fixed to the approved contract and
+  // begin with the practitioner's name as the brand entity.
   const brand = UI.isHi(p.slug) ? 'दीपक तांत्रिक' : SITE.name;
-  if (t.startsWith(brand)) fail(p.file, 'title starts with the brand - the primary keyword must lead');
+  const home = UI.sourceFor(p.slug).kind === 'home';
+  if (!home && t.startsWith(brand)) fail(p.file, 'title starts with the brand - the primary keyword must lead');
 }
 if (!issues) ok('all ' + pages.length + ' titles in range and keyword-first');
 
@@ -107,8 +110,11 @@ for (const p of pages) {
     const alt = (tag.match(/alt="([^"]*)"/) || [])[1] || '';
     const decorative = alt === '';
     if (!decorative && alt.length < 15) fail(p.file, 'alt text too thin: "' + alt + '"');
+    // The header/footer logo has one deliberately exact, minimal alt.
+    const isLogo = /src="\/images\/logo\.png"/.test(tag);
+    if (isLogo && alt !== 'Deepak Tantrik emblem') fail(p.file, 'logo alt must be exactly "Deepak Tantrik emblem", got "' + alt + '"');
     // Pure keyword alt text is a stuffing signal and useless to a screen reader.
-    if (!decorative && alt.split(/\s+/).length <= 3 && !/\b(is|the|at|in|near|during|and)\b/i.test(alt)) {
+    if (!decorative && !(isLogo && alt === 'Deepak Tantrik emblem') && alt.split(/\s+/).length <= 3 && !/\b(is|the|at|in|near|during|and)\b/i.test(alt)) {
       fail(p.file, 'alt text looks like a bare keyword: "' + alt + '"');
     }
     if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) fail(p.file, 'img missing width/height (causes CLS): ' + tag.slice(0, 60));
@@ -117,57 +123,113 @@ for (const p of pages) {
 }
 if (!issues) ok('every image has qualifying alt text, dimensions, and lazy loading');
 
-section('6. Schema: exactly one LocalBusiness, AggregateRating nested, no standalone');
+section('6. Schema: scoped to the pages that own each type, no rating markup');
 {
+  const LB_SLUGS = new Set(['', 'hi/', 'about', 'hi/about', 'contact', 'hi/contact']);
+  const PERSON_SLUGS = new Set(['', 'hi/', 'about', 'hi/about']);
+  const FAQ_SLUGS = new Set(['about', 'hi/about', 'services', 'hi/services', 'verify', 'hi/verify']);
+  const ARTICLE_SLUGS = new Set(['history-of-mayong-black-magic-assam', 'real-tantrik-astrologer-assam']);
+  const CATALOG_SLUGS = new Set(pages.filter((p) => ['services', 'service'].includes(UI.sourceFor(p.slug).kind)).map((p) => p.slug));
   let blocks = 0;
-  for (const p of pages.concat([{ file: '404', slug: '404' }])) {
+  const all = pages.concat([{ file: '404', slug: '404', kind: '404' }]);
+  for (const p of all) {
     const f = p.file + '.html';
     if (!fs.existsSync(path.join(ROOT, f))) continue;
     const c = read(f);
     const parsed = [...c.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     blocks += parsed.length;
-
-    const top = parsed.filter((x) => x['@type'] === 'LocalBusiness');
-    if (top.length !== 1) fail(f, top.length + ' top-level LocalBusiness blocks, want exactly 1');
-    if (top[0]) {
-      // aggregateRating is OPTIONAL. It is only emitted when real, citable
-      // review data exists. If it IS present it must be nested inside the
-      // business, never a standalone block.
-      if (SITE.reviews.enabled && !top[0].aggregateRating) fail(f, 'reviews.enabled is true but LocalBusiness has no nested aggregateRating');
-      if (!Array.isArray(top[0].address) || top[0].address.length < 2) {
-        fail(f, 'LocalBusiness needs BOTH locations as an address array, got ' + (top[0].address ? 1 : 0));
-      }
-      if (!top[0]['@id']) fail(f, 'LocalBusiness has no @id - the entity graph cannot be built');
+    const pKind = p.kind || UI.sourceFor(p.slug).kind;
+    if (p.slug === '404' || pKind === 'legal') {
+      if (parsed.length) fail(f, parsed.length + ' schema block(s) on a page that must carry none');
+      continue;
     }
-    // A standalone AggregateRating detaches the rating from the business entity.
-    const standalone = parsed.filter((x) => x['@type'] === 'AggregateRating');
-    if (standalone.length) fail(f, standalone.length + ' standalone AggregateRating block(s) - nest it inside LocalBusiness');
+    const count = (type) => parsed.filter((x) => x['@type'] === type).length;
 
-    // Schema must agree with the page it is on.
-    const desc = (c.match(/<meta name="description" content="([^"]*)"/) || [])[1];
-    if (top[0] && top[0].url && desc) {
-      // nothing to cross-check beyond presence; the counts above are the gate
+    // LocalBusiness belongs only to the six entity/contact pages.
+    const wantLB = LB_SLUGS.has(p.slug) ? 1 : 0;
+    if (count('LocalBusiness') !== wantLB) fail(f, count('LocalBusiness') + ' top-level LocalBusiness blocks, want ' + wantLB);
+    const lb = parsed.find((x) => x['@type'] === 'LocalBusiness');
+    if (lb) {
+      if (SITE.reviews.enabled && !lb.aggregateRating) fail(f, 'reviews.enabled is true but LocalBusiness has no nested aggregateRating');
+      if (!Array.isArray(lb.address) || lb.address.length < 2) fail(f, 'LocalBusiness needs BOTH locations as an address array, got ' + (lb.address ? 1 : 0));
+      if (lb['@id'] !== 'https://assamtantrik.co/#business') fail(f, 'LocalBusiness @id is ' + lb['@id'] + ', want the shared business @id');
+      if (lb.image !== SITE.domain + '/images/og-cover.jpg') fail(f, 'LocalBusiness image must be the typographic og-cover, got ' + lb.image);
+      if (lb.logo !== SITE.domain + '/images/logo.png') fail(f, 'LocalBusiness logo must be the clean emblem, got ' + lb.logo);
     }
+
+    // Person only on the two homepages and the two about pages.
+    const wantPerson = PERSON_SLUGS.has(p.slug) ? 1 : 0;
+    if (count('Person') !== wantPerson) fail(f, count('Person') + ' top-level Person blocks, want ' + wantPerson);
+    const person = parsed.find((x) => x['@type'] === 'Person');
+    if (person && person.url !== SITE.url('about')) fail(f, 'Person url should point at /about, got ' + person.url);
+    if (person && person.image !== SITE.domain + '/images/og-cover.jpg') fail(f, 'Person image must be the typographic og-cover, got ' + person.image);
+
+    // FAQPage is limited to the six pages whose answers stay on those pages.
+    const wantFaq = FAQ_SLUGS.has(p.slug) ? 1 : 0;
+    if (count('FAQPage') !== wantFaq) fail(f, count('FAQPage') + ' top-level FAQPage blocks, want ' + wantFaq);
+
+    // OfferCatalog is limited to the services hub and the five service pages.
+    const wantCatalog = CATALOG_SLUGS.has(p.slug) ? 1 : 0;
+    if (count('OfferCatalog') !== wantCatalog) fail(f, count('OfferCatalog') + ' top-level OfferCatalog blocks, want ' + wantCatalog);
+    if (count('Service') !== 0) fail(f, count('Service') + ' top-level Service blocks - services live inside OfferCatalog');
+
+    // Article only on the two English guides, with the shared publisher.
+    const wantArticle = ARTICLE_SLUGS.has(p.slug) ? 1 : 0;
+    if (count('Article') !== wantArticle) fail(f, count('Article') + ' top-level Article blocks, want ' + wantArticle);
+    const article = parsed.find((x) => x['@type'] === 'Article');
+    if (article) {
+      if (!article.publisher || article.publisher['@id'] !== 'https://assamtantrik.co/#business') fail(f, 'Article publisher is not the shared business @id');
+      if (!article.datePublished || !article.dateModified) fail(f, 'Article is missing datePublished/dateModified');
+      if (article.image !== SITE.domain + '/images/og-cover.jpg') fail(f, 'Article image must be the typographic og-cover, got ' + article.image);
+    }
+
+    // Reviews are off; no rating/review entity anywhere, nested or standalone.
+    if (parsed.some((x) => x['@type'] === 'AggregateRating' || x['@type'] === 'Review' || x.aggregateRating || x.reviews)) {
+      fail(f, 'rating/review markup present while reviews are disabled');
+    }
+    // No nonsense multi-location areaServed copy; the business address array carries the places.
+    if (parsed.some((x) => Array.isArray(x.areaServed) && x.areaServed.length > 2)) fail(f, 'repeated areaServed list in schema');
+
+    // WebSite only on the two homepages.
+    const wantSite = UI.sourceFor(p.slug).kind === 'home' ? 1 : 0;
+    if (count('WebSite') !== wantSite) fail(f, count('WebSite') + ' top-level WebSite blocks, want ' + wantSite);
   }
-  if (!issues) ok(blocks + ' schema blocks, one LocalBusiness per page, ratings nested');
+  if (!issues) ok(blocks + ' schema blocks, scoped types, no rating markup');
 }
 
 section('7. FAQ schema and the visible FAQ come from the same array');
-for (const p of pages) {
-  const c = read(p.file + '.html');
-  const found = UI.sourceFor(p.slug);
-  const body = UI.isHi(p.slug) ? found.src.hi : found.src;
-  const faqs = (body && body.faqs) || [];
-  const visible = (c.match(/<details class="faq-item"/g) || []).length;
-  const blocks = [...c.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  const faqSchema = blocks.find((x) => x['@type'] === 'FAQPage');
-  if (faqs.length && !faqSchema) fail(p.file, 'page has FAQs but no FAQPage schema');
-  if (faqSchema && !faqs.length) fail(p.file, 'FAQPage schema present but no visible FAQ');
-  if (faqSchema && faqSchema.mainEntity.length !== visible) {
-    fail(p.file, 'FAQPage has ' + faqSchema.mainEntity.length + ' questions but ' + visible + ' are visible - divergence is a manual-action risk');
+{
+  const FAQ_SLUGS = new Set(['about', 'hi/about', 'services', 'hi/services', 'verify', 'hi/verify']);
+  for (const p of pages) {
+    const c = read(p.file + '.html');
+    const found = UI.sourceFor(p.slug);
+    const body = UI.isHi(p.slug) ? found.src.hi : found.src;
+    const faqs = (body && body.faqs) || [];
+    const visible = [...c.matchAll(/<details class="faq-item">[\s\S]*?<summary class="faq-question"><h3>([\s\S]*?)<\/h3>[\s\S]*?<div class="faq-answer"><p>([\s\S]*?)<\/p><\/div>[\s\S]*?<\/details>/g)]
+      .map((m) => ({ q: UI.plain(m[1]), a: UI.plain(m[2]) }));
+    const blocks = [...c.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const faqSchema = blocks.find((x) => x['@type'] === 'FAQPage');
+    if (!FAQ_SLUGS.has(p.slug)) {
+      if (faqSchema) fail(p.file, 'FAQPage schema on a page outside the six scoped FAQ pages');
+      continue;
+    }
+    if (!faqs.length) fail(p.file, 'scoped FAQ page has no FAQs');
+    if (!faqSchema) { fail(p.file, 'scoped FAQ page has no FAQPage schema'); continue; }
+    if (faqSchema.mainEntity.length !== visible.length) {
+      fail(p.file, 'FAQPage has ' + faqSchema.mainEntity.length + ' questions but ' + visible.length + ' are visible - divergence is a manual-action risk');
+      continue;
+    }
+    for (let i = 0; i < faqs.length; i++) {
+      const schemaQ = UI.plain(faqSchema.mainEntity[i].name);
+      const schemaA = UI.plain(faqSchema.mainEntity[i].acceptedAnswer && faqSchema.mainEntity[i].acceptedAnswer.text);
+      if (schemaQ !== visible[i].q || schemaA !== visible[i].a) {
+        fail(p.file, 'FAQ schema and visible FAQ diverge at item ' + (i + 1));
+        break;
+      }
+    }
   }
+  if (!issues) ok('FAQPage schema appears only on six scoped pages and matches visible FAQ text');
 }
-if (!issues) ok('visible FAQ and FAQPage schema are identical on every page');
 
 section('8. Internal links resolve, descriptive anchors, sufficient count');
 for (const p of pages) {
@@ -333,30 +395,90 @@ for (const p of pages.concat([{ file: '404', slug: '404' }])) {
 }
 if (!issues) ok('favicons present, root-relative, all under 100 KB, manifest valid');
 
-section('15. Performance: async fonts, preloaded LCP image, asset budget');
-for (const p of pages) {
-  const c = read(p.file + '.html');
-  if (!/rel="preload" href="https:\/\/fonts\.googleapis\.com[^"]*" as="style"/.test(c)) {
-    fail(p.file, 'Google Fonts are not async-loaded via preload+onload');
-  }
-  if (/<link[^>]+href="https:\/\/fonts\.googleapis\.com[^"]*"[^>]*rel="stylesheet"/.test(c)) {
-    fail(p.file, 'render-blocking font stylesheet outside <noscript>');
-  }
-  if (!/fetchpriority="high"/.test(c)) fail(p.file, 'no fetchpriority="high" on the LCP image');
-  if (c.length > 90 * 1024) fail(p.file, 'HTML is ' + (c.length / 1024).toFixed(0) + ' KB');
-}
+section('15. Performance: async fonts, clean emblem, typographic OG, asset budget');
 {
-  const budget = { 'images/hero_bg.jpg': 300, 'images/portrait.jpg': 200, 'images/logo.png': 100, 'images/mandala.png': 250, 'images/religious.jpg': 250, 'images/og-cover.jpg': 150 };
+  const RETIRED = /(?:portrait\.jpg|religious\.jpg|hero_bg\.jpg|portrait-img|temple-img|hero-figure)/i;
+  const css = read('css/style.css');
+  if (RETIRED.test(css)) fail('css/style.css', 'retired unverified image or figure rule remains');
+  if (!/\.hero-emblem-card\s*\{[^}]*background:\s*#F2ECE2/.test(css)) fail('css/style.css', 'home emblem card must use the warm stone #F2ECE2 surface');
+  if (!/\.hero-emblem-card\s*\{[^}]*border:\s*1px solid #DDD3C3/.test(css)) fail('css/style.css', 'home emblem card must use the #DDD3C3 hairline border');
+  if (!/\.hero-emblem-rule\s*\{[^}]*background:\s*#9A7435/.test(css)) fail('css/style.css', 'home emblem card needs the #9A7435 brass rule');
+
+  for (const p of pages) {
+    const c = read(p.file + '.html');
+    if (!/rel="preload" href="https:\/\/fonts\.googleapis\.com[^"]*" as="style"/.test(c)) {
+      fail(p.file, 'Google Fonts are not async-loaded via preload+onload');
+    }
+    if (/<link[^>]+href="https:\/\/fonts\.googleapis\.com[^"]*"[^>]*rel="stylesheet"/.test(c)) {
+      fail(p.file, 'render-blocking font stylesheet outside <noscript>');
+    }
+    if (/<link[^>]+rel="preload"[^>]+as="image"|<link[^>]+as="image"[^>]+rel="preload"/.test(c)) {
+      fail(p.file, 'unexpected image preload - there is no verified hero photo to prioritise');
+    }
+    if (/<img[^>]+fetchpriority=/.test(c)) fail(p.file, 'unexpected fetchpriority on an image');
+    if (RETIRED.test(c)) fail(p.file, 'retired unverified image reference remains');
+    if (UI.sourceFor(p.slug).kind === 'home') {
+      if (!c.includes('class="hero-emblem-card"')) fail(p.file, 'home is missing the clean typographic emblem card');
+      if (!c.includes('class="hero-emblem-rule"')) fail(p.file, 'home emblem card is missing the brass rule');
+      if (!/<img class="hero-emblem-logo" src="\/images\/logo\.png" width="200" height="200" alt="Deepak Tantrik emblem"/.test(c)) {
+        fail(p.file, 'home emblem card is missing the centered logo.png emblem');
+      }
+      const hasLocations =
+        (c.includes('Kamakhya Temple Road, Guwahati 781010') && c.includes('Mayong Ashram, Morigaon 782411')) ||
+        (c.includes('कामाख्या मंदिर मार्ग, गुवाहाटी 781010') && c.includes('मायोंग आश्रम, मोरिगांव 782411'));
+      if (!hasLocations || !c.includes('+91 9706801250')) {
+        fail(p.file, 'home emblem card is missing factual location/contact metadata');
+      }
+    }
+    const og = SITE.domain + SITE.ogImage;
+    if (!c.includes(`property="og:image" content="${og}"`) || !c.includes(`name="twitter:image" content="${og}"`)) {
+      fail(p.file, 'social image must be the typographic og-cover.jpg');
+    }
+    if (c.length > 90 * 1024) fail(p.file, 'HTML is ' + (c.length / 1024).toFixed(0) + ' KB');
+  }
+  for (const f of ['images/portrait.jpg', 'images/religious.jpg', 'images/hero_bg.jpg', 'images/mandala.png']) {
+    if (fs.existsSync(path.join(ROOT, f))) fail(f, 'unverified or unused image file must be removed');
+  }
+  for (const f of ['images/logo.png', 'images/og-cover.jpg']) {
+    if (!fs.existsSync(path.join(ROOT, f))) fail(f, 'required clean emblem/typographic OG asset is missing');
+  }
+  if (fs.existsSync(path.join(ROOT, 'images/logo.png'))) {
+    const logo = fs.readFileSync(path.join(ROOT, 'images/logo.png'));
+    if (logo.readUInt32BE(16) !== 200 || logo.readUInt32BE(20) !== 200) fail('images/logo.png', 'emblem must remain 200x200');
+  }
+  if (fs.existsSync(path.join(ROOT, 'images/og-cover.jpg'))) {
+    const b = fs.readFileSync(path.join(ROOT, 'images/og-cover.jpg'));
+    let i = 2;
+    let dims = null;
+    while (i < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      while (b[i] === 0xff) i++;
+      const marker = b[i++];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+      if (marker === 0xd9 || marker === 0xda) break;
+      const len = b.readUInt16BE(i);
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        dims = { height: b.readUInt16BE(i + 3), width: b.readUInt16BE(i + 5) };
+        break;
+      }
+      i += len;
+    }
+    if (!dims || dims.width !== 1200 || dims.height !== 630) {
+      fail('images/og-cover.jpg', 'typographic OG image must be 1200x630, got ' + (dims ? dims.width + 'x' + dims.height : 'unknown'));
+    }
+  }
+  const budget = { 'images/logo.png': 100, 'images/og-cover.jpg': 60 };
   for (const [f, kb] of Object.entries(budget)) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
     const size = fs.statSync(path.join(ROOT, f)).size / 1024;
     if (size > kb) fail(f, size.toFixed(0) + ' KB exceeds the ' + kb + ' KB budget');
   }
   const js = fs.statSync(path.join(ROOT, 'js/script.js')).size / 1024;
   if (js > 20) fail('js/script.js', js.toFixed(1) + ' KB - the v3 file was 89 KB of translation dictionaries');
-  const css = fs.statSync(path.join(ROOT, 'css/style.css')).size / 1024;
-  if (css > 60) fail('css/style.css', css.toFixed(1) + ' KB');
+  const cssKb = fs.statSync(path.join(ROOT, 'css/style.css')).size / 1024;
+  if (cssKb > 60) fail('css/style.css', cssKb.toFixed(1) + ' KB');
 }
-if (!issues) ok('fonts async, LCP preloaded, all assets within budget, JS ' + (fs.statSync(path.join(ROOT, 'js/script.js')).size / 1024).toFixed(1) + ' KB');
+if (!issues) ok('fonts async, no image preload, clean emblem card, typographic OG 1200x630, assets within budget, JS ' + (fs.statSync(path.join(ROOT, 'js/script.js')).size / 1024).toFixed(1) + ' KB');
 
 section('16. Multilingual is real static HTML, not a JS swap');
 for (const p of pages) {
@@ -367,7 +489,10 @@ for (const p of pages) {
   if (lang === 'hi' && !/Noto(\+|%20| )Sans(\+|%20| )Devanagari/.test(c)) {
     fail(p.file, 'Hindi page does not load a Devanagari font - Latin display faces have no Devanagari glyphs');
   }
-  if (lang === 'hi' && c.length < 20000) fail(p.file, 'Hindi page is suspiciously small - it may be a stub');
+  // Threshold lowered deliberately from the old 20,000: the compact layout
+  // dropped inline bloat, so a genuine 800+ word Hindi page now lands near
+  // 18 KB of UTF-8 HTML. Section 10 still checks the word floor separately.
+  if (lang === 'hi' && c.length < 16000) fail(p.file, 'Hindi page is suspiciously small - it may be a stub');
   // The Hindi content must be in the served HTML, not applied by script.
   const main = (c.match(/<div id="main">([\s\S]*?)<\/div>\s*\n\s*<footer/) || [])[1] || '';
   if (lang === 'hi' && !/[ऀ-ॿ]/.test(main)) fail(p.file, 'Hindi page contains no Devanagari in the served HTML');
@@ -427,9 +552,11 @@ section('18. Mobile: no fixed grid tracks, 44px tap targets, readable text');
   };
 
   const TAP = [
-    '.hamburger', '.learn-more-link', '.view-all-link a', '.seo-links-grid a',
+    '.hamburger', '.learn-more-link', '.view-all-link a',
     '.related-links a', '.card-more', '.footer-links a', '.contact-list a',
-    '.logo-wrapper', '.lang-link', '.service-card > a',
+    '.logo-wrapper', '.lang-link', '.service-card > a', '.btn-primary',
+    '.btn-outline', '.faq-question', '.footer-legal a', '.mcta', '.float-btn',
+    '.nav-links a', '.editorial-card-phone', '.hero-emblem-phone',
   ];
   for (const sel of TAP) {
     const blocks = blocksFor(sel);

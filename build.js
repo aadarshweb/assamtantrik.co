@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const SITE = require('./content/site');
 const UI = require('./content/ui');
@@ -16,6 +17,25 @@ const { RENDERERS, notFoundPage } = require('./content/render');
 
 const ROOT = __dirname;
 const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+
+const escAttr = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+function gitLastModified() {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', 'content'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim() || null;
+  } catch {
+    return null;
+  }
+}
 
 // ---------------------------------------------------------------------------
 // head() - every SEO-critical tag in one place.
@@ -69,8 +89,8 @@ function head(page, kind) {
 
   <title>${page.title}</title>
   <meta name="description" content="${page.desc}">
-  <meta name="keywords" content="${page.keywords.join(', ')}">
   <meta name="author" content="${SITE.name}">
+  <meta name="theme-color" content="${SITE.theme}">
   <meta name="robots" content="${robots}">
   <meta name="geo.region" content="IN-AS">
   <meta name="geo.placename" content="Mayong, Morigaon, Assam">
@@ -88,7 +108,7 @@ function head(page, kind) {
   <meta property="og:image" content="${og}">
   <meta property="og:image:width" content="${SITE.ogWidth}">
   <meta property="og:image:height" content="${SITE.ogHeight}">
-  <meta property="og:image:alt" content="${SITE.name} - best tantrik in Kamakhya Temple and Mayong, Assam">
+  <meta property="og:image:alt" content="${escAttr(SITE.name)} | Mayong &amp; Kamakhya Tradition, Assam">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${page.title}">
@@ -108,8 +128,6 @@ function head(page, kind) {
   <noscript><link rel="stylesheet" href="${fontCss}"></noscript>
 
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="preload" as="image" href="/images/logo.png" fetchpriority="high">
-  <link rel="preload" as="image" href="${SITE.ogImage}" fetchpriority="high">
 
 ${UI.schemaFor(page.slug, kind)}
 </head>
@@ -137,9 +155,9 @@ function notFound() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page not found | ${SITE.name}</title>
-  <meta name="description" content="That page does not exist. Reach Deepak Tantrik, best tantrik in Kamakhya Temple and Mayong, Assam, on +91 9706801250 or visit our main pages.">
+  <meta name="description" content="That page does not exist. Reach Deepak Tantrik, a traditional practitioner in Mayong and Guwahati, Assam, on +91 9706801250 or visit a main page.">
+  <meta name="theme-color" content="${SITE.theme}">
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="${SITE.url('404')}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png" sizes="48x48">
   <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
@@ -148,8 +166,9 @@ function notFound() {
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="${SITE.fontCss}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="${SITE.fontCss}"></noscript>
   <link rel="stylesheet" href="/css/style.css">
-${UI.schemaLocalBusiness()}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -190,6 +209,7 @@ function sitemap(pages) {
       const twin = UI.twinOf(p.slug);
       const enSelf = hi ? SITE.url(p.slug.slice(3)) : self;
       const hiSelf = hi ? self : twin;
+      const lastmod = p.dateModified || gitLastModified();
       alts.push(`    <xhtml:link rel="alternate" hreflang="en" href="${enSelf}"/>`);
       // Omitted entirely, never emitted pointing at a 404, when there is no
       // Hindi translation. See AGENTS.md: a hi alternate to a nonexistent page
@@ -197,10 +217,7 @@ function sitemap(pages) {
       if (hiSelf) alts.push(`    <xhtml:link rel="alternate" hreflang="hi" href="${hiSelf}"/>`);
       alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enSelf}"/>`);
       return `  <url>
-    <loc>${self}</loc>
-    <lastmod>${p.dateModified || BUILD_DATE}</lastmod>
-    <changefreq>${p.changefreq}</changefreq>
-    <priority>${p.priority}</priority>
+    <loc>${self}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
 ${alts.join('\n')}
   </url>`;
     })
@@ -216,6 +233,9 @@ ${urls}
 
 const robots = () => `User-agent: *
 Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /images/
 
 Sitemap: ${SITE.url('sitemap.xml')}
 `;
@@ -223,9 +243,9 @@ Sitemap: ${SITE.url('sitemap.xml')}
 const manifest = () =>
   JSON.stringify(
     {
-      name: `${SITE.name} - Best Tantrik in Kamakhya Temple and Mayong`,
+      name: `${SITE.name} - Traditional Practitioner in Mayong and Guwahati`,
       short_name: SITE.name,
-      description: 'Best tantrik in Kamakhya Temple and Mayong, Assam. Black magic removal, vashikaran, love problem solution.',
+      description: 'Deepak Tantrik, a traditional practitioner from Mayong serving Kamakhya and Guwahati, Assam. Call or WhatsApp +91 9706801250.',
       icons: [
         { src: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
         { src: '/favicon-192.png', sizes: '192x192', type: 'image/png' },
@@ -269,6 +289,15 @@ function redirects(pages) {
   for (const p of pages) {
     const clean = p.slug === '' ? '/' : '/' + p.slug;
     add('/' + p.file + '.html', clean);
+  }
+
+  // Merged service categories: three former service pages were folded into the
+  // services hub. The English and Hindi clean and .html forms all 301 there.
+  for (const slug of ['business-problem-solution', 'childless-problem-solution', 'evil-eye-removal']) {
+    add('/' + slug, '/services');
+    add('/' + slug + '.html', '/services');
+    add('/hi/' + slug, '/hi/services');
+    add('/hi/' + slug + '.html', '/hi/services');
   }
 
   // Dead URLs that were once linked from the live site. Search Console reports

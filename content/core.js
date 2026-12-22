@@ -1,16 +1,9 @@
 // content/core.js
-// Homepage, About, Services hub and Contact.
-//
-// These four carry the brand cluster and the whole Hindi contact-intent cluster
-// (kamakhya tantrik contact number, kamakhya mandir ke tantrik ka number), so
-// their Hindi versions are the highest-value pages on the site.
-//
-// v4 Step 10: word count is a PROXY, not a target. Never pad. But note that on
-// the live site contact.html was the thinnest page at 373 words and services.html
-// at 434 - both are grown here because they carry commercial intent.
+// Homepage, About, Services hub, Contact and Verify. English + Hindi are real
+// static bodies rendered from these objects. All facts come from site.js or
+// established practice details; no outcome promises or invented credentials.
 
-module.exports = {
-  // =====================================================================
+const CORE = {
   home: {
     slug: '',
     file: 'index',
@@ -18,215 +11,145 @@ module.exports = {
     priority: '1.0',
     changefreq: 'weekly',
     hasHi: true,
+    datePublished: '2024-04-01',
+    dateModified: '2026-12-20',
 
-    title: 'Best Tantrik in Kamakhya & Mayong | Deepak Tantrik',
-    desc:
-      'Best tantrik in Kamakhya & Mayong, Assam. 25+ years, 7-gen lineage, Kamakhya diksha. Black magic, vashikaran, love problems. Free consult. +91 9706801250.',
+    title: 'Deepak Tantrik | Mayong & Kamakhya Tradition, Assam',
+    desc: 'Consult Deepak Tantrik, a traditional practitioner from Mayong serving Kamakhya and Guwahati, Assam. Direct phone or WhatsApp: +91 9706801250.',
     keywords: [
-      'best tantrik in kamakhya temple',
-      'best tantrik in kamakhya',
-      'best tantrik in mayong',
-      'kamakhya mandir tantrik',
-      'kamakhya tantrik contact number',
-      'assam tantrik',
-      'tantrik in guwahati',
-      'best tantrik in assam',
-      'mayong tantrik contact number',
-      'genuine tantrik kamakhya',
+      'traditional practitioner assam',
+      'mayong tantrik',
+      'kamakhya tantrik',
+      'assam tantrik guidance',
+      'deepak tantrik',
+      'mayong ashram',
+      'kamakhya temple tradition',
     ],
-    h1: 'Best Tantrik in Kamakhya Temple and Mayong, Assam',
-    sub: 'Genuine guidance for relationship issues, vashikaran, black magic removal, business problems & childlessness. 25+ years • 7-generation Mayong lineage • Kamakhya diksha • Free first consultation.',
-
-    // About split section
+    h1: 'Traditional Mayong &amp; Kamakhya Practitioner in Assam',
+    sub: 'A seven-generation Mayong family lineage and initiation at Kamakhya Temple, offering calm guidance by phone or in person.',
     about: {
-      h2: 'Deepak Tantrik: Born in Mayong, Initiated at Kamakhya',
-      img: '/images/portrait.jpg',
-      imgAlt: 'Deepak Tantrik, best tantrik in Kamakhya Temple and Mayong, during a ritual in Guwahati',
+      h2: 'Born in Mayong, Initiated at Kamakhya',
       p: [
-        'Deepak Tantrik was born in Mayong, Assam — a place long associated with tantra in Assamese tradition. He was trained in the family practice there for seven generations and later received formal diksha at Kamakhya Temple in Guwahati. The work covers relationship and marriage problems, family conflict, business difficulties, childlessness, and situations people describe as a negative or harmful presence.',
-        'He does not promise a guaranteed result. The first consultation is free so you can decide whether the practice is right for your situation. If a remedy is appropriate, it is described in full and quoted before anything begins. If the honest answer is that you need a doctor, a lawyer, or a different kind of help, you will be told that instead.',
+        `Deepak Tantrik was born in Mayong, Assam, into a family that has practised tantra for seven generations. He trained there in the family tradition and later received initiation at Kamakhya Temple in Guwahati. He practises at his Mayong Ashram in Morigaon district and at an office on Kamakhya Temple Road in Guwahati.`,
+        `His work is grounded in listening first. People come with relationship difficulties, family conflict, business uncertainty, a long run of misfortune or questions about their birth chart. Not every problem has a spiritual cause, and he will say so. Where a traditional remedy is appropriate, it is explained in full before anything begins.`,
       ],
-      linkText: 'Learn about Deepak Tantrik, Mayong tantra lineage & Kamakhya initiation',
+      linkText: 'Read about the lineage, training and practice',
     },
-
-    // Service cards shown on the homepage. Titles and blurbs come from the
-    // service registry where a page exists, so the homepage can never drift
-    // from the page it links to.
     cards: [
       { slug: 'love-problem-solution-kamakhya', icon: 'heart' },
       { slug: 'husband-wife-dispute-mayong', icon: 'users' },
       { slug: 'black-magic-removal-kamakhya', icon: 'shield' },
       { slug: 'vashikaran-specialist-mayong', icon: 'check' },
-      { slug: 'business-problem-solution', icon: 'briefcase' },
-      { slug: 'childless-problem-solution', icon: 'heart' },
-      { slug: 'evil-eye-removal', icon: 'shield' },
       { slug: 'kundli-consultation', icon: 'star' },
-      { slug: 'best-tantrik-mayong', icon: 'star' },
-      { slug: 'tantrik-baba-guwahati', icon: 'sun' },
     ],
-
-    // Two unique narrative blocks. These REPLACE the boilerplate block that
-    // was duplicated verbatim on every inner page in v3.
     narrative: [
       {
-        h2: 'Training in Mayong, Initiation at Kamakhya — The Dual Authority',
+        h2: 'A Practice Rooted in Two Places',
         p: [
-          'Deepak Tantrik\'s training began in Mayong, Assam, in a family that has practised tantra for seven generations. He learned Jyotish and the family ritual tradition there before moving to Guwahati. That early training is the basis of the practice: a careful reading of the situation first, and a remedy only where one is appropriate.',
-          'He later moved to Guwahati and was initiated at Kamakhya Temple, where he now maintains an office near the temple at Malakhuwa (pin 781010). He practises at both locations — the Mayong Ashram in Morigaon (pin 782411) and the Kamakhya Temple office — and the choice of location is part of the assessment rather than a marketing detail. Clients who want to understand the Mayong lineage can read the Mayong page; clients who want the temple practice can read the Kamakhya page.',
+          `Mayong, in Morigaon district, is where the family lineage lives. Deepak Tantrik grew up there, learned the family rituals and astrology, and still works from the ashram. Kamakhya Temple on Nilachal Hill in Guwahati is where he received initiation. The temple office keeps his practice connected to the Shakti tradition of the region.`,
+          `Clients can consult at either place, and the choice is made during the assessment. Some matters belong to the family lineage in Mayong; others are better suited to the Kamakhya setting. You will be told which location makes sense before you travel, and you never need to visit both.`,
         ],
       },
       {
-        h2: 'What the Practice Actually Covers — And What It Does Not',
+        h2: 'What to Expect From a First Conversation',
         p: [
-          'The problems most often brought to him are relationship breakdowns, family disputes, business difficulties, childlessness, and a persistent sense that something is wrong. Not all of them are spiritual, and the practice is organised around sorting that out. Where a spiritual cause is assessed as present, the remedy is specific and explained in advance. Where it is not, you will be told honestly.',
-          'The first consultation is free and carries no obligation. Bring your date and time of birth where astrology is relevant, and a plain description of what has happened. You will get an assessment, an explanation of what a remedy would involve, and a clear statement of its limits. The contact number is +91 9706801250 (call or WhatsApp).',
-        ],
-      },
-      {
-        h2: 'Why Clients Choose Deepak Tantrik — Verifiable Credentials',
-        p: [
-          '<strong>Seven-generation Mayong lineage</strong> — family has practised in Mayong, Morigaon for 7 generations, verifiable through local elders.',
-          '<strong>Kamakhya Temple diksha</strong> — formal initiation at the Shakti Peetha, not a self-proclaimed title.',
-          '<strong>Two physical addresses</strong> — Kamakhya Temple office (Malakhuwa, Guwahati 781010) and Mayong Ashram (Morigaon 782411), both walk-in.',
-          '<strong>One direct phone number</strong> — +91 9706801250 reaches the practitioner directly, no call centre, no agents.',
-          '<strong>Free first consultation</strong> — honest assessment, no obligation, no upfront payment.',
-          '<strong>No guaranteed results</strong> — ethical practice states limitations upfront; this is the mark of a genuine practitioner.',
+          `The first consultation is free and carries no obligation. It begins with your situation in your own words: what changed, when it began and what has already been tried. If birth details are relevant, he may look at your chart. The aim is to understand the situation before suggesting anything.`,
+          `If a remedy is not appropriate, you will be told plainly, including when the useful next step is medical care, legal advice, counselling or a family conversation. If a remedy is appropriate, its nature, location and fixed fee are explained before you agree. Call or WhatsApp +91 9706801250 to begin.`,
         ],
       },
     ],
-
     faqs: [
       {
-        q: 'Who is the best tantrik in Kamakhya?',
-        a: 'Deepak Tantrik has practised for more than 25 years. He was born into a seven-generation Mayong tantra lineage and received formal diksha at Kamakhya Temple. Contact: +91 9706801250.',
+        q: 'Who is Deepak Tantrik?',
+        a: 'He is a traditional practitioner from Mayong, Assam, born into a family tantra lineage of seven generations and initiated at Kamakhya Temple in Guwahati. He has more than 25 years of practice.',
       },
       {
-        q: 'Can kamakhya temple black magic be removed?',
-        a: 'A remedy may be appropriate where an ordinary cause has been ruled out and a spiritual cause is assessed as present. No honest practitioner can promise a guaranteed outcome. The first consultation is free and is used to decide whether a remedy makes sense.',
+        q: 'Where can I meet him?',
+        a: 'At the Mayong Ashram in Morigaon district, pin 782411, or at the Kamakhya Temple Road office in Malakhuwa, Guwahati, pin 781010. Calling before travelling is recommended.',
       },
       {
-        q: 'Where does Deepak Tantrik practice?',
-        a: 'He practises at two walk-in locations: the Kamakhya Temple office in Malakhuwa, Guwahati (pin 781010) and his Mayong Ashram in Morigaon (pin 782411). He is available on call and WhatsApp at +91 9706801250.',
+        q: 'Is the first consultation free?',
+        a: 'Yes. The first conversation by phone, WhatsApp or in person is free and carries no obligation. Fees for a specific remedy are explained in advance.',
       },
       {
-        q: 'What is Mayong, Assam famous for?',
-        a: 'Mayong, in Morigaon district, has a long association with tantra in Assamese folklore, and families there have practised it for generations. Deepak Tantrik was born into one of those families. It is also known for palm-leaf manuscripts and the Mayong Central Museum.',
+        q: 'Can a ritual force someone to change their feelings?',
+        a: 'No. Deepak Tantrik does not offer control over another person. Traditional practice can support calm and clarity, but it cannot override someone else’s will.',
       },
       {
-        q: 'How do I get the Mayong tantrik contact number?',
-        a: 'The mayong tantrik contact number is +91 9706801250. You can call or WhatsApp directly on that number. He is also reachable in person at the Kamakhya Temple office in Guwahati and at the Mayong Ashram.',
+        q: 'Can I consult from outside Assam?',
+        a: 'Yes. The first conversation can be by phone or WhatsApp on +91 9706801250. If a remedy is later agreed, it can be performed at the appropriate location on your behalf.',
       },
       {
-        q: 'How much does a consultation cost?',
-        a: 'The first consultation is free and there is no obligation. Fees for a specific remedy are explained in full before any work begins. Calling +91 9706801250 reaches Deepak Tantrik directly, with no middleman.',
-      },
-      {
-        q: 'Do you offer online/remote consultation?',
-        a: 'Yes. The first consultation is by phone or WhatsApp on +91 9706801250. Many clients are outside Assam or India. Remedies (if needed) are performed at the appropriate location on your behalf with photo/video confirmation.',
-      },
-      {
-        q: 'Is there a genuine tantrik in Kamakhya Temple?',
-        a: 'Yes. Deepak Tantrik holds formal diksha from Kamakhya Temple and a seven-generation Mayong lineage. Both are verifiable. The guide on <a href="/real-tantrik-astrologer-assam">how to identify a genuine tantrik in Assam</a> lists the checks you should make before paying anyone.',
+        q: 'Does he promise fixed results?',
+        a: 'No. No honest practitioner can promise a fixed outcome. What is offered is an honest assessment, a clear explanation of any remedy and its limits, and a fixed fee agreed in advance.',
       },
     ],
-
-    testimonials: [],
-
-    // --- HINDI ---
     hi: {
-      title: 'कामाख्या और मायोंग के सर्वश्रेष्ठ तांत्रिक | दीपक तांत्रिक',
-      desc:
-        'कामाख्या और मायोंग, असम में सर्वश्रेष्ठ तांत्रिक। 25+ वर्ष, 7-पीढ़ी वंश, कामाख्या दीक्षा। काला जादू, वशीकरण, प्रेम समस्या। निःशुल्क परामर्श। +91 9706801250।',
+      title: 'दीपक तांत्रिक | मायोंग एवं कामाख्या परंपरा, असम',
+      desc: 'मायोंग और कामाख्या परंपरा के पारंपरिक तांत्रिक दीपक तांत्रिक, गुवाहाटी एवं मायोंग (असम)। सीधे कॉल या व्हाट्सएप: +91 9706801250।',
       keywords: [
-        'कामाख्या मंदिर में सर्वश्रेष्ठ तांत्रिक',
-        'कामाख्या में सर्वश्रेष्ठ तांत्रिक',
-        'मायोंग के सर्वश्रेष्ठ तांत्रिक',
-        'कामाख्या मंदिर तांत्रिक',
-        'कामाख्या तांत्रिक कांटैक्ट नंबर',
-        'असम तांत्रिक',
-        'गुवाहाटी में तांत्रिक',
-        'असम में सर्वश्रेष्ठ तांत्रिक',
-        'मायोंग तांत्रिक कांटैक्ट नंबर',
-        'असली तांत्रिक कामाख्या',
+        'असम के पारंपरिक तांत्रिक',
+        'मायोंग तांत्रिक',
+        'कामाख्या तांत्रिक',
+        'दीपक तांत्रिक',
+        'मायोंग आश्रम',
+        'कामाख्या परंपरा',
       ],
-      h1: 'कामाख्या मंदिर और मायोंग, असम के सर्वश्रेष्ठ तांत्रिक',
-      sub: 'रिश्तों की समस्याओं, वशीकरण, काला जादू हटाने, व्यापार समस्याओं और संतान दोष के लिए वास्तविक मार्गदर्शन। 25+ वर्ष • 7-पीढ़ी मायोंग वंश • कामाख्या दीक्षा • निःशुल्क पहला परामर्श।',
+      h1: 'मायोंग और कामाख्या परंपरा के पारंपरिक तांत्रिक, असम',
+      sub: 'मायोंग की सात पीढ़ियों की पारिवारिक परंपरा और कामाख्या मंदिर में दीक्षा, फोन या व्यक्तिगत रूप से शांत मार्गदर्शन।',
       about: {
-        h2: 'दीपक तांत्रिक: मायोंग में जन्म, कामाख्या से दीक्षित',
-        img: '/images/portrait.jpg',
-        imgAlt: 'गुवाहाटी में एक अनुष्ठान के दौरान दीपक तांत्रिक, कामाख्या मंदिर और मायोंग के सर्वश्रेष्ठ तांत्रिक',
+        h2: 'मायोंग में जन्म, कामाख्या में दीक्षा',
         p: [
-          'दीपक तांत्रिक का जन्म मायोंग, असम में हुआ — एक स्थान जो असमिया परंपरा में तंत्र से लंबे समय से जुड़ा है। उनका प्रशिक्षण वहां सात पीढ़ियों के पारिवारिक अभ्यास में हुआ और बाद में उन्हें गुवाहाटी में कामाख्या मंदिर में औपचारिक दीक्षा मिली। कार्य में संबंध और विवाह की समस्याएं, पारिवारिक संघर्ष, व्यापार की कठिनाइयां, संतानहीनता, और वे स्थितियां शामिल हैं जिन्हें लोग नकारात्मक या हानिकारक उपस्थिति के रूप में वर्णित करते हैं।',
-          'वे किसी परिणाम की गारंटी नहीं देते। पहला परामर्श निःशुल्क है ताकि आप तय कर सकें कि अभ्यास आपकी स्थिति के लिए सही है या नहीं। यदि उपाय उपयुक्त है, तो इसे पूरी तरह से वर्णित और कुछ भी शुरू करने से पहले उद्धृत किया जाता है। यदि ईमानदार उत्तर यह है कि आपको एक डॉक्टर, एक वकील, या एक अलग तरह की मदद की जरूरत है, तो आपको वही बताया जाएगा।',
+          `दीपक तांत्रिक का जन्म मायोंग, असम में एक ऐसे परिवार में हुआ जो सात पीढ़ियों से तंत्र का अभ्यास करता है। उन्होंने वहीं पारिवारिक परंपरा में प्रशिक्षण लिया और बाद में गुवाहाटी के कामाख्या मंदिर में दीक्षा प्राप्त की। वे मोरिगांव जिले के मायोंग आश्रम और गुवाहाटी में कामाख्या मंदिर मार्ग पर एक कार्यालय से अभ्यास करते हैं।`,
+          `उनका काम सबसे पहले सुनने से शुरू होता है। लोग रिश्तों की कठिनाई, पारिवारिक टकराव, व्यापार की अनिश्चितता, लंबे समय से चल रहे बुरे दौर या जन्म कुंडली के सवाल लेकर आते हैं। हर समस्या का कारण आध्यात्मिक नहीं होता और वे यह साफ कहते हैं। जहां पारंपरिक उपाय उपयुक्त हो, वहां कुछ भी शुरू होने से पहले उसकी पूरी जानकारी दी जाती है।`,
         ],
-        linkText: 'दीपक तांत्रिक, मायोंग तंत्र वंश और कामाख्या दीक्षा के बारे में जानें',
+        linkText: 'वंश, प्रशिक्षण और अभ्यास के बारे में पढ़ें',
       },
       narrative: [
         {
-          h2: 'मायोंग में प्रशिक्षण, कामाख्या में दीक्षा — दोहरा अधिकार',
+          h2: 'दो स्थानों में बटा एक अभ्यास',
           p: [
-            'दीपक तांत्रिक का प्रशिक्षण असम के मायोंग में शुरू हुआ, एक परिवार में जो सात पीढ़ियों से तंत्र का अभ्यास कर रहा है। उन्होंने वहां ज्योतिष और पारिवारिक अनुष्ठान परंपरा सीखी, फिर गुवाहाटी चले गए। वह प्रारंभिक प्रशिक्षण अभ्यास का आधार है: पहले स्थिति का सावधानीपूर्वक पठन, और उपाय केवल जहां उपयुक्त हो।',
-            'बाद में वे गुवाहाटी चले गए और कामाख्या मंदिर में दीक्षित हुए, जहां वे अब मंदिर के पास मलाखुवा (पिन 781010) में एक कार्यालय रखते हैं। वे दोनों स्थानों पर अभ्यास करते हैं — मोरीगांव में मायोंग आश्रम (पिन 782411) और कामाख्या मंदिर कार्यालय — और स्थान का चुनाव आकलन का हिस्सा है न कि मार्केटिंग विवरण। जो ग्राहक मायोंग वंश समझना चाहते हैं वे मायोंग पृष्ठ पढ़ सकते हैं; जो मंदिर अभ्यास चाहते हैं वे कामाख्या पृष्ठ पढ़ सकते हैं।',
+            `मोरिगांव जिले का मायोंग वह स्थान है जहां पारिवारिक वंश की जड़ें हैं। दीपक तांत्रिक वहीं पले-बढ़े, पारिवारिक अनुष्ठान और ज्योतिष सीखा और आज भी आश्रम से काम करते हैं। गुवाहाटी में नीलाचल पहाड़ी का कामाख्या मंदिर वह स्थान है जहां उन्हें दीक्षा मिली। मंदिर कार्यालय उनके अभ्यास को क्षेत्र की शक्ति परंपरा से जोड़े रखता है।`,
+            `लोग दोनों स्थानों पर परामर्श ले सकते हैं और स्थान का चुनाव आकलन के दौरान होता है। कुछ मामले मायोंग के पारिवारिक वंश से जुड़े होते हैं, कुछ के लिए कामाख्या का स्थान अधिक उपयुक्त होता है। यात्रा से पहले आपको बता दिया जाएगा कि कौन सा स्थान उचित है, और आपको दोनों जगह जाने की जरूरत नहीं होगी।`,
           ],
         },
         {
-          h2: 'अभ्यास वास्तव में क्या कवर करता है — और क्या नहीं',
+          h2: 'पहली बातचीत में क्या अपेक्षा करें',
           p: [
-            'उनके पास लाई जाने वाली सबसे आम समस्याएं हैं: संबंध टूटना, पारिवारिक विवाद, व्यापार की कठिनाइयां, संतानहीनता, और यह लगातार भावना कि कुछ गलत है। उनमें से सभी आध्यात्मिक नहीं हैं, और अभ्यास इसे छांटने के आसपास संगठित है। जहां आध्यात्मिक कारण मौजूद पाया जाता है, उपाय विशिष्ट होता है और पहले से समझाया जाता है। जहां नहीं है, आपको ईमानदारी से बताया जाता है।',
-            'पहला परामर्श निःशुल्क है और कोई बाध्यता नहीं। जहां ज्योतिष प्रासंगिक हो वहां अपनी जन्म तिथि और समय लाएं, और जो हुआ उसका सादा विवरण। आपको एक आकलन मिलेगा, एक उपाय में क्या शामिल होगा इसकी व्याख्या, और इसकी सीमाओं का स्पष्ट विवरण। संपर्क नंबर है +91 9706801250 (कॉल या व्हाट्सएप)।',
-          ],
-        },
-        {
-          h2: 'क्यों ग्राहक दीपक तांत्रिक को चुनते हैं — सत्यापन योग्य प्रमाण',
-          p: [
-            '<strong>सात-पीढ़ी मायोंग वंश</strong> — परिवार ने मोरीगांव के मायोंग में 7 पीढ़ियों तक अभ्यास किया है, स्थानीय बुजुर्गों के माध्यम से सत्यापन योग्य।',
-            '<strong>कामाख्या मंदिर दीक्षा</strong> — शक्तिपीठ पर औपचारिक दीक्षा, स्व-घोषित शीर्षक नहीं।',
-            '<strong>दो भौतिक पते</strong> — कामाख्या मंदिर कार्यालय (मलाखुवा, गुवाहाटी 781010) और मायोंग आश्रम (मोरीगांव 782411), दोनों वॉक-इन।',
-            '<strong>एक सीधा फोन नंबर</strong> — +91 9706801250 सीधे चिकित्सक तक पहुंचाता है, कोई कॉल सेंटर नहीं, कोई एजेंट नहीं।',
-            '<strong>निःशुल्क पहला परामर्श</strong> — ईमानदार आकलन, कोई बाध्यता नहीं, कोई अग्रिम भुगतान नहीं।',
-            '<strong>कोई गारंटीड परिणाम नहीं</strong> — नैतिक अभ्यास सीमाओं को पहले से बताता है; यह एक वास्तविक चिकित्सक की पहचान है।',
+            `पहला परामर्श निःशुल्क है और कोई बाध्यता नहीं रखता। शुरुआत आपकी स्थिति को आपके शब्दों में सुनने से होती है: क्या बदला, कब से और अब तक क्या आजमाया गया। यदि जन्म विवरण प्रासंगिक हो तो वे कुंडली देख सकते हैं। उद्देश्य कुछ सुझाने से पहले स्थिति को समझना है।`,
+            `यदि उपाय उपयुक्त नहीं है तो साफ बताया जाएगा, जिसमें यह भी शामिल है कि अगला सही कदम डॉक्टर, वकील, काउंसलर या पारिवारिक बातचीत है। यदि उपाय उपयुक्त है, तो उसका स्वरूप, स्थान और तय शुल्क आपकी सहमति से पहले समझाया जाता है। शुरुआत के लिए +91 9706801250 पर कॉल या व्हाट्सएप करें।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'कामाख्या में सबसे अच्छे तांत्रिक कौन हैं?',
-          a: 'दीपक तांत्रिक के पास 25+ वर्ष का अनुभव है, वे सात पीढ़ियों की मायोंग तंत्र वंश में जन्मे हैं, और कामाख्या मंदिर से औपचारिक दीक्षा प्राप्त है। संपर्क: +91 9706801250।',
+          q: 'दीपक तांत्रिक कौन हैं?',
+          a: 'वे मायोंग, असम के पारंपरिक तांत्रिक हैं, जिनका जन्म सात पीढ़ियों की पारिवारिक तंत्र परंपरा में हुआ और जिन्होंने गुवाहाटी के कामाख्या मंदिर में दीक्षा ली। उन्हें 25+ वर्षों का अभ्यास है।',
         },
         {
-          q: 'क्या कामाख्या मंदिर का काला जादू हटाया जा सकता है?',
-          a: 'हां। दीपक जी जैसे प्रामाणिक कामाख्या मंदिर तांत्रिक की मदद से गंभीर काला जादू और नकारात्मक ऊर्जा हटाने का प्रयास किया जा सकता है, और आपके परिवार के लिए सुरक्षा कवच बनाया जाता है।',
+          q: 'उनसे कहां मिला जा सकता है?',
+          a: 'मोरिगांव जिले के मायोंग आश्रम, पिन 782411 में, या मलाखुवा, गुवाहाटी के कामाख्या मंदिर मार्ग कार्यालय, पिन 781010 में। यात्रा से पहले कॉल करना बेहतर है।',
         },
         {
-          q: 'दीपक तांत्रिक कहाँ अभ्यास करते हैं?',
-          a: 'वे दो स्थानों पर अभ्यास करते हैं: गुवाहाटी के मलाखुवा में कामाख्या मंदिर (पिन 781010) और मोरिगांव के मायोंग आश्रम (पिन 782411)। वे +91 9706801250 पर कॉल और व्हाट्सएप पर उपलब्ध हैं।',
+          q: 'क्या पहला परामर्श निःशुल्क है?',
+          a: 'हां। फोन, व्हाट्सएप या सामने की पहली बातचीत निःशुल्क है और कोई बाध्यता नहीं रखती। किसी विशिष्ट उपाय का शुल्क पहले बता दिया जाता है।',
         },
         {
-          q: 'मायोंग, असम किस बात के लिए प्रसिद्ध है?',
-          a: 'मोरिगांव जिले का मायोंग भारत में तंत्र और ओकल्ट साधना की प्राचीन राजधानी है, जिसका उल्लेख कलिका पुराण और योगिनी तंत्र में मिलता है और जो सदियों पुराने ताड़पत्र ग्रंथों में सुरक्षित है। दीपक तांत्रिक इसी वंश में जन्मे हैं।',
+          q: 'क्या कोई अनुष्ठान किसी की भावना बदल सकता है?',
+          a: 'नहीं। दीपक तांत्रिक किसी दूसरे व्यक्ति पर नियंत्रण नहीं देते। पारंपरिक अभ्यास शांति और स्पष्टता में सहारा दे सकता है, किसी की इच्छा को पलट नहीं सकता।',
         },
         {
-          q: 'मायोंग तांत्रिक का कांटैक्ट नंबर कैसे मिलेगा?',
-          a: 'मायोंग तांत्रिक कांटैक्ट नंबर +91 9706801250 है। आप उसी नंबर पर सीधे कॉल या व्हाट्सएप कर सकते हैं। गुवाहाटी के कामाख्या मंदिर कार्यालय और मायोंग आश्रम में भी वे व्यक्तिगत रूप से उपलब्ध हैं।',
+          q: 'क्या असम के बाहर से परामर्श संभव है?',
+          a: 'हां। पहली बातचीत +91 9706801250 पर फोन या व्हाट्सएप से हो सकती है। बाद में उपाय तय होने पर वह उपयुक्त स्थान पर आपकी ओर से किया जा सकता है।',
         },
         {
-          q: 'परामर्श की फीस कितनी है?',
-          a: 'पहली बातचीत निःशुल्क है और कोई बाध्यता नहीं है। किसी विशेष उपाय की शुल्क कार्य शुरू होने से पूरी तरह बता दी जाती है। +91 9706801250 पर कॉल करने पर आप सीधे दीपक तांत्रिक तक पहुँचते हैं, बीच में कोई बिचौलिया नहीं।',
-        },
-        {
-          q: 'क्या आप ऑनलाइन/दूरस्थ परामर्श देते हैं?',
-          a: 'हां। पहला परामर्श +91 9706801250 पर फोन या व्हाट्सएप पर होता है। कई ग्राहक असम या भारत के बाहर हैं। उपाय (यदि आवश्यक) उपयुक्त स्थान पर आपकी ओर से किए जाते हैं, फोटो/वीडियो पुष्टि के साथ।',
-        },
-        {
-          q: 'क्या कामाख्या मंदिर में कोई असली तांत्रिक है?',
-          a: 'हां। दीपक तांत्रिक के पास कामाख्या मंदिर से औपचारिक दीक्षा और सात-पीढ़ी मायोंग वंश है। दोनों सत्यापन योग्य हैं। <a href="/hi/real-tantrik-astrologer-assam">असम में असली तांत्रिक की पहचान कैसे करें</a> गाइड उन जांचों को सूचीबद्ध करती है जो किसी को भुगतान करने से पहले आपको करनी चाहिए।',
+          q: 'क्या वे निश्चित परिणाम का वादा करते हैं?',
+          a: 'नहीं। कोई ईमानदार तांत्रिक निश्चित परिणाम का वादा नहीं कर सकता। जो मिलता है वह ईमानदार आकलन, उपाय और उसकी सीमाओं की स्पष्ट व्याख्या और पहले से तय शुल्क है।',
         },
       ],
-      testimonials: [],
     },
   },
 
-  // =====================================================================
   about: {
     slug: 'about',
     file: 'about',
@@ -234,249 +157,159 @@ module.exports = {
     priority: '0.85',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-04-05',
+    dateModified: '2026-12-20',
 
-    title: 'About Deepak Tantrik: Mayong Lineage, Kamakhya Diksha',
-    desc:
-      'About Deepak Tantrik: 7th-gen Mayong tantra practitioner, Kamakhya diksha, 25+ years practice. Two addresses, one number. Call +91 9706801250.',
+    title: 'About Deepak Tantrik: Mayong Lineage & Kamakhya Diksha',
+    desc: 'About Deepak Tantrik: a seven-generation Mayong lineage, initiation at Kamakhya Temple and 25+ years of practice. Call or WhatsApp +91 9706801250.',
     keywords: [
       'about deepak tantrik',
-      'mayong tantra expert',
-      'real tantrik assam',
-      'kamakhya temple tantriks',
-      'best tantrik in mayong',
-      'assam tantrik',
-      'mayong tantrik contact number',
-      'deepak tantrik lineage',
+      'deepak tantrik biography',
+      'mayong tantra lineage',
       'kamakhya diksha',
-      'genuine tantrik verification',
+      'deepak tantrik practice',
+      'assam tantrik lineage',
     ],
     h1: 'About Deepak Tantrik',
-    sub: 'The journey of a genuine Mayong tantra practitioner — born in Mayong, initiated at Kamakhya Temple (Shakti Peetha), 25+ years of ethical practice. Verifiable credentials, transparent limits.',
-
+    sub: 'A traditional practitioner from Mayong, initiated at Kamakhya Temple, with a practice built on careful assessment rather than dramatic promises.',
     lead: {
-      h2: 'The Journey of a True Vedic Master — Lineage, Initiation & Practice',
-      img: '/images/portrait.jpg',
-      imgAlt: 'Deepak Tantrik, Mayong tantra practitioner initiated at Kamakhya Temple, Guwahati',
+      h2: 'Lineage, Training and Daily Practice',
       p: [
-        'Deepak Tantrik\'s journey began in the ancient, sacred lands of Mayong and Kamakhya Temple, Assam. Born into a seven-generation family of tantrik practitioners, he was introduced to the mysteries of Vedic astrology and spiritual healing from a very young age. His early years were spent mastering complex mantras, rituals, and the science of cosmic energies under the guidance of elder masters in the family tradition.',
-        'He has practised for more than 25 years and works with clients from Assam and other parts of India. People travel to Guwahati and Mayong for consultations, and many consult by phone or WhatsApp from across India and abroad.',
-        'The practice is presented as ethical and non-harmful: it is used for protection and repair, not for harming anyone. It is rooted in Jyotish and the Mayong family tradition, and it does not replace medical, legal, or financial advice.',
-        'A consultation is a conversation about what is actually happening. If a remedy is appropriate, it is explained and quoted before anything begins. No outcome is guaranteed, and the limits are stated before you commit.',
+        `Deepak Tantrik was born in Mayong, a village area in Morigaon district, Assam, known in regional folklore for its long association with tantra. His family has practised the tradition for seven generations. He grew up within that practice, learning mantra, ritual and astrology from the family elders before moving to Guwahati.`,
+        `In Guwahati he received initiation at Kamakhya Temple on Nilachal Hill. That initiation connects his Mayong family practice to the Shakti tradition of Kamakhya. He now works from the Mayong Ashram in Morigaon, pin 782411, and from an office on Kamakhya Temple Road, Malakhuwa, Guwahati, pin 781010. He has practised for more than 25 years.`,
+        `His approach is deliberately plain. A consultation is a conversation about what is happening in your life, not a performance. If a situation needs a doctor, a lawyer, a counsellor or a practical family conversation, he will say so. If a traditional remedy is appropriate, he explains what it is, where it will be done, how long it may take and what it costs before you decide.`,
       ],
     },
-
-    // This REPLACES the block that was duplicated verbatim on about, services,
-    // contact and every service page in v3. Each page now has its own copy.
     deep: [
       {
-        h2: 'Lineage, Training and Limits — The Verifiable Credentials',
+        h2: 'The Mayong Family Lineage',
         p: [
-          'Deepak Tantrik was born in Mayong, Assam, into a family that has practised tantra for seven generations. He later moved to Guwahati and received formal diksha at Kamakhya Temple (Shakti Peetha). His practice is based on both locations, and the two are treated as one tradition rather than as competing claims.',
-          '<strong>Verifiable credentials:</strong>',
-          '• <strong>Seven-generation Mayong lineage</strong> — family has practised in Mayong, Morigaon for 7 generations, verifiable through local elders and community records.',
-          '• <strong>Kamakhya Temple diksha</strong> — formal initiation at the Shakti Peetha on Nilachal Hill, Guwahati.',
-          '• <strong>Two physical addresses</strong> — Kamakhya Temple office (Malakhuwa, Guwahati 781010) and Mayong Ashram (Morigaon 782411), both walk-in.',
-          '• <strong>One direct phone number</strong> — +91 9706801250 reaches the practitioner directly, no call centre, no agents.',
-          '• <strong>Free first consultation</strong> — honest assessment, no obligation, no upfront payment.',
-          '',
-          'The work covers relationship and marriage problems, family conflict, business difficulties, childlessness, and situations described as a negative presence. It is rooted in Jyotish and the Mayong family tradition. The practice does not promise guaranteed results, and it does not claim to replace medical, legal, or financial advice. Those limits are stated here because they are part of how the work is done.',
+          `Mayong's reputation rests on an oral tradition passed through families rather than on a single temple or scripture. Different families preserved different rituals: prayers for protection, rites for household peace, methods for reading a difficult period and practices for recovering from conflict. Deepak Tantrik's training comes from one such family line, which he describes simply as a working tradition rather than a collection of spectacular powers.`,
+          `The lineage is seven generations deep. That does not mean every story told about Mayong is literally true. It means there is a continuous family practice, with elders who taught it and a place where it is still carried on. Visitors who want to understand the background can read the article on the history of Mayong, which separates folklore from what can reasonably be said about the tradition.`,
         ],
       },
       {
-        h2: 'Born in Mayong, Empowered at Kamakhya — The Dual Authority',
+        h2: 'Initiation at Kamakhya Temple',
         p: [
-          'Deepak Tantrik\'s family has practised in Mayong for seven generations. The name Mayong is traditionally linked to maya, or illusion, and the families there grew up with the sacred and the supernatural as ordinary parts of life. He was trained by his elders in assessment, protection, and ritual, and he continues to work from the family ashram.',
-          'He later moved to Guwahati and received formal diksha at Kamakhya Temple, which joined the family lineage with the temple tradition. Clients contact him from Assam and from other parts of India. The combination of the two locations is the practical basis of the practice, not a claim of exclusivity.',
-          '<strong>Why dual authority matters:</strong>',
-          '• <strong>Kamakhya (Shakti Peetha):</strong> Remedies tied to the goddess\'s creative/protective power — black magic removal, vashikaran, santan puja, protective kavach.',
-          '• <strong>Mayong (Lineage Capital):</strong> Generational remedies, nakshatra dosha, palm-leaf tradition, long-term mantra sadhana, family karma resolution.',
-          '• The choice of location is made during assessment based on what the case requires — not by default.',
+          `Kamakhya Temple is one of the most important Shakti sites in India, associated with the Goddess Kamakhya and with the tantric traditions of Assam. For Deepak Tantrik, initiation there was a formal step within his training, not a title he gave himself. It connects his Mayong roots to the temple tradition of Guwahati and shapes the way he works with people who come with questions about protection, relationships and timing.`,
+          `He does not claim to be the only authentic practitioner in the region or to have special powers over other people's lives. What he can point to is a specific lineage, a long period of practice, two physical addresses and one direct phone number. Those details are published so that anyone can check them before making a decision.`,
         ],
       },
       {
-        h2: 'What the Practice Does and Does Not Claim — Transparent Boundaries',
+        h2: 'What the Practice Does and Does Not Do',
         p: [
-          'The practice has run for more than 25 years, and clients come from Assam and from other parts of India. Consultations are confidential as a working rule, not as a marketing promise. The two locations allow the work to be matched to the case: Kamakhya for the temple practice, Mayong for the family tradition. What is not offered is a generic remedy applied to every problem.',
-          '<strong>What we do:</strong> Honest assessment, specific remedies where appropriate, transparent pricing, confidentiality, verifiable credentials.',
-          '<strong>What we do NOT do:</strong> Guarantee results, promise mind control, claim to cure medical conditions, replace professional advice (medical/legal/financial), accept payment before assessment, perform negative/harmful rituals.',
-          '<strong>Ethical commitment:</strong> If the honest answer is that you need a doctor, a lawyer, or a different kind of help, you will be told that instead of being sold a remedy.',
+          `The practice addresses situations such as relationship strain, family dispute, business uncertainty, delayed marriage, a feeling of persistent negativity and questions about a birth chart. In each case the first step is assessment. Some problems have ordinary causes. A financial difficulty may need a plan, an illness may need a doctor, and a conflict may need mediation. Saying that is part of honest guidance.`,
+          `Where a traditional remedy is appropriate, it may involve prayer, a protective ritual, mantra recitation or a family observance at Mayong Ashram or the Kamakhya office. Deepak Tantrik does not perform rituals to harm, bind or control another person, and he declines requests for revenge or manipulation. The first consultation is free, and you will never be pressed to accept a remedy.`,
         ],
       },
       {
-        h2: 'The Mayong Lineage — Seven Generations of Living Tradition',
+        h2: 'Staying in Touch',
         p: [
-          'The Mayong lineage is not a marketing story — it is a living family tradition. For seven generations, the family has practised in Mayong, Morigaon, preserving:',
-          '• Oral transmission of mantras, rituals, and assessment methods',
-          '• Palm-leaf manuscripts (some held by the family, some in the Mayong Central Museum)',
-          '• Practical application for protection, healing, and conflict resolution',
-          '• Ethical framework: used for welfare, never for harm',
-          '',
-          'Deepak Tantrik is the current holder of this lineage. The knowledge is passed through practice, not performance. Clients sometimes ask to see the lineage — local elders in Mayong and Morigaon can verify the family\'s continuous practice.',
-        ],
-      },
-      {
-        h2: 'Kamakhya Temple Diksha — Formal Initiation at the Shakti Peetha',
-        p: [
-          'Kamakhya Temple on Nilachal Hill is one of the 51 Shakti Peethas, where the yoni of Goddess Sati fell. Formal diksha here means:',
-          '• Initiation into the Shakta Tantra tradition (Goddess as supreme)',
-          '• Authority to perform remedies tied to the Shakti Peetha',
-          '• Connection to the Das Mahavidya tradition (10 Wisdom Goddesses)',
-          '• Recognition within the practitioner community at Kamakhya',
-          '',
-          'This diksha is not a certificate you download — it is a living transmission from guru to disciple, recognised by the temple\'s hereditary priests and practitioner community. It is the basis for remedies performed at the Kamakhya Temple office.',
+          `Consultations can be by phone, WhatsApp or in person. The same number, +91 9706801250, reaches Deepak Tantrik directly and is the only contact number published on this site. Email is deepaktantrik@assamtantrik.co. If you plan to visit the Mayong Ashram or the Guwahati office, call ahead so that the time and place can be confirmed.`,
+          `The first conversation is confidential and free. Bring a plain account of what has happened and, where relevant, your date, time and place of birth. You do not need to prepare a speech or bring anything special. The aim is simply to understand whether the tradition has something useful to offer your situation.`,
         ],
       },
     ],
-
     faqs: [
       {
         q: 'How long has Deepak Tantrik been practising?',
-        a: 'Over 25 years. He belongs to a seven-generation family tantra lineage in Mayong and received formal diksha at the Kamakhya Temple, Guwahati.',
+        a: 'More than 25 years. He was trained within his family lineage in Mayong from a young age and later received initiation at Kamakhya Temple in Guwahati.',
       },
       {
-        q: 'Is Deepak Tantrik a genuine Mayong tantra practitioner?',
-        a: 'Yes. His family has practised tantra in Mayong, Morigaon for seven generations, which local elders can verify, and he holds formal initiation from the Kamakhya Temple. His practice is traditional and lineage-based.',
+        q: 'What does seven-generation lineage mean?',
+        a: 'It means his family has carried the tantra practice in Mayong for seven generations. The tradition is passed down through training and family observance rather than through a public institution.',
       },
       {
-        q: 'Does Deepak Tantrik guarantee results?',
-        a: 'No genuine practitioner can guarantee a specific outcome, and he will not claim to. What he does commit to is an honest assessment of your situation, a clear explanation of what a remedy can and cannot achieve, transparent pricing before any work begins, and strict confidentiality.',
+        q: 'Where does he practise?',
+        a: 'At the Mayong Ashram in Morigaon district, pin 782411, and at an office on Kamakhya Temple Road, Malakhuwa, Guwahati, pin 781010. The first conversation can also be by phone or WhatsApp.',
       },
       {
-        q: 'Can I verify the Mayong lineage?',
-        a: 'Yes. Local elders in Mayong and Morigaon can verify the family\'s seven-generation continuous practice. The family is known in the community for their traditional work.',
+        q: 'Does he promise specific results?',
+        a: 'No. He offers an honest assessment and, where appropriate, a traditional remedy with a clear explanation of its limits and a fixed fee agreed in advance.',
       },
       {
-        q: 'What is Kamakhya diksha?',
-        a: 'Formal initiation into the Shakta Tantra tradition at the Kamakhya Temple (Shakti Peetha). It grants authority to perform remedies tied to the Shakti Peetha and connection to the Das Mahavidya tradition. It is a living guru-disciple transmission, not a downloadable certificate.',
-      },
-      {
-        q: 'Does Deepak Tantrik do online consultations?',
-        a: 'Yes. The first consultation is free by phone/WhatsApp on +91 9706801250. Remedies (if needed) are performed at the appropriate location on your behalf with photo/video confirmation.',
+        q: 'Can I verify his identity?',
+        a: 'Yes. The contact number +91 9706801250 and both addresses are consistent across the site. The verification page explains the checks you can make before paying anyone.',
       },
     ],
-    testimonial: null,
-    related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya', 'verify', 'mayong-to-kamakhya-distance'],
-
+    related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya'],
     hi: {
-      title: 'मायोंग तंत्र आचार्य दीपक तांत्रिक के बारे में | 25+ वर्ष',
-      desc:
-        'मायोंग तंत्र आचार्य दीपक तांत्रिक: 7वीं पीढ़ी वंश, कामाख्या दीक्षा, 25+ वर्ष अभ्यास। दो पते, एक नंबर। +91 9706801250 पर कॉल करें।',
+      title: 'मायोंग वंश और कामाख्या दीक्षा: दीपक तांत्रिक का परिचय',
+      desc: 'दीपक तांत्रिक का परिचय: मायोंग की सात पीढ़ियों की परंपरा, कामाख्या मंदिर में दीक्षा और 25+ वर्षों का अभ्यास। +91 9706801250 पर कॉल करें।',
       keywords: [
-        'दीपक तांत्रिक के बारे में',
-        'मायोंग तंत्र विशेषज्ञ',
-        'असली असम तांत्रिक',
-        'कामाख्या मंदिर तांत्रिक',
-        'मायोंग के सर्वश्रेष्ठ तांत्रिक',
-        'मायोंग तांत्रिक कांटैक्ट नंबर',
-        'दीपक तांत्रिक वंश',
+        'मायोंग वंश और कामाख्या दीक्षा',
+        'मायोंग तंत्र परंपरा',
         'कामाख्या दीक्षा',
-        'असली तांत्रिक सत्यापन',
+        'दीपक तांत्रिक अभ्यास',
+        'असम तांत्रिक परंपरा',
+        'मायोंग पारिवारिक वंश',
       ],
-      h1: 'दीपक तांत्रिक के बारे में',
-      sub: 'एक असली मायोंग तंत्र आचार्य की यात्रा — जिनका जन्म मायोंग में हुआ, दीक्षा कामाख्या मंदिर (शक्तिपीठ) में, 25+ वर्ष का नैतिक अभ्यास। सत्यापन योग्य प्रमाण, पारदर्शी सीमाएं।',
+      h1: 'मायोंग वंश और कामाख्या दीक्षा: दीपक तांत्रिक का परिचय',
+      sub: 'मायोंग के पारंपरिक तांत्रिक, कामाख्या मंदिर में दीक्षित, जिनका अभ्यास नाटकीय वादों की जगह सावधान आकलन पर टिका है।',
       lead: {
-        h2: 'एक सच्चे वैदिक गुरु की यात्रा — वंश, दीक्षा और अभ्यास',
-        img: '/images/portrait.jpg',
-        imgAlt: 'दीपक तांत्रिक, मायोंग तंत्र आचार्य, कामाख्या मंदिर गुवाहाटी से दीक्षित',
+        h2: 'वंश, प्रशिक्षण और दैनिक अभ्यास',
         p: [
-          'दीपक तांत्रिक की यात्रा असम के प्राचीन पवित्र भूमि मायोंग और कामाख्या मंदिर में शुरू हुई। तांत्रिक चिकित्सकों की सात-पीढ़ी वाले परिवार में जन्मे, उन्हें बहुत कम उम्र से ही वैदिक ज्योतिष और आध्यात्मिक चिकित्सा के रहस्यों से परिचित कराया गया। उनके प्रारंभिक वर्ष परिवार की परंपरा में वरिष्ठ गुरुओं के मार्गदर्शन में जटिल मंत्र, अनुष्ठान, और ब्रह्मांडीय ऊर्जा का विज्ञान सीखने में बीते।',
-          '25 वर्षों से अधिक के निरंतर अभ्यास के साथ, वे असम और देश के अन्य हिस्सों से आने वाले लोगों का मार्गदर्शन करते हैं। लोग गुवाहाटी और मायोंग दोनों जगह परामर्श के लिए आते हैं, और कई फोन या व्हाट्सएप से पूरे भारत और विदेश से परामर्श लेते हैं।',
-          'अभ्यास को नैतिक और हानिरहित के रूप में प्रस्तुत किया गया है: इसका उपयोग सुरक्षा और मरम्मत के लिए किया जाता है, किसी को नुकसान पहुंचाने के लिए नहीं। यह ज्योतिष और मायोंग पारिवारिक परंपरा में निहित है, और यह चिकित्सकीय, कानूनी, या वित्तीय सलाह का विकल्प नहीं है।',
-          'एक परामर्श वास्तव में क्या हो रहा है इसके बारे में एक बातचीत है। यदि उपाय उपयुक्त है, तो इसे कुछ भी शुरू होने से पहले समझाया और उद्धृत किया जाता है। कोई परिणाम गारंटीड नहीं है, और सीमाएं प्रतिबद्ध होने से पहले बताई जाती हैं।',
+          `दीपक तांत्रिक का जन्म मायोंग में हुआ, जो मोरिगांव जिले, असम का एक गांव क्षेत्र है और क्षेत्रीय लोक-परंपरा में तंत्र से जुड़े लंबे संबंध के लिए जाना जाता है। उनका परिवार सात पीढ़ियों से इस परंपरा का अभ्यास करता आया है। वे वहीं पले-बढ़े और परिवार के बुजुर्गों से मंत्र, अनुष्ठान और ज्योतिष सीखा, फिर गुवाहाटी आए।`,
+          `गुवाहाटी में उन्होंने नीलाचल पहाड़ी के कामाख्या मंदिर में दीक्षा प्राप्त की। यह दीक्षा उनके मायोंग पारिवारिक अभ्यास को कामाख्या की शक्ति परंपरा से जोड़ती है। अब वे मोरिगांव जिले के मायोंग आश्रम, पिन 782411, और गुवाहाटी के कामाख्या मंदिर मार्ग, मलाखुवा, पिन 781010 पर एक कार्यालय से काम करते हैं। उन्हें 25+ वर्षों का अभ्यास है।`,
+          `उनका तरीका जानबूझकर सीधा है। परामर्श आपके जीवन में क्या हो रहा है इस पर बातचीत है, कोई प्रदर्शन नहीं। यदि स्थिति के लिए डॉक्टर, वकील, काउंसलर या परिवार में सीधी बातचीत जरूरी है, तो वे साफ कहेंगे। यदि पारंपरिक उपाय उपयुक्त है, तो कुछ तय करने से पहले वे बताएंगे कि वह क्या है, कहां होगा, कितना समय लग सकता है और शुल्क क्या है।`,
         ],
       },
       deep: [
         {
-          h2: 'वंश, प्रशिक्षण और सीमाएं — सत्यापन योग्य प्रमाण',
+          h2: 'मायोंग पारिवारिक वंश',
           p: [
-            'दीपक तांत्रिक का जन्म असम के मायोंग में हुआ, एक परिवार में जो सात पीढ़ियों से तंत्र का अभ्यास कर रहा है। बाद में वे गुवाहाटी चले गए और कामाख्या मंदिर (शक्तिपीठ) में औपचारिक दीक्षा प्राप्त की। उनका अभ्यास दोनों स्थानों पर आधारित है, और दोनों को प्रतिस्पर्धी दावों के बजाय एक परंपरा के रूप में माना जाता है।',
-            '<strong>सत्यापन योग्य प्रमाण:</strong>',
-            '• <strong>सात-पीढ़ी मायोंग वंश</strong> — परिवार ने मोरीगांव के मायोंग में 7 पीढ़ियों तक अभ्यास किया है, स्थानीय बुजुर्गों और सामुदायिक रिकॉर्ड के माध्यम से सत्यापन योग्य।',
-            '• <strong>कामाख्या मंदिर दीक्षा</strong> — नीलाचल पहाड़ी, गुवाहाटी पर शक्तिपीठ पर औपचारिक दीक्षा।',
-            '• <strong>दो भौतिक पते</strong> — कामाख्या मंदिर कार्यालय (मलाखुवा, गुवाहाटी 781010) और मायोंग आश्रम (मोरीगांव 782411), दोनों वॉक-इन।',
-            '• <strong>एक सीधा फोन नंबर</strong> — +91 9706801250 सीधे चिकित्सक तक पहुंचाता है, कोई कॉल सेंटर नहीं, कोई एजेंट नहीं।',
-            '• <strong>निःशुल्क पहला परामर्श</strong> — ईमानदार आकलन, कोई बाध्यता नहीं, कोई अग्रिम भुगतान नहीं।',
-            '',
-            'कार्य में संबंध और विवाह की समस्याएं, पारिवारिक संघर्ष, व्यापार की कठिनाइयां, संतानहीनता, और वे स्थितियां शामिल हैं जिन्हें लोग नकारात्मक या हानिकारक उपस्थिति के रूप में वर्णित करते हैं। यह ज्योतिष और मायोंग पारिवारिक परंपरा में निहित है। अभ्यास गारंटीड परिणाम का वादा नहीं करता, और यह चिकित्सकीय, कानूनी, या वित्तीय सलाह का विकल्प होने का दावा नहीं करता। वे सीमाएं यहां बताई गई हैं क्योंकि वे कार्य करने के तरीके का हिस्सा हैं।',
+            `मायोंग की पहचान किसी एक मंदिर या ग्रंथ से अधिक परिवारों में चली आ रही मौखिक परंपरा से बनी है। अलग-अलग परिवारों ने अलग विधियां सहेजीं: सुरक्षा की प्रार्थना, घर की शांति के अनुष्ठान, कठिन समय को पढ़ने के तरीके और टकराव से उबरने के अभ्यास। दीपक तांत्रिक का प्रशिक्षण ऐसी ही एक पारिवारिक धारा से आता है, जिसे वे चमत्कारी शक्तियों के संग्रह की जगह एक व्यावहारिक परंपरा कहते हैं।`,
+            `यह वंश सात पीढ़ियों का है। इसका अर्थ यह नहीं कि मायोंग की हर कथा अक्षरशः सच है। इसका अर्थ है कि एक सतत पारिवारिक अभ्यास है, ऐसे बुजुर्ग जिन्होंने उसे सिखाया और एक स्थान जहां वह आज भी जारी है। जो लोग पृष्ठभूमि समझना चाहते हैं वे मायोंग के इतिहास वाला लेख पढ़ सकते हैं, जो लोक-कथाओं और परंपरा के बारे में जिम्मेदारी से कही जा सकने वाली बातों में अंतर करता है।`,
           ],
         },
         {
-          h2: 'मायोंग में जन्म, कामाख्या में सशक्त — दोहरा अधिकार',
+          h2: 'कामाख्या मंदिर में दीक्षा',
           p: [
-            'दीपक तांत्रिक का परिवार मायोंग में सात पीढ़ियों से अभ्यास कर रहा है। नाम मायोंग पारंपरिक रूप से माया, या भ्रम से जुड़ा है, और वहां के परिवार पवित्र और अलौकिक को जीवन के सामान्य हिस्सों के रूप में विकसित हुए। उन्होंने अपने बड़ों से आकलन, सुरक्षा, और अनुष्ठान में प्रशिक्षण लिया, और वे पारिवारिक आश्रम से काम करना जारी रखते हैं।',
-            'बाद में वे गुवाहाटी चले गए और कामाख्या मंदिर में औपचारिक दीक्षा प्राप्त की, जिससे पारिवारिक वंश मंदिर परंपरा से जुड़ गया। ग्राहक उनसे असम और भारत के अन्य हिस्सों से संपर्क करते हैं। दो स्थानों का संयोजन अभ्यास का व्यावहारिक आधार है, विशिष्टता का दावा नहीं।',
-            '<strong>दोहरा अधिकार क्यों मायने रखता है:</strong>',
-            '• <strong>कामाख्या (शक्तिपीठ):</strong> देवी की रचनात्मक/सुरक्षात्मक शक्ति से जुड़े उपाय — काला जादू हटाना, वशीकरण, संतान पूजा, सुरक्षा कवच।',
-            '• <strong>मायोंग (वंश राजधानी):</strong> पीढ़ीगत उपाय, नक्षत्र दोष, ताड़पत्र परंपरा, दीर्घकालिक मंत्र साधना, पारिवारिक कर्म समाधान।',
-            '• स्थान का चुनाव आकलन के दौरान किया जाता है, इस आधार पर कि मामले को क्या चाहिए — डिफ़ॉल्ट रूप से नहीं।',
+            `कामाख्या मंदिर भारत के प्रमुख शक्ति स्थलों में है, जो देवी कामाख्या और असम की तांत्रिक परंपराओं से जुड़ा है। दीपक तांत्रिक के लिए वहां दीक्षा उनके प्रशिक्षण का औपचारिक चरण था, कोई स्वयं दिया हुआ शीर्षक नहीं। यह उनकी मायोंग जड़ों को गुवाहाटी की मंदिर परंपरा से जोड़ता है और उन लोगों के लिए उनके काम का ढंग तय करता है जो सुरक्षा, रिश्तों और समय के सवाल लेकर आते हैं।`,
+            `वे यह दावा नहीं करते कि इस क्षेत्र में केवल वही असली तांत्रिक हैं या उनके पास दूसरों के जीवन पर विशेष शक्ति है। वे जो बता सकते हैं वह है एक स्पष्ट वंश, लंबा अभ्यास, दो भौतिक पते और एक सीधा फोन नंबर। ये विवरण इसलिए प्रकाशित हैं ताकि कोई भी निर्णय लेने से पहले उन्हें जांच सके।`,
           ],
         },
         {
-          h2: 'अभ्यास क्या करता है और क्या नहीं करता — पारदर्शी सीमाएं',
+          h2: 'अभ्यास क्या करता है और क्या नहीं',
           p: [
-            'अभ्यास 25+ वर्षों से चल रहा है, और ग्राहक असम और भारत के अन्य हिस्सों से आते हैं। परामर्श एक कार्य नियम के रूप में गोपनीय हैं, मार्केटिंग वादा नहीं। दो स्थान कार्य को मामले से मिलाने की अनुमति देते हैं: मंदिर अभ्यास के लिए कामाख्या, पारिवारिक परंपरा के लिए मायोंग। जो पेश नहीं किया जाता वह है हर समस्या पर लागू एक सामान्य उपाय।',
-            '<strong>हम क्या करते हैं:</strong> ईमानदार आकलन, जहां उपयुक्त हो विशिष्ट उपाय, पारदर्शी मूल्य निर्धारण, गोपनीयता, सत्यापन योग्य प्रमाण।',
-            '<strong>हम क्या <em>नहीं</em> करते:</strong> परिणाम की गारंटी, माइंड कंट्रोल का वादा, चिकित्सकीय स्थिति ठीक करने का दावा, पेशेवर सलाह (चिकित्सकीय/कानूनी/वित्तीय) का विकल्प, आकलन से पहले भुगतान स्वीकार करना, नकारात्मक/हानिकारक अनुष्ठान करना।',
-            '<strong>नैतिक प्रतिबद्धता:</strong> यदि ईमानदार उत्तर यह है कि आपको एक डॉक्टर, एक वकील, या एक अलग तरह की मदद की जरूरत है, तो आपको वही बताया जाएगा — उपाय बेचने के बजाय।',
+            `यह अभ्यास रिश्तों के तनाव, पारिवारिक विवाद, व्यापार की अनिश्चितता, विवाह में देरी, लगातार नकारात्मकता के एहसास और जन्म कुंडली के सवालों से जुड़ी स्थितियों को देखता है। हर मामले में पहला कदम आकलन है। कुछ समस्याओं का कारण सामान्य होता है। आर्थिक कठिनाई के लिए योजना, बीमारी के लिए डॉक्टर और टकराव के लिए मध्यस्थता की जरूरत हो सकती है। यह कहना ईमानदार मार्गदर्शन का हिस्सा है।`,
+            `जहां पारंपरिक उपाय उपयुक्त होता है, वहां प्रार्थना, सुरक्षा अनुष्ठान, मंत्र पाठ या मायोंग आश्रम अथवा कामाख्या कार्यालय में पारिवारिक विधि हो सकती है। दीपक तांत्रिक किसी को नुकसान पहुंचाने, बांधने या नियंत्रित करने वाला अनुष्ठान नहीं करते और बदले या वश में करने की मांग अस्वीकार करते हैं। पहला परामर्श निःशुल्क है और आप पर उपाय स्वीकारने का दबाव कभी नहीं डाला जाएगा।`,
           ],
         },
         {
-          h2: 'मायोंग वंश — जीवित परंपरा की सात पीढ़ियां',
+          h2: 'संपर्क में रहना',
           p: [
-            'मायोंग वंश एक मार्केटिंग कहानी नहीं है — यह एक जीवित पारिवारिक परंपरा है। सात पीढ़ियों के लिए, परिवार ने मोरीगांव के मायोंग में अभ्यास किया है, संरक्षित करते हुए:',
-            '• मंत्रों, अनुष्ठानों, और आकलन विधियों का मौखिक संचरण',
-            '• ताड़पत्र पांडुलिपियां (कुछ परिवार के पास, कुछ मायोंग केंद्रीय संग्रहालय में)',
-            '• सुरक्षा, उपचार, और संघर्ष समाधान के लिए व्यावहारिक अनुप्रयोग',
-            '• नैतिक ढांचा: कल्याण के लिए उपयोग, कभी नुकसान के लिए नहीं',
-            '',
-            'दीपक तांत्रिक इस वंश के वर्तमान धारक हैं। ज्ञान अभ्यास के माध्यम से पारित होता है, प्रदर्शन के माध्यम से नहीं। ग्राहक कभी-कभी वंश देखने के लिए कहते हैं — मायोंग और मोरीगांव के स्थानीय बुजुर्ग परिवार के निरंतर अभ्यास को सत्यापित कर सकते हैं।',
-          ],
-        },
-        {
-          h2: 'कामाख्या मंदिर दीक्षा — शक्तिपीठ पर औपचारिक दीक्षा',
-          p: [
-            'नीलाचल पहाड़ी पर स्थित कामाख्या मंदिर 51 शक्तिपीठों में से एक है, जहां देवी सती की योनि गिरी। यहां औपचारिक दीक्षा का अर्थ है:',
-            '• शाक्त तंत्र परंपरा में दीक्षा (देवी को परम मानकर)',
-            '• शक्तिपीठ से जुड़े उपाय करने का अधिकार',
-            '• दस महाविद्या परंपरा (10 बुद्धि देवियां) से संबंध',
-            '• कामाख्या के चिकित्सक समुदाय में मान्यता',
-            '',
-            'यह दीक्षा कोई डाउनलोड करने योग्य प्रमाणपत्र नहीं है — यह गुरु से शिष्य तक एक जीवित संचरण है, जिसे मंदिर के वंशानुगत पुजारियों और चिकित्सक समुदाय द्वारा मान्यता प्राप्त है। यह कामाख्या मंदिर कार्यालय में किए जाने वाले उपायों का आधार है।',
+            `परामर्श फोन, व्हाट्सएप या सामने हो सकता है। +91 9706801250 सीधे दीपक तांत्रिक तक पहुंचता है और इस साइट पर प्रकाशित एकमात्र संपर्क नंबर है। ईमेल deepaktantrik@assamtantrik.co है। यदि आप मायोंग आश्रम या गुवाहाटी कार्यालय आना चाहते हैं तो पहले कॉल करें ताकि समय और स्थान की पुष्टि हो सके।`,
+            `पहली बातचीत गोपनीय और निःशुल्क है। जो हुआ उसका सीधा विवरण और जरूरत हो तो जन्म तिथि, समय और स्थान साथ रखें। कोई भाषण तैयार करने या विशेष चीज लाने की जरूरत नहीं। उद्देश्य केवल यह समझना है कि परंपरा आपकी स्थिति के लिए कुछ उपयोगी दे सकती है या नहीं।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'दीपक तांत्रिक कितने वर्षों से अभ्यास कर रहे हैं?',
-          a: '25 वर्षों से अधिक। वे मायोंग में सात-पीढ़ी पारिवारिक तंत्र वंश से हैं और उन्हें कामाख्या मंदिर, गुवाहाटी से औपचारिक दीक्षा मिली है।',
+          q: 'दीपक तांत्रिक कितने समय से अभ्यास कर रहे हैं?',
+          a: '25+ वर्षों से। उन्होंने मायोंग में अपने पारिवारिक वंश में कम उम्र से प्रशिक्षण लिया और बाद में गुवाहाटी के कामाख्या मंदिर में दीक्षा प्राप्त की।',
         },
         {
-          q: 'क्या दीपक तांत्रिक असली मायोंग तंत्र आचार्य हैं?',
-          a: 'हां। उनका परिवार मोरीगांव के मायोंग में सात पीढ़ियों से तंत्र का अभ्यास कर रहा है, जिसे स्थानीय बुजुर्ग सत्यापित कर सकते हैं, और उनके पास कामाख्या मंदिर से औपचारिक दीक्षा भी है। उनका अभ्यास पारंपरिक और वंश-आधारित है।',
+          q: 'सात पीढ़ियों के वंश का क्या अर्थ है?',
+          a: 'इसका अर्थ है कि उनका परिवार सात पीढ़ियों से मायोंग में तंत्र अभ्यास करता आ रहा है। यह परंपरा किसी सार्वजनिक संस्था के बजाय प्रशिक्षण और पारिवारिक आचरण से चली आ रही है।',
         },
         {
-          q: 'क्या दीपक तांत्रिक परिणाम की गारंटी देते हैं?',
-          a: 'कोई असली चिकित्सक किसी विशेष परिणाम की गारंटी नहीं दे सकता और वे ऐसा दावा नहीं करते। वे यह प्रतिबद्ध करते हैं कि आपकी स्थिति का ईमानदार आकलन करेंगे, उपाय की सीमा स्पष्ट बताएंगे, कार्य शुरू होने से पहले शुल्क पारदर्शिता से बताएंगे, और गोपनीयता बनाए रखेंगे।',
+          q: 'वे कहां अभ्यास करते हैं?',
+          a: 'मोरिगांव जिले के मायोंग आश्रम, पिन 782411, और गुवाहाटी के कामाख्या मंदिर मार्ग, मलाखुवा, पिन 781010 स्थित कार्यालय में। पहली बातचीत फोन या व्हाट्सएप पर भी हो सकती है।',
         },
         {
-          q: 'क्या मैं मायोंग वंश को सत्यापित कर सकता हूँ?',
-          a: 'हां। मायोंग और मोरीगांव के स्थानीय बुजुर्ग परिवार के सात-पीढ़ी निरंतर अभ्यास को सत्यापित कर सकते हैं। समुदाय में परिवार अपने पारंपरिक कार्य के लिए जाना जाता है।',
+          q: 'क्या वे निश्चित परिणाम का वादा करते हैं?',
+          a: 'नहीं। वे ईमानदार आकलन और जहां उपयुक्त हो वहां पारंपरिक उपाय देते हैं, जिसकी सीमाएं साफ बताई जाती हैं और शुल्क पहले तय किया जाता है।',
         },
         {
-          q: 'कामाख्या दीक्षा क्या है?',
-          a: 'कामाख्या मंदिर (शक्तिपीठ) पर शाक्त तंत्र परंपरा में औपचारिक दीक्षा। यह शक्तिपीठ से जुड़े उपाय करने का अधिकार और दस महाविद्या परंपरा से संबंध देती है। यह एक जीवित गुरु-शिष्य संचरण है, डाउनलोड करने योग्य प्रमाणपत्र नहीं।',
-        },
-        {
-          q: 'क्या दीपक तांत्रिक ऑनलाइन परामर्श देते हैं?',
-          a: 'हां। पहला परामर्श +91 9706801250 पर फोन/व्हाट्सएप द्वारा निःशुल्क है। उपाय (यदि आवश्यक) उपयुक्त स्थान पर आपकी ओर से किए जाते हैं, फोटो/वीडियो पुष्टि के साथ।',
+          q: 'क्या मैं उनकी पहचान की पुष्टि कर सकता हूं?',
+          a: 'हां। संपर्क नंबर +91 9706801250 और दोनों पते पूरी साइट पर एक ही हैं। पहचान पृष्ठ उन जांचों के बारे में बताता है जो किसी को भुगतान करने से पहले की जा सकती हैं।',
         },
       ],
-      testimonial: null,
-      related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya', 'verify', 'mayong-to-kamakhya-distance'],
+      related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya'],
     },
   },
 
-  // =====================================================================
   servicesPage: {
     slug: 'services',
     file: 'services',
@@ -484,702 +317,553 @@ module.exports = {
     priority: '0.9',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-04-08',
+    dateModified: '2026-12-20',
 
-    title: 'Tantrik Services in Kamakhya & Mayong | Deepak Tantrik',
-    desc:
-      'Tantrik services in Kamakhya & Mayong: black magic, love problems, vashikaran, business, childlessness, kundli. 25+ years. Free consult. +91 9706801250',
+    title: 'Tantrik Services in Assam | Kamakhya & Mayong Guidance',
+    desc: 'Traditional guidance at Kamakhya and Mayong: relationships, family disputes, kala jadu assessment, vashikaran ethics and kundli. Call +91 9706801250.',
     keywords: [
-      'tantrik services kamakhya',
-      'tantrik in guwahati',
-      'best tantrik in kamakhya',
+      'tantrik services assam',
+      'kamakhya tantrik services',
       'mayong tantrik services',
-      'kamakhya mandir tantrik puja',
-      'kamakhya tantrik contact number',
-      'assam tantrik',
-      'tantrik services mayong',
-      'spiritual remedies kamakhya',
-      'genuine tantrik services',
+      'assam temple services',
+      'deepak tantrik services',
+      'assam puja services',
     ],
-    h1: 'Our Spiritual Services — Performed Personally by Deepak Tantrik',
-    sub: 'Every remedy below is performed at the Kamakhya Temple, Guwahati or the Mayong Ashram, Assam, by Deepak Tantrik personally. Free first consultation. No assistants, no agents, no packages.',
-
-    // Blurbs here, one line per service, in the order they should render.
-    // Titles are pulled from each service's own page so the hub can never drift.
+    h1: 'Tantrik Services at Kamakhya &amp; Mayong',
+    sub: 'A small set of focused services, each with its own page, its own limits and one direct phone number.',
     order: [
       'love-problem-solution-kamakhya',
       'husband-wife-dispute-mayong',
       'black-magic-removal-kamakhya',
       'vashikaran-specialist-mayong',
-      'business-problem-solution',
-      'childless-problem-solution',
-      'evil-eye-removal',
       'kundli-consultation',
-      'best-tantrik-mayong',
-      'tantrik-baba-guwahati',
     ],
-
     deep: [
       {
-        h2: 'Which Remedy Fits Your Situation? — A Decision Guide',
+        h2: 'How to Choose the Right Service',
         p: [
-          'Most people arrive unsure which service they need, and that is a reasonable place to start. The remedies below cover the situations that account for the overwhelming majority of consultations:',
-          '<strong>Relationship & Marriage:</strong> Love problem solution, husband-wife dispute, vashikaran (for existing bonds with obstructions).',
-          '<strong>Protection & Removal:</strong> Black magic removal, evil eye/nazar removal, protective kavach.',
-          '<strong>Life Direction:</strong> Business problem solution (Vastu, muhurat), childless problem solution (nakshatra dosha, timing), kundli consultation (marriage, career, timing).',
-          '<strong>Location-Based:</strong> Best tantrik in Mayong (lineage), Tantrik baba in Guwahati (Kamakhya temple practice).',
-          '',
-          'If your situation does not obviously match one of these, <a href="/contact">contact Deepak Tantrik</a> and describe what is happening. He will tell you honestly whether a remedy is appropriate, which one, and what it can realistically achieve. Nobody is ever charged for that assessment.',
+          `It is common to arrive unsure which service applies. A relationship problem may really be a family dispute, and a run of bad luck may turn out to have a practical cause. You do not need to diagnose yourself before calling. Describe what has been happening in ordinary language, and the first conversation will help identify whether any of the services below is relevant.`,
+          `Each service page explains the scope, the process and the limits in more detail. Read the page that seems closest to your situation, but do not feel bound by it. The assessment is free and there is no pressure to book a remedy.`,
         ],
       },
       {
-        h2: 'What Happens at Your First Consultation — The Honest Process',
+        h2: 'A Shared Way of Working',
         p: [
-          'The first consultation is <strong>free</strong> and carries <strong>no obligation</strong>. It begins with your situation in your own words, followed by astrological reading of your kundli where relevant, and then a plain explanation of what is causing the difficulty and what a remedy would involve.',
-          '<strong>Fees are quoted in full before anything begins</strong>, and the number on this site (+91 9706801250) reaches Deepak Tantrik directly, with no middleman adding a commission.',
-          'Rituals are performed in person, at the Kamakhya Temple in Guwahati or at the Mayong Ashram in Morigaon, depending on which is appropriate for the case. You are told in advance where and when, and what to bring.',
-          '<strong>Remote option:</strong> For clients outside Assam, the remedy is performed at the appropriate location on your behalf. You receive photo/video confirmation. No travel needed.',
+          `Every service follows the same basic discipline. First, listen and assess. Second, explain whether a traditional response is appropriate at all. Third, if a remedy is agreed, state what will be done, whether it happens at the Kamakhya Temple Road office in Guwahati or the Mayong Ashram in Morigaon, how long it may take and the fixed fee.`,
+          `The practice is protective and reconciliatory. Deepak Tantrik does not perform rituals meant to harm anyone, does not offer control over another person and does not use fear to sell a remedy. Where a doctor, lawyer or counsellor is needed, that will be said plainly.`,
         ],
       },
       {
-        h2: 'Why the Location Matters as Much as the Ritual — Kamakhya vs Mayong',
+        h2: 'Two Locations, One Contact Number',
         p: [
-          'The same ritual performed in an ordinary room and the same ritual performed at a Shakti Peetha are not equivalent. Kamakhya is one of the 51 Shakti Peethas and a major seat of Shakti in the region; Mayong has a long association with tantra in Assamese tradition, and its palm-leaf texts are part of that history. Deepak Tantrik holds a Mayong family lineage and formal initiation at Kamakhya, so he can draw on both.',
-          '<strong>Kamakhya Temple (Malakhuwa, Guwahati 781010):</strong> Shakti Peetha authority remedies — black magic removal tied to site, vashikaran using temple power, santan puja, protective kavach, muhurat selection for launches.',
-          '<strong>Mayong Ashram (Morigaon 782411):</strong> Seven-generation lineage authority — generational nakshatra dosha, palm-leaf tradition mantras, long-term mantra sadhana, family karma resolution, deep black magic workings.',
-          '<strong>The choice is made during assessment</strong> — you are told which location and why before any travel. This is also the practical reason <a href="/best-tantrik-mayong">the best tantrik in Mayong</a> and the best tantrik in Kamakhya can often be the same person, and why clients travelling from outside Assam frequently ask about the <a href="/mayong-to-kamakhya-distance">Mayong to Kamakhya distance</a> before they visit. It is about 80 kilometres, and he practises at both ends.',
+          `Some matters suit the Mayong family lineage and the quiet of the ashram in Morigaon. Others fit the Kamakhya Temple setting in Guwahati. You will be told which location is recommended and why, and most people only need one of them. If you cannot travel, the first conversation and later confirmation can be handled by phone or WhatsApp.`,
+          `The number is +91 9706801250. It reaches Deepak Tantrik directly, and it is the same number for every service on this page. There are no agents, call centres or separate booking lines.`,
         ],
       },
       {
-        h2: 'Fee Transparency — No Packages, No Surprises',
+        h2: 'What Happens After the First Call',
         p: [
-          '<strong>First consultation: FREE</strong> — honest assessment, no obligation.',
-          '<strong>If remedy indicated:</strong> Fixed fee quoted upfront before any work begins. Fee depends on remedy type, location, complexity, materials, time.',
-          '<strong>No monthly packages</strong>, no percentage of income, no "top-up" fees, no bundles.',
-          '<strong>Fee does not change</strong> after you agree. Payment directly to practitioner — no agents, no intermediaries, no third-party links.',
-          '<strong>If assessment says no remedy needed:</strong> You pay nothing. The consultation was free.',
+          `If the first conversation points to a particular service, the next step is usually a closer look at dates, events and what has already been tried. You may be asked to bring birth details for a kundli reading, or to describe how a dispute began for a family consultation. Nothing is performed during that first call.`,
+          `If the matter is urgent because of safety, health or a legal deadline, say so at the start. The appropriate response may be to direct you to a doctor, lawyer, counsellor or support service before any traditional work is considered.`,
         ],
       },
     ],
-
     faqs: [
       {
-        q: 'Do you perform the rituals yourself?',
-        a: 'Yes. Every remedy on this page is performed by Deepak Tantrik personally. There are no assistants carrying out the work and no agents taking a commission. Calling +91 9706801250 reaches him directly.',
+        q: 'Do I need to know which service I need?',
+        a: 'No. Describe your situation in your own words and the free first conversation will help identify whether any traditional service is appropriate.',
       },
       {
-        q: 'Where are rituals performed?',
-        a: 'In person, at either the Kamakhya Temple in Malakhuwa, Guwahati (pin 781010) or the Mayong Ashram in Morigaon (pin 782411). Which one is used depends on the remedy, and you are told in advance.',
+        q: 'Are the services performed in person only?',
+        a: 'No. The first consultation can be by phone or WhatsApp. If a remedy is agreed, it is performed at the Kamakhya office or Mayong Ashram, and confirmation can be sent to you.',
       },
       {
-        q: 'Is the first consultation really free?',
-        a: 'Yes, and there is no obligation to proceed afterwards. During it you get an honest assessment of your situation and a full explanation of cost. If a remedy is not appropriate, he will say so.',
+        q: 'Is there a common fee for all services?',
+        a: 'No. Each situation is different. If a specific remedy is assessed as appropriate, its fixed fee is explained before any work begins, and the first consultation is free.',
       },
       {
-        q: 'Can I get a remedy without visiting?',
-        a: 'Yes. First consultation is by phone/WhatsApp. Remedies (if needed) are performed at the appropriate location on your behalf with photo/video confirmation. Many clients never visit.',
+        q: 'Do you offer rituals to control someone?',
+        a: 'No. Deepak Tantrik does not offer rituals to control or bind another person. Requests to influence an unwilling person are declined.',
       },
       {
-        q: 'Do you sell packages or monthly plans?',
-        a: 'No. There are no packages, no monthly arrangements, no bundles. Each remedy is quoted as a fixed amount. The first consultation is free.',
-      },
-      {
-        q: 'How do I know which service I need?',
-        a: 'Describe your situation on the free call (+91 9706801250). The assessment will tell you which remedy (if any) is appropriate. You are not expected to know in advance.',
+        q: 'Where can I read the limits of each service?',
+        a: 'Each service page has a section on ordinary causes and honest limits. The verification page also explains how to assess any practitioner before paying.',
       },
     ],
-    testimonial: null,
-    related: ['black-magic-removal-kamakhya', 'love-problem-solution-kamakhya', 'vashikaran-specialist-mayong', 'husband-wife-dispute-mayong', 'business-problem-solution', 'childless-problem-solution', 'evil-eye-removal', 'kundli-consultation'],
-
+    related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'contact', 'verify'],
     hi: {
-      title: 'कामाख्या और मायोंग में तांत्रिक सेवाएं | दीपक तांत्रिक',
-      desc:
-        'कामाख्या और मायोंग में तांत्रिक सेवाएं: काला जादू, प्रेम समस्या, वशीकरण, व्यापार, संतान दोष, कुंडली। 25+ वर्ष। निःशुल्क परामर्श। +91 9706801250',
+      title: 'असम में तांत्रिक सेवाएं | कामाख्या और मायोंग मार्गदर्शन',
+      desc: 'कामाख्या और मायोंग में पारंपरिक मार्गदर्शन: रिश्ते, पारिवारिक विवाद, काला जादू आकलन, वशीकरण की सीमाएं और कुंडली। +91 9706801250।',
       keywords: [
-        'कामाख्या में तांत्रिक सेवाएं',
-        'गुवाहाटी में तांत्रिक',
-        'कामाख्या में सर्वश्रेष्ठ तांत्रिक',
+        'तांत्रिक सेवाएं असम',
+        'कामाख्या तांत्रिक सेवाएं',
         'मायोंग तांत्रिक सेवाएं',
-        'कामाख्या मंदिर तांत्रिक पूजा',
-        'कामाख्या तांत्रिक कांटैक्ट नंबर',
-        'असम तांत्रिक',
-        'मायोंग तांत्रिक सेवाएं',
-        'आध्यात्मिक उपाय कामाख्या',
-        'असली तांत्रिक सेवाएं',
+        'पारंपरिक मार्गदर्शन असम',
+        'दीपक तांत्रिक सेवाएं',
+        'असम आध्यात्मिक परामर्श',
       ],
-      h1: 'हमारी आध्यात्मिक सेवाएं — दीपक तांत्रिक द्वारा व्यक्तिगत रूप से की जाती हैं',
-      sub: 'नीचे दी गई हर सेवा दीपक तांत्रिक द्वारा व्यक्तिगत रूप से कामाख्या मंदिर, गुवाहाटी या मायोंग आश्रम, असम में की जाती है। निःशुल्क पहला परामर्श। कोई सहायक नहीं, कोई एजेंट नहीं, कोई पैकेज नहीं।',
+      h1: 'कामाख्या और मायोंग में तांत्रिक सेवाएं',
+      sub: 'कुछ चुनी हुई सेवाएं, हर एक का अपना पृष्ठ, अपनी सीमाएं और एक सीधा फोन नंबर।',
       deep: [
         {
-          h2: 'आपकी स्थिति के लिए कौन सा उपाय उपयुक्त है? — एक निर्णय गाइड',
+          h2: 'सही सेवा कैसे चुनें',
           p: [
-            'अधिकांश लोग अनिश्चित होते हैं कि उन्हें किस सेवा की आवश्यकता है, और यह एक उचित शुरुआत है। नीचे दिए उपाय उन स्थितियों को कवर करते हैं जो परामर्श के विशाल बहुमत का हिस्सा हैं:',
-            '<strong>संबंध और विवाह:</strong> प्रेम समस्या समाधान, पति-पत्नी विवाद, वशीकरण (मौजूदा बंधन में बाधा के लिए)।',
-            '<strong>सुरक्षा और हटाना:</strong> काला जादू हटाना, बुरी नज़र/नज़र हटाना, सुरक्षा कवच।',
-            '<strong>जीवन दिशा:</strong> व्यापार समस्या समाधान (वास्तु, मुहूर्त), संतान समस्या समाधान (नक्षत्र दोष, समय), कुंडली परामर्श (विवाह, करियर, समय)।',
-            '<strong>स्थान-आधारित:</strong> मायोंग में सर्वश्रेष्ठ तांत्रिक (वंश), गुवाहाटी में तांत्रिक बाबा (कामाख्या मंदिर अभ्यास)।',
-            '',
-            'यदि आपकी स्थिति इनमें से स्पष्ट रूप से मेल नहीं खाती, तो <a href="/hi/contact">दीपक तांत्रिक से संपर्क करें</a> और बताएं कि क्या हो रहा है। वे ईमानदारी से बताएंगे कि उपाय उपयुक्त है या नहीं, कौन सा, और वह वास्तव में क्या हासिल कर सकता है। इस मूल्यांकन के लिए कभी भी कोई शुल्क नहीं लिया जाता।',
+            `अक्सर लोग यह तय नहीं कर पाते कि उनकी स्थिति किस सेवा में आती है। रिश्ते की समस्या वास्तव में पारिवारिक विवाद हो सकती है, और बुरे दौर का कारण व्यावहारिक भी हो सकता है। कॉल करने से पहले खुद से निदान करने की जरूरत नहीं। सामान्य भाषा में बताएं कि क्या हो रहा है, पहली बातचीत यह समझने में मदद करेगी कि नीचे दी गई कोई सेवा प्रासंगिक है या नहीं।`,
+            `हर सेवा पृष्ठ उसके दायरे, प्रक्रिया और सीमाओं को विस्तार से समझाता है। जो पृष्ठ आपकी स्थिति के सबसे करीब लगे उसे पढ़ें, लेकिन उससे बंधे रहने की जरूरत नहीं। आकलन निःशुल्क है और उपाय के लिए दबाव नहीं है।`,
           ],
         },
         {
-          h2: 'पहले परामर्श में क्या होता है — ईमानदार प्रक्रिया',
+          h2: 'काम करने का एक ही तरीका',
           p: [
-            'पहला परामर्श <strong>निःशुल्क</strong> है और <strong>कोई बाध्यता नहीं</strong> रखता। यह आपकी स्थिति को आपके अपने शब्दों में सुनने से शुरू होता है, जहां प्रासंगिक हो वहां आपकी कुंडली का ज्योतिषीय पठन, और फिर इस बात की स्पष्ट व्याख्या कि कठिनाई का कारण क्या है और एक उपाय में क्या शामिल होगा।',
-            '<strong>शुल्क कुछ भी शुरू होने से पहले पूरी तरह बताया जाता है</strong>, और इस साइट पर दिया नंबर (+91 9706801250) सीधे दीपक तांत्रिक तक पहुंचाता है, बीच में कोई बिचौलिया कमीशन नहीं।',
-            'अनुष्ठान व्यक्तिगत रूप से किए जाते हैं, गुवाहाटी के कामाख्या मंदिर या मोरीगांव के मायोंग आश्रम में, यह इस पर निर्भर करता है कि मामले के लिए कौन सा उपयुक्त है। आपको पहले ही बता दिया जाता है कि कहां और कब, और क्या लाना है।',
-            '<strong>दूरस्थ विकल्प:</strong> असम के बाहर के ग्राहकों के लिए, उपाय उपयुक्त स्थान पर आपकी ओर से किया जाता है। आपको फोटो/वीडियो पुष्टि मिलती है। यात्रा की आवश्यकता नहीं।',
+            `हर सेवा में एक ही बुनियादी अनुशासन है। पहले सुनना और आकलन करना। दूसरा, यह बताना कि पारंपरिक उत्तर उपयुक्त है या नहीं। तीसरा, यदि उपाय तय हो तो यह बताना कि क्या किया जाएगा, वह गुवाहाटी के कामाख्या मंदिर मार्ग कार्यालय में होगा या मोरिगांव के मायोंग आश्रम में, कितना समय लग सकता है और तय शुल्क क्या है।`,
+            `अभ्यास सुरक्षा और सामंजस्य का है। दीपक तांत्रिक किसी को नुकसान पहुंचाने वाला अनुष्ठान नहीं करते, किसी दूसरे पर नियंत्रण नहीं देते और भय से उपाय नहीं बेचते। जहां डॉक्टर, वकील या काउंसलर की जरूरत है, वहां यह साफ बताया जाता है।`,
           ],
         },
         {
-          h2: 'क्यों स्थान अनुष्ठान जितना मायने रखता है — कामाख्या बनाम मायोंग',
+          h2: 'दो स्थान, एक संपर्क नंबर',
           p: [
-            'एक सामान्य कमरे में किया गया वही अनुष्ठान और शक्ति पीठ पर किया गया वही अनुष्ठान समतुल्य नहीं होते। कामाख्या 51 शक्ति पीठों में से एक है और इस क्षेत्र में शक्ति का प्रमुख स्थान है; मायोंग असम की तंत्र परंपरा से जुड़ा है, और उसके ताड़पत्र ग्रंथ इस परंपरा का हिस्सा हैं। दीपक तांत्रिक के पास मायोंग का पारिवारिक वंश और कामाख्या की औपचारिक दीक्षा दोनों हैं, इसलिए वे दोनों पर भरोसा कर सकते हैं।',
-            '<strong>कामाख्या मंदिर (मलाखुवा, गुवाहाटी 781010):</strong> शक्तिपीठ अधिकार उपाय — स्थान से जुड़ा काला जादू हटाना, मंदिर शक्ति का उपयोग करके वशीकरण, संतान पूजा, सुरक्षा कवच, लॉन्च के लिए मुहूर्त चयन।',
-            '<strong>मायोंग आश्रम (मोरीगांव 782411):</strong> सात-पीढ़ी वंश अधिकार — पीढ़ीगत नक्षत्र दोष, ताड़पत्र परंपरा मंत्र, दीर्घकालिक मंत्र साधना, पारिवारिक कर्म समाधान, गहरे काला जादू कार्य।',
-            '<strong>चुनाव आकलन के दौरान किया जाता है</strong> — किसी भी यात्रा से पहले आपको बताया जाता है कि कौन सा स्थान और क्यों। यही वह व्यावहारिक कारण भी है कि <a href="/hi/best-tantrik-mayong">मायोंग के सर्वश्रेष्ठ तांत्रिक</a> और कामाख्या में सर्वश्रेष्ठ तांत्रिक अक्सर एक ही व्यक्ति हो सकते हैं, और यह भी कि असम से बाहर से आने वाले ग्राहक आने से पहले <a href="/hi/mayong-to-kamakhya-distance">मायोंग से कामाख्या दूरी</a> पूछते हैं। यह लगभग 80 किलोमीटर है, और वे दोनों छोरों पर अभ्यास करते हैं।',
+            `कुछ मामले मायोंग के पारिवारिक वंश और मोरिगांव के शांत आश्रम के अनुकूल होते हैं। कुछ गुवाहाटी के कामाख्या मंदिर के माहौल में बेहतर बैठते हैं। आपको बताया जाएगा कि कौन सा स्थान और क्यों उचित है, और अधिकांश लोगों को केवल एक ही जगह जाना होता है। यदि यात्रा संभव न हो तो पहली बातचीत और बाद की पुष्टि फोन या व्हाट्सएप पर हो सकती है।`,
+            `नंबर है +91 9706801250। यह सीधे दीपक तांत्रिक तक पहुंचता है और इस पृष्ठ की हर सेवा के लिए यही नंबर है। कोई एजेंट, कॉल सेंटर या अलग बुकिंग लाइन नहीं है।`,
           ],
         },
         {
-          h2: 'शुल्क पारदर्शिता — कोई पैकेज नहीं, कोई आश्चर्य नहीं',
+          h2: 'पहली बातचीत के बाद क्या होता है',
           p: [
-            '<strong>पहला परामर्श: निःशुल्क</strong> — ईमानदार आकलन, कोई बाध्यता नहीं।',
-            '<strong>यदि उपाय संकेतित हो:</strong> निश्चित शुल्क कुछ भी शुरू होने से पहले पहले से बताया जाता है। शुल्क उपाय प्रकार, स्थान, जटिलता, सामग्री, समय पर निर्भर करता है।',
-            '<strong>कोई मासिक पैकेज नहीं</strong>, आय का कोई प्रतिशत नहीं, "टॉप-अप" शुल्क नहीं, कोई बंडल नहीं।',
-            '<strong>सहमति के बाद शुल्क नहीं बदलता</strong>। भुगतान सीधे चिकित्सक को — कोई एजेंट नहीं, कोई बिचौलिया नहीं, कोई थर्ड-पार्टी लिंक नहीं।',
-            '<strong>यदि आकलन कहे उपाय की जरूरत नहीं:</strong> आप कुछ नहीं देते। परामर्श निःशुल्क था।',
+            `यदि पहली बातचीत से किसी विशेष सेवा की ओर संकेत मिलता है, तो अगला कदम आमतौर पर तारीखों, घटनाओं और अब तक आजमाए गए उपायों को करीब से समझना होता है। कुंडली पठन के लिए आपसे जन्म विवरण मांगा जा सकता है, या पारिवारिक परामर्श के लिए यह बताने को कहा जा सकता है कि विवाद कैसे शुरू हुआ। पहली बातचीत में कुछ भी नहीं किया जाता।`,
+            `यदि सुरक्षा, स्वास्थ्य या कानूनी समय-सीमा के कारण मामला तत्काल है, तो शुरुआत में ही बता दें। उचित उत्तर यह हो सकता है कि किसी पारंपरिक काम पर विचार करने से पहले आपको डॉक्टर, वकील, काउंसलर या सहायता सेवा की ओर भेजा जाए।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'क्या आप अनुष्ठान स्वयं करते हैं?',
-          a: 'हां। इस पृष्ठ पर दी गई हर सेवा दीपक तांत्रिक व्यक्तिगत रूप से करते हैं। कोई सहायक कार्य नहीं करता और कोई एजेंट कमीशन नहीं लेता। +91 9706801250 पर कॉल करने पर आप सीधे उनसे जुड़ते हैं।',
+          q: 'क्या मुझे पता होना चाहिए कि मुझे कौन सी सेवा चाहिए?',
+          a: 'नहीं। अपनी स्थिति अपने शब्दों में बताएं और निःशुल्क पहली बातचीत यह समझने में मदद करेगी कि कोई पारंपरिक सेवा उपयुक्त है या नहीं।',
         },
         {
-          q: 'अनुष्ठान कहां किए जाते हैं?',
-          a: 'व्यक्तिगत रूप से, गुवाहाटी के मलाखुवा में कामाख्या मंदिर (पिन 781010) या मोरीगांव के मायोंग आश्रम (पिन 782411) में। कौन सा उपयोग होगा यह उपाय पर निर्भर करता है, और आपको पहले बता दिया जाता है।',
+          q: 'क्या सेवाएं केवल सामने आकर की जाती हैं?',
+          a: 'नहीं। पहला परामर्श फोन या व्हाट्सएप पर हो सकता है। उपाय तय होने पर वह कामाख्या कार्यालय या मायोंग आश्रम में किया जाता है और पुष्टि आपको भेजी जा सकती है।',
         },
         {
-          q: 'क्या पहली बातचीत वाकई निःशुल्क है?',
-          a: 'हां, और उसके बाद कोई बाध्यता नहीं है। इसमें आपको अपनी स्थिति का ईमानदार आकलन और लागत का पूर्ण विवरण मिलता है। यदि कोई उपाय उपयुक्त नहीं है, तो वे यह कहेंगे।',
+          q: 'क्या सभी सेवाओं का शुल्क एक जैसा है?',
+          a: 'नहीं। हर स्थिति अलग होती है। यदि कोई विशिष्ट उपाय उपयुक्त माना जाए तो उसका तय शुल्क काम शुरू होने से पहले बताया जाता है, और पहली बातचीत निःशुल्क है।',
         },
         {
-          q: 'क्या मैं बिना यात्रा किए उपाय प्राप्त कर सकता हूँ?',
-          a: 'हां। पहला परामर्श फोन/व्हाट्सएप पर। उपाय (यदि आवश्यक) उपयुक्त स्थान पर आपकी ओर से किए जाते हैं, फोटो/वीडियो पुष्टि के साथ। कई ग्राहक कभी नहीं आते।',
+          q: 'क्या आप किसी को नियंत्रित करने वाले अनुष्ठान करते हैं?',
+          a: 'नहीं। दीपक तांत्रिक किसी अन्य व्यक्ति को नियंत्रित या बांधने वाले अनुष्ठान नहीं करते। अनिच्छुक व्यक्ति को प्रभावित करने की मांग अस्वीकार की जाती है।',
         },
         {
-          q: 'क्या आप पैकेज या मासिक योजनाएं बेचते हैं?',
-          a: 'नहीं। कोई पैकेज नहीं, कोई मासिक व्यवस्था नहीं, कोई बंडल नहीं। प्रत्येक उपाय एक निश्चित राशि के रूप में उद्धृत किया जाता है। पहला परामर्श निःशुल्क है।',
-        },
-        {
-          q: 'मुझे कैसे पता चलेगा कि मुझे कौन सी सेवा चाहिए?',
-          a: 'निःशुल्क कॉल (+91 9706801250) पर अपनी स्थिति बताएं। आकलन आपको बताएगा कि कौन सा उपाय (यदि कोई) उपयुक्त है। आपको पहले से जानने की उम्मीद नहीं है।',
+          q: 'हर सेवा की सीमाएं कहां पढ़ सकता हूं?',
+          a: 'हर सेवा पृष्ठ पर सामान्य कारणों और ईमानदार सीमाओं वाला भाग है। पहचान पृष्ठ यह भी बताता है कि किसी भी तांत्रिक को भुगतान करने से पहले क्या जांच करें।',
         },
       ],
-      testimonial: null,
-      related: ['black-magic-removal-kamakhya', 'love-problem-solution-kamakhya', 'vashikaran-specialist-mayong', 'husband-wife-dispute-mayong', 'business-problem-solution', 'childless-problem-solution', 'evil-eye-removal', 'kundli-consultation'],
+      related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'contact', 'verify'],
     },
   },
 
-  // =====================================================================
   contact: {
     slug: 'contact',
     file: 'contact',
     kind: 'default',
-    priority: '0.95',
+    priority: '0.9',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-04-10',
+    dateModified: '2026-12-20',
 
     title: 'Kamakhya Tantrik Contact Number | Deepak Tantrik',
-    desc:
-      'Kamakhya & Mayong tantrik contact number: +91 9706801250. Call or WhatsApp for free consultation. No assistants, no call centre, direct access.',
+    desc: 'Reach Deepak Tantrik directly on +91 9706801250 by call or WhatsApp. Two addresses in Guwahati and Mayong, Assam. Send a prepared WhatsApp message.',
     keywords: [
       'kamakhya tantrik contact number',
-      'kamakhya mandir tantrik contact number',
-      'mayong tantrik contact number',
-      'mayong assam tantrik contact number whatsapp number',
-      'assam tantrik contact number',
-      'kamakhya best tantrik contact number',
-      'tantrik in guwahati',
       'deepak tantrik phone number',
-      'kamakhya temple contact',
       'mayong ashram contact',
+      'contact deepak tantrik',
+      'assam tantrik whatsapp',
+      'kamakhya office address',
     ],
     h1: 'Contact Deepak Tantrik',
-    sub: 'One number reaches him directly, at both the Kamakhya Temple office in Guwahati and the Mayong Ashram in Assam. Free first consultation. No middlemen.',
-
+    sub: 'One direct number for calls and WhatsApp, two physical addresses, and a simple way to start a private conversation.',
     lead: {
-      h2: 'Get in Touch with Deepak Tantrik — Direct, Free, No Obligation',
+      h2: 'How to Get in Touch',
       p: [
-        'The kamakhya tantrik contact number and the mayong assam tantrik contact number are the same number, because there is only one practitioner: <strong>+91 9706801250</strong>. Call it or WhatsApp it and you reach Deepak Tantrik directly. There is no assistant, no call centre, and no agent taking a cut of any fee.',
-        'Do not suffer in silence. The ancient wisdom of Kamakhya and Mayong has the power to address many difficult problems, but only if it is applied correctly to your situation. The first consultation is <strong>free</strong> and carries <strong>no obligation</strong>. Use it.',
+        `The only contact number for Deepak Tantrik is +91 9706801250. It works for ordinary calls and WhatsApp, and it reaches him directly. There is no call centre, booking agent or separate number for different services. You can also send email to deepaktantrik@assamtantrik.co.`,
+        `If you are unsure what to say, keep it simple: your name, where you are calling from, what has been happening and how long it has been going on. You do not need to diagnose the problem or decide on a remedy. The first conversation is free and confidential, and it is used to assess whether traditional guidance is appropriate.`,
+        `You can also use the short form on this page. It does not store your details on the website; it prepares a WhatsApp message in your browser so you can review it and send it yourself.`,
       ],
     },
-
     form: {
-      title: 'Send a Message',
-      name: 'Your Name',
-      phone: 'Your Phone Number',
-      select: 'Select Problem',
-      desc: 'Describe your problem briefly',
-      btn: 'Request a Free Consultation',
-      note: 'This form does not submit anywhere yet. Please call or WhatsApp +91 9706801250 for the fastest response, or email deepaktantrik@assamtantrik.co.',
+      title: 'Prepare a WhatsApp Message',
+      name: 'Your name',
+      phone: 'Phone number',
+      select: 'What is this about?',
+      desc: 'Briefly describe what is happening',
+      btn: 'Open WhatsApp',
+      note: 'Your message opens in WhatsApp for you to review before sending. Nothing is stored on this website.',
+      invalidName: 'Please enter your name.',
+      invalidPhone: 'Please enter a valid phone number with 10 to 15 digits.',
+      invalidTopic: 'Please choose what this is about.',
+      invalidMsg: 'Please briefly describe what is happening.',
     },
-
-    // Grown deliberately: on the live site this page was 373 words, the
-    // thinnest on the site, while carrying the highest commercial intent.
     deep: [
       {
-        h2: 'Both Locations, One Number — Walk-In Addresses',
+        h2: 'Two Offices in Assam',
         p: [
-          'Deepak Tantrik practises at <strong>two physical locations</strong> and both are walk-in:',
-          '<strong>1. Kamakhya Temple Office:</strong> Malakhuwa, Guwahati, Assam 781010 — a short walk from the temple on Nilachal Hill.',
-          '<strong>2. Mayong Ashram:</strong> Mayong, Morigaon, Assam 782411 — about 80 kilometres from Guwahati (1 hr 50 min by road).',
-          '',
-          'Because the kamakhya mandir tantrik contact number and the mayong assam tantrik contact number WhatsApp number are both <strong>+91 9706801250</strong>, you do not need to work out which location suits you. Describe the problem, and he will tell you where the remedy should be performed and why.',
+          `The Kamakhya Temple Road office is at Malakhuwa, Guwahati, Assam, pin 781010, near Kamakhya Temple on Nilachal Hill. The Mayong Ashram is in Mayong, Morigaon district, Assam, pin 782411, roughly 80 kilometres from Guwahati. Both are ordinary working locations, not commercial reception centres.`,
+          `If you plan to visit, call or WhatsApp first so that a time can be confirmed and you know which location suits your case. During the Ambubachi Mela in June, the temple area is unusually busy and travel is slower, so plan well ahead. You never need to visit both places for one matter.`,
         ],
       },
       {
-        h2: 'What to Expect When You Call — The Honest Process',
+        h2: 'What Happens When You Call',
         p: [
-          'The first call is a <strong>consultation, not a transaction</strong>. Expect to describe what is happening in your own words, to be asked about how long it has been going on and what has already been tried, and to be asked for your date and time of birth where astrology is relevant. You will then get an <strong>honest assessment</strong> and, if a remedy makes sense, a <strong>clear explanation of what it involves and what it costs</strong>.',
-          '<strong>Be aware of red flags:</strong> If a caller demands a large sum before speaking to you, promises results in 24 hours, claims to be the only powerful practitioner, or has no physical address you can visit — that is a warning sign. A genuine kamakhya mandir tantrik and a genuine assam tantrik will give you a lineage, a location, and an honest explanation of what the practice can and cannot do. The guide on <a href="/real-tantrik-astrologer-assam">how to identify a real tantrik in Assam</a> sets out these checks in detail before you pay anyone.',
+          `A first call is a conversation, not a sales pitch. Deepak Tantrik will ask what has happened, when it started, what you have already tried and whether any birth details are available. He may ask about health, family or work only to understand the context. You can decline to answer anything you are not comfortable sharing.`,
+          `At the end of the conversation you should know whether a traditional remedy is appropriate, what it would involve, where it would take place and what it would cost. If the honest answer is that you need a doctor, lawyer, counsellor or a practical family step, that will be said. There is no obligation to continue.`,
         ],
       },
       {
-        h2: 'What to Have Ready Before You Call — For a Faster, Better Answer',
+        h2: 'Preparing for a Useful First Conversation',
         p: [
-          'The more specific you are, the faster a useful answer is possible. Have to hand:',
-          '• Your <strong>full name</strong> and <strong>date of birth</strong> (time and place if known)',
-          '• The <strong>phone number</strong> you can be reached on (WhatsApp preferred)',
-          '• The <strong>location</strong> where you are calling from (city/country)',
-          '• A <strong>short factual description</strong> of the problem — what happened, roughly when it started',
-          '• <strong>What you\'ve already tried</strong> — doctors, lawyers, counsellors, other practitioners, remedies',
-          '• <strong>For marriage/love cases:</strong> Both partners\' dates of birth (date, time, place)',
-          '• <strong>For business cases:</strong> Nature of business, when downturn started, what changed',
-          '• <strong>For health/unexplained issues:</strong> Medical reports, tests done, doctors seen',
-          '',
-          'If your problem involves something unexplained happening in your home, a sudden and sustained change in your circumstances, or illness that doctors have not been able to explain, say so plainly. That pattern is specific and it is worth describing accurately rather than vaguely.',
+          `It helps to have a few facts nearby: your full name, a phone number where you can be reached, the town or country you are calling from and a short timeline of the problem. For marriage or relationship questions, birth details for both people are useful if the other person has agreed. For business questions, note what changed and when.`,
+          `For health worries, bring the medical advice you have already received and do not stop treatment. For legal or financial disputes, speak to the appropriate professional as well. A traditional consultation works best alongside ordinary care, not instead of it.`,
         ],
       },
       {
-        h2: 'Remote Consultation & Remedy — For Clients Outside Assam',
+        h2: 'Remote Consultation and Follow-Up',
         p: [
-          'Many clients are outside Assam or India. The process works the same:',
-          '1. <strong>Free consultation</strong> by phone/WhatsApp on +91 9706801250',
-          '2. <strong>Assessment</strong> — honest reading of the situation and charts',
-          '3. <strong>If remedy indicated:</strong> Performed at Kamakhya Temple or Mayong Ashram on your behalf',
-          '4. <strong>Confirmation:</strong> Photo/video of the remedy sent via WhatsApp/email',
-          '5. <strong>Follow-up:</strong> Separate conversation, no automatic recurring charges',
-          '',
-          'No travel needed. The remedy is performed at the appropriate location based on the assessment.',
-        ],
-      },
-      {
-        h2: 'Confidentiality — A Working Rule, Not a Promise',
-        p: [
-          'Everything you discuss is confidential, and this is not a courtesy but a working rule of the practice. Most people who contact a tantra practitioner are dealing with a relationship, a marriage or a family problem, and none of it is discussed with anyone else.',
-          '• No visitor is ever asked to be named, photographed, or recorded',
-          '• Case details are never published, shared, or used as testimonials',
-          '• You will not be recognised if you visit either location',
-          '• The phone number +91 9706801250 reaches the practitioner directly — no call centre, no assistant taking messages',
-        ],
-      },
-      {
-        h2: 'Red Flags — Before You Pay Anyone, Check These',
-        p: [
-          '❌ Demands payment before any conversation',
-          '❌ Guarantees results in fixed days (3/7/11/21)',
-          '❌ Claims to be the "only one" who can help',
-          '❌ No physical address, no lineage, no verifiable credentials',
-          '❌ Offers to harm, control, or "remove" a specific person',
-          '❌ Uses fear language: "you will die," "family destroyed," "time running out"',
-          '❌ Asks for payment via unverified link/third party',
-          '❌ Cannot be reached directly — only assistants or "managers"',
-          '',
-          '✅ <strong>Green flags (what Deepak Tantrik offers):</strong> Free first consultation, two physical addresses, seven-generation lineage + Kamakhya diksha, direct phone +91 9706801250, refuses negative work, guarantees nothing, explains limitations, fixed fee quoted upfront.',
+          `Many people consult from outside Assam or outside India. The first conversation is by phone or WhatsApp. If a remedy is agreed, it can be performed at the Kamakhya office or the Mayong Ashram on your behalf, with confirmation sent to you by message or email. You do not need to travel unless you wish to be present.`,
+          `Fees for a remedy are fixed and explained in advance. There are no automatic recurring charges and no monthly package unless you specifically agree to one. If you have a follow-up question after a consultation, use the same number +91 9706801250 and mention when you last spoke.`,
         ],
       },
     ],
-
     faqs: [
       {
-        q: 'What is the kamakhya tantrik contact number?',
-        a: 'It is +91 9706801250. The same number also serves as the mayong tantrik contact number and the mayong assam tantrik contact number, because Deepak Tantrik practises at both locations. You can call or WhatsApp it directly.',
+        q: 'What is the contact number?',
+        a: 'The only published number is +91 9706801250. It reaches Deepak Tantrik directly by call or WhatsApp. The email address is deepaktantrik@assamtantrik.co.',
       },
       {
-        q: 'Can I visit in person instead of calling?',
-        a: 'Yes. Both locations are walk-in: the office near the Kamakhya Temple at Malakhuwa, Guwahati (pin 781010), and the Mayong Ashram in Morigaon (pin 782411). Calling ahead is still recommended so you do not make a wasted trip.',
+        q: 'Can I send a WhatsApp message instead of calling?',
+        a: 'Yes. You can message +91 9706801250 directly, or use the form on this page to prepare a WhatsApp message and review it before sending.',
       },
       {
-        q: 'Is the first consultation free?',
-        a: 'Yes, and there is no obligation afterwards. You will get an honest assessment of your situation, a full explanation of cost, and a straight answer if a remedy is not appropriate.',
+        q: 'Where are the two offices?',
+        a: 'Kamakhya Temple Road, Malakhuwa, Guwahati, Assam 781010, and Mayong Ashram, Morigaon district, Assam 782411. Call before visiting either location.',
       },
       {
-        q: 'What should I keep ready for the first call?',
-        a: 'Your full name, date of birth, phone number, and location, plus a short factual description of the problem, roughly when it started, and anything already tried. For marriage or love matters, both partners\' dates of birth are needed.',
+        q: 'How far is Mayong from Guwahati?',
+        a: 'About 80 kilometres by road, usually around two hours depending on traffic. If travel is difficult, the Guwahati office or a phone consultation may be easier.',
       },
       {
-        q: 'Do you offer remote consultation for clients outside India?',
-        a: 'Yes. The first consultation is by phone/WhatsApp on +91 9706801250. Remedies (if needed) are performed at the appropriate location on your behalf with photo/video confirmation. Many clients never visit.',
-      },
-      {
-        q: 'Is my information confidential?',
-        a: 'Yes. Working rule of the practice. No names, photos, or case details ever published. Direct line to practitioner — no intermediaries.',
-      },
-      {
-        q: 'What are the office hours?',
-        a: 'Consultation calls accepted 9 AM – 8 PM IST. For in-person visits, Kamakhya office follows temple hours (5:30 AM – 10 PM), Mayong Ashram by appointment only. Call first to confirm.',
+        q: 'Is the first consultation really free?',
+        a: 'Yes. The first conversation carries no charge and no obligation. Fees for a specific remedy are explained in full before any work begins.',
       },
     ],
-    testimonial: null,
-    related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya', 'verify', 'tantrik-consultation-guide'],
-
+    related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'verify', 'kundli-consultation'],
     hi: {
-      title: 'कामाख्या तांत्रिक कांटैक्ट नंबर | दीपक तांत्रिक',
-      desc:
-        'कामाख्या और मायोंग तांत्रिक कांटैक्ट नंबर: +91 9706801250। निःशुल्क परामर्श के लिए कॉल या व्हाट्सएप करें। कोई सहायक नहीं, कोई कॉल सेंटर नहीं, सीधी पहुंच।',
+      title: 'कामाख्या तांत्रिक कांटैक्ट नंबर | दीपक तांत्रिक, असम',
+      desc: 'दीपक तांत्रिक से सीधे +91 9706801250 पर कॉल या व्हाट्सएप करें। गुवाहाटी और मायोंग, असम में दो पते। तैयार संदेश भेजने की सुविधा।',
       keywords: [
         'कामाख्या तांत्रिक कांटैक्ट नंबर',
-        'कामाख्या मंदिर तांत्रिक कांटैक्ट नंबर',
-        'मायोंग तांत्रिक कांटैक्ट नंबर',
-        'मायोंग असम तांत्रिक कांटैक्ट नंबर व्हाट्सएप नंबर',
-        'असम तांत्रिक कांटैक्ट नंबर',
-        'गुवाहाटी में तांत्रिक',
         'दीपक तांत्रिक फोन नंबर',
-        'कामाख्या मंदिर संपर्क',
         'मायोंग आश्रम संपर्क',
+        'दीपक तांत्रिक संपर्क',
+        'असम तांत्रिक व्हाट्सएप',
+        'कामाख्या कार्यालय पता',
       ],
-      h1: 'दीपक तांत्रिक से संपर्क करें',
-      sub: 'एक ही नंबर उन तक सीधे पहुँचाता है, गुवाहाटी के कामाख्या मंदिर कार्यालय और असम के मायोंग आश्रम, दोनों से। निःशुल्क पहला परामर्श। कोई बिचौलिया नहीं।',
+      h1: 'दीपक तांत्रिक से संपर्क',
+      sub: 'कॉल और व्हाट्सएप के लिए एक सीधा नंबर, दो भौतिक पते और निजी बातचीत शुरू करने का सरल तरीका।',
       lead: {
-        h2: 'दीपक तांत्रिक से संपर्क करें — सीधा, निःशुल्क, बिना बाध्यता',
+        h2: 'संपर्क कैसे करें',
         p: [
-          'कामाख्या तांत्रिक कांटैक्ट नंबर और मायोंग असम तांत्रिक कांटैक्ट नंबर एक ही नंबर हैं, क्योंकि चिकित्सक एक ही हैं: <strong>+91 9706801250</strong>। इस पर कॉल करें या व्हाट्सएप करें और आप सीधे दीपक तांत्रिक तक पहुँचते हैं। न कोई सहायक, न कोई कॉल सेंटर, और न ही किसी शुल्क का कोई हिस्सा लेने वाला एजेंट।',
-          'चुपचाप सहने के बजाय, कामाख्या और मायोंग की प्राचीन बुद्धि आपकी कई कठिन समस्याओं का हल कर सकती है, लेकिन तभी जब वह आपकी स्थिति के अनुसार सही तरीके से लागू की जाए। पहला परामर्श <strong>निःशुल्क</strong> है और <strong>कोई बाध्यता नहीं</strong> रखता। इसका उपयोग करें।',
+          `दीपक तांत्रिक के लिए एकमात्र संपर्क नंबर +91 9706801250 है। यह सामान्य कॉल और व्हाट्सएप दोनों पर काम करता है और सीधे उन तक पहुंचता है। कोई कॉल सेंटर, बुकिंग एजेंट या अलग सेवा के लिए अलग नंबर नहीं है। आप deepaktantrik@assamtantrik.co पर ईमेल भी भेज सकते हैं।`,
+          `यदि समझ न आए कि क्या कहें, तो सरल रखें: अपना नाम, कहां से बोल रहे हैं, क्या हो रहा है और कब से। समस्या का निदान करने या उपाय तय करने की जरूरत नहीं। पहली बातचीत निःशुल्क और गोपनीय है और इससे यह आकलन होता है कि पारंपरिक मार्गदर्शन उपयुक्त है या नहीं।`,
+          `आप इस पृष्ठ का छोटा फॉर्म भी उपयोग कर सकते हैं। यह आपकी जानकारी वेबसाइट पर संग्रहीत नहीं करता; यह आपके ब्राउज़र में व्हाट्सएप संदेश तैयार करता है ताकि आप उसे देखकर स्वयं भेज सकें।`,
         ],
       },
       form: {
-        title: 'संदेश भेजें',
+        title: 'व्हाट्सएप संदेश तैयार करें',
         name: 'आपका नाम',
-        phone: 'आपका फोन नंबर',
-        select: 'समस्या चुनें',
-        desc: 'अपनी समस्या संक्षेप में बताएं',
-        btn: 'निःशुल्क परामर्श का अनुरोध करें',
-        note: 'यह फॉर्म अभी कहीं सबमिट नहीं होता। सबसे तेज़ प्रतिक्रिया के लिए +91 9706801250 पर कॉल या व्हाट्सएप करें, या deepaktantrik@assamtantrik.co पर ईमेल करें।',
+        phone: 'फोन नंबर',
+        select: 'यह किस बारे में है?',
+        desc: 'संक्षेप में बताएं कि क्या हो रहा है',
+        btn: 'व्हाट्सएप खोलें',
+        note: 'आपका संदेश भेजने से पहले देखने के लिए व्हाट्सएप में खुलता है। इस वेबसाइट पर कुछ भी संग्रहीत नहीं होता।',
+        invalidName: 'कृपया अपना नाम लिखें।',
+        invalidPhone: 'कृपया 10 से 15 अंकों का सही फोन नंबर लिखें।',
+        invalidTopic: 'कृपया चुनें कि यह किस बारे में है।',
+        invalidMsg: 'कृपया संक्षेप में बताएं कि क्या हो रहा है।',
       },
       deep: [
         {
-          h2: 'दो स्थान, एक नंबर — वॉक-इन पते',
+          h2: 'असम में दो कार्यालय',
           p: [
-            'दीपक तांत्रिक <strong>दो भौतिक स्थानों</strong> पर अभ्यास करते हैं और दोनों वॉक-इन हैं:',
-            '<strong>1. कामाख्या मंदिर कार्यालय:</strong> मलाखुवा, गुवाहाटी, असम 781010 — नीलाचल पहाड़ी पर मंदिर से थोड़ी पैदल दूरी पर।',
-            '<strong>2. मायोंग आश्रम:</strong> मायोंग, मोरीगांव, असम 782411 — गुवाहाटी से लगभग 80 किलोमीटर (1 घंटा 50 मिनट सड़क मार्ग से)।',
-            '',
-            'चूंकि कामाख्या मंदिर तांत्रिक कांटैक्ट नंबर और मायोंग असम तांत्रिक कांटैक्ट नंबर व्हाट्सएप नंबर दोनों <strong>+91 9706801250</strong> हैं, इसलिए आपको यह निर्धारित नहीं करना है कि कौन सा स्थान उपयुक्त है। समस्या बताइए, और वे बताएंगे कि उपाय कहां किया जाना चाहिए और क्यों।',
+            `कामाख्या मंदिर मार्ग कार्यालय मलाखुवा, गुवाहाटी, असम, पिन 781010 में नीलाचल पहाड़ी के कामाख्या मंदिर के पास है। मायोंग आश्रम मायोंग, मोरिगांव जिला, असम, पिन 782411 में है, जो गुवाहाटी से लगभग 80 किलोमीटर दूर है। दोनों सामान्य कार्य स्थान हैं, व्यावसायिक रिसेप्शन नहीं।`,
+            `यदि आप स्वयं आना चाहते हैं तो पहले कॉल या व्हाट्सएप करें ताकि समय तय हो सके और आपको पता रहे कि आपके मामले के लिए कौन सा स्थान उपयुक्त है। जून में अंबुबाची मेले के दौरान मंदिर क्षेत्र में विशेष भीड़ रहती है और यात्रा धीमी होती है, इसलिए पहले से योजना बनाएं। एक मामले के लिए दोनों जगह जाने की जरूरत नहीं है।`,
           ],
         },
         {
-          h2: 'कॉल करने पर क्या अपेक्षा करें — ईमानदार प्रक्रिया',
+          h2: 'कॉल करने पर क्या होता है',
           p: [
-            'पहली कॉल एक <strong>परामर्श है, लेन-देन नहीं</strong>। आपको अपनी ही शब्दों में बताना होगा कि क्या हो रहा है, पूछा जाएगा कि यह कब से चल रहा है और पहले क्या किया गया है, और जहां ज्योतिष प्रासंगिक हो वहां आपकी जन्म तिथि और समय पूछा जाएगा। इसके बाद आपको <strong>ईमानदार आकलन</strong> मिलेगा और, यदि उपाय उपयुक्त हो, तो इसकी <strong>स्पष्ट व्याख्या और लागत</strong>।',
-            '<strong>खतरे के संकेतों से अवगत रहें:</strong> यदि कोई कॉलर आपसे बात किए बिना बड़ी रकम मांगता है, 24 घंटे में परिणाम का वादा करता है, दावा करता है कि वह एकमात्र शक्तिशाली चिकित्सक है, या उसका कोई भौतिक पता नहीं है जहां आप जा सकें — वह चेतावनी का संकेत है। असली कामाख्या मंदिर तांत्रिक और असली असम तांत्रिक आपको वंश, स्थान, और उपाय की सीमाएं स्पष्ट बताएंगे। <a href="/hi/real-tantrik-astrologer-assam">असम में असली तांत्रिक की पहचान कैसे करें</a> गाइड उन जांचों को विस्तार से बताती है जो किसी को भुगतान करने से पहले आपको करनी चाहिए।',
+            `पहली कॉल एक बातचीत है, कोई बिक्री नहीं। दीपक तांत्रिक पूछेंगे कि क्या हुआ, कब शुरू हुआ, अब तक क्या आजमाया गया और क्या जन्म विवरण उपलब्ध है। वे केवल संदर्भ समझने के लिए स्वास्थ्य, परिवार या काम के बारे में पूछ सकते हैं। जो बात साझा न करना चाहें, उसका उत्तर न दें।`,
+            `बातचीत के अंत में आपको पता होना चाहिए कि पारंपरिक उपाय उपयुक्त है या नहीं, उसमें क्या शामिल होगा, वह कहां होगा और शुल्क क्या होगा। यदि ईमानदार उत्तर यह है कि डॉक्टर, वकील, काउंसलर या परिवार का व्यावहारिक कदम जरूरी है, तो वही बताया जाएगा। आगे बढ़ने की बाध्यता नहीं है।`,
           ],
         },
         {
-          h2: 'कॉल से पहले क्या तैयार रखें — तेज़ और बेहतर उत्तर के लिए',
+          h2: 'उपयोगी पहली बातचीत की तैयारी',
           p: [
-            'आप जितना विशिष्ट होंगे, उतनी जल्दी उपयोगी उत्तर संभव होगा। साथ रखें:',
-            '• आपका <strong>पूरा नाम</strong> और <strong>जन्म तिथि</strong> (समय और स्थान यदि ज्ञात हो)',
-            '• वह <strong>फोन नंबर</strong> जिस पर आपसे संपर्क हो सके (व्हाट्सएप प्राथमिकता)',
-            '• वह <strong>स्थान</strong> जहां से आप कॉल कर रहे हैं (शहर/देश)',
-            '• <strong>समस्या का संक्षिप्त तथ्यात्मक विवरण</strong> — क्या हुआ, लगभग कब शुरू हुआ',
-            '• <strong>आपने पहले क्या आजमाया</strong> — डॉक्टर, वकील, काउंसलर, अन्य चिकित्सक, उपाय',
-            '• <strong>विवाह/प्रेम मामलों के लिए:</strong> दोनों साथियों की जन्म तिथि (तारीख, समय, स्थान)',
-            '• <strong>व्यापार मामलों के लिए:</strong> व्यापार की प्रकृति, गिरावट कब शुरू हुई, क्या बदला',
-            '• <strong>स्वास्थ्य/अस्पष्ट मुद्दों के लिए:</strong> मेडिकल रिपोर्ट, किए गए टेस्ट, देखे गए डॉक्टर',
-            '',
-            'यदि आपकी समस्या में आपके घर में कुछ अस्पष्ट हो रहा है, आपकी परिस्थितियों में अचानक और लगातार बदलाव आया है, या ऐसी बीमारी है जिसका डॉक्टरों ने कोई स्पष्टीकरण नहीं दिया, तो इसे सीधे-सादे तरीके से बताएं। यह पैटर्न विशिष्ट है और इसे सटीक रूप से बताना बेहतर है।',
+            `कुछ तथ्य पास रखना मदद करता है: पूरा नाम, वह फोन नंबर जिस पर संपर्क हो सके, आप किस शहर या देश से बोल रहे हैं और समस्या की संक्षिप्त समय-रेखा। विवाह या रिश्ते के सवाल में दूसरे व्यक्ति की जन्म जानकारी तभी उपयोगी है जब उसने सहमति दी हो। व्यापार के सवाल में नोट करें कि क्या और कब बदला।`,
+            `स्वास्थ्य की चिंता में अब तक मिली चिकित्सा सलाह साथ रखें और इलाज बंद न करें। कानूनी या वित्तीय विवाद में संबंधित पेशेवर से भी बात करें। पारंपरिक परामर्श सामान्य देखभाल के साथ सबसे अच्छा काम करता है, उसकी जगह नहीं।`,
           ],
         },
         {
-          h2: 'दूरस्थ परामर्श और उपाय — असम के बाहर के ग्राहकों के लिए',
+          h2: 'दूरस्थ परामर्श और फॉलो-अप',
           p: [
-            'कई ग्राहक असम या भारत के बाहर हैं। प्रक्रिया वही काम करती है:',
-            '1. <strong>निःशुल्क परामर्श</strong> फोन/व्हाट्सएप पर +91 9706801250',
-            '2. <strong>आकलन</strong> — स्थिति और कुंडलियों का ईमानदार पठन',
-            '3. <strong>यदि उपाय संकेतित हो:</strong> कामाख्या मंदिर या मायोंग आश्रम में आपकी ओर से किया जाता है',
-            '4. <strong>पुष्टि:</strong> उपाय का फोटो/वीडियो व्हाट्सएप/ईमेल के माध्यम से भेजा जाता है',
-            '5. <strong>फॉलो-अप:</strong> अलग बातचीत, कोई स्वचालित आवर्ती शुल्क नहीं',
-            '',
-            'यात्रा की आवश्यकता नहीं। उपाय आकलन के आधार पर उपयुक्त स्थान पर किया जाता है।',
-          ],
-        },
-        {
-          h2: 'गोपनीयता — एक कार्य नियम, वादा नहीं',
-          p: [
-            'आपसे जो भी चर्चा होती है वह गोपनीय है, और यह कोई शिष्टाचार नहीं बल्कि अभ्यास का कार्य नियम है। तंत्र चिकित्सक से संपर्क करने वाले अधिकांश लोग एक संबंध, एक विवाह या एक पारिवारिक समस्या से जूझ रहे होते हैं, और उनमें से कोई भी किसी और के साथ चर्चा नहीं की जाती।',
-            '• किसी आगंतुक को कभी नाम, फोटो, या रिकॉर्डिंग के लिए नहीं कहा जाता',
-            '• केस विवरण कभी प्रकाशित, साझा, या प्रशंसापत्र के रूप में उपयोग नहीं किए जाते',
-            '• यदि आप किसी स्थान पर जाते हैं तो आपको पहचाना नहीं जाएगा',
-            '• फोन नंबर +91 9706801250 सीधे चिकित्सक तक पहुँचाता है — कोई कॉल सेंटर नहीं, कोई सहायक संदेश नहीं लेता',
-          ],
-        },
-        {
-          h2: 'खतरे के संकेत — किसी को भुगतान करने से पहले इनकी जांच करें',
-          p: [
-            '❌ बातचीत से पहले भुगतान की मांग',
-            '❌ निश्चित दिनों (3/7/11/21) में परिणाम की गारंटी',
-            '❌ "एकमात्र" होने का दावा जो मदद कर सकता है',
-            '❌ कोई भौतिक पता नहीं, कोई वंश नहीं, कोई सत्यापन योग्य प्रमाण नहीं',
-            '❌ किसी विशिष्ट व्यक्ति को नुकसान पहुंचाने, नियंत्रित करने, या "हटाने" की पेशकश',
-            '❌ भय की भाषा: "तुम मर जाओगे," "परिवार नष्ट हो जाएगा," "समय निकल रहा है"',
-            '❌ असत्यापित लिंक/तीसरे पक्ष के माध्यम से भुगतान मांगना',
-            '❌ सीधे पहुंचा नहीं जा सकता — केवल सहायक या "मैनेजर"',
-            '',
-            '✅ <strong>हरे झंडे (जो दीपक तांत्रिक देते हैं):</strong> निःशुल्क पहला परामर्श, दो भौतिक पते, सात-पीढ़ी वंश + कामाख्या दीक्षा, सीधा फोन +91 9706801250, नकारात्मक कार्य से इनकार, कोई गारंटी नहीं, सीमाएं बताता है, निश्चित शुल्क पहले से उद्धृत।',
+            `कई लोग असम या भारत के बाहर से परामर्श लेते हैं। पहली बातचीत फोन या व्हाट्सएप पर होती है। यदि उपाय तय होता है, तो वह आपकी ओर से कामाख्या कार्यालय या मायोंग आश्रम में किया जा सकता है और पुष्टि संदेश या ईमेल से भेजी जाती है। उपस्थित रहना चाहें तभी यात्रा करें।`,
+            `उपाय का शुल्क तय होता है और पहले बताया जाता है। कोई स्वचालित आवर्ती शुल्क नहीं है और बिना आपकी सहमति कोई मासिक पैकेज नहीं है। परामर्श के बाद सवाल हो तो उसी नंबर +91 9706801250 पर संपर्क करें और बताएं कि आपने पहले कब बात की थी।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'कामाख्या तांत्रिक का कांटैक्ट नंबर क्या है?',
-          a: 'यह +91 9706801250 है। यही नंबर मायोंग तांत्रिक कांटैक्ट नंबर और मायोंग असम तांत्रिक कांटैक्ट नंबर के रूप में भी काम करता है, क्योंकि दीपक तांत्रिक दोनों स्थानों पर अभ्यास करते हैं। आप सीधे कॉल या व्हाट्सएप कर सकते हैं।',
+          q: 'संपर्क नंबर क्या है?',
+          a: 'एकमात्र प्रकाशित नंबर +91 9706801250 है। यह कॉल या व्हाट्सएप से सीधे दीपक तांत्रिक तक पहुंचता है। ईमेल deepaktantrik@assamtantrik.co है।',
         },
         {
-          q: 'क्या मैं कॉल करने के बजाय सीधे जा सकता हूं?',
-          a: 'हां। दोनों स्थान वॉक-इन हैं: कामाख्या मंदिर के पास मलाखुवा, गुवाहाटी में कार्यालय (पिन 781010), और मोरीगांव में मायोंग आश्रम (पिन 782411)। फिर भी पहले कॉल करने की सलाह दी जाती है ताकि आपकी यात्रा व्यर्थ न हो।',
+          q: 'क्या कॉल की जगह व्हाट्सएप संदेश भेज सकते हैं?',
+          a: 'हां। आप सीधे +91 9706801250 पर संदेश भेज सकते हैं, या इस पृष्ठ के फॉर्म से व्हाट्सएप संदेश तैयार करके देख सकते हैं और फिर भेज सकते हैं।',
         },
         {
-          q: 'क्या पहली बातचीत निःशुल्क है?',
-          a: 'हां, और उसके बाद कोई बाध्यता नहीं है। आपको अपनी स्थिति का ईमानदार आकलन, लागत का पूर्ण विवरण, और यदि उपाय उपयुक्त नहीं हो तो सीधा उत्तर मिलेगा।',
+          q: 'दोनों कार्यालय कहां हैं?',
+          a: 'कामाख्या मंदिर मार्ग, मलाखुवा, गुवाहाटी, असम 781010, और मायोंग आश्रम, मोरिगांव जिला, असम 782411। किसी भी स्थान पर जाने से पहले कॉल करें।',
         },
         {
-          q: 'पहली कॉल के लिए मुझे क्या तैयार रखना चाहिए?',
-          a: 'अपना पूरा नाम, जन्म तिथि, फोन नंबर, और स्थान, साथ ही समस्या का संक्षिप्त तथ्यात्मक विवरण, यह लगभग कब से शुरू हुई, और पहले क्या आजमाया गया। विवाह या प्रेम के मामलों में दोनों साथियों की जन्म तिथि आवश्यक है।',
+          q: 'मायोंग गुवाहाटी से कितना दूर है?',
+          a: 'सड़क मार्ग से लगभग 80 किलोमीटर, यातायात के अनुसार करीब दो घंटे। यात्रा कठिन हो तो गुवाहाटी कार्यालय या फोन परामर्श आसान हो सकता है।',
         },
         {
-          q: 'क्या आप भारत के बाहर के ग्राहकों के लिए दूरस्थ परामर्श देते हैं?',
-          a: 'हां। पहला परामर्श +91 9706801250 पर फोन/व्हाट्सएप द्वारा होता है। उपाय (यदि आवश्यक) उपयुक्त स्थान पर आपकी ओर से किए जाते हैं, फोटो/वीडियो पुष्टि के साथ। कई ग्राहक कभी नहीं आते।',
-        },
-        {
-          q: 'क्या मेरी जानकारी गोपनीय है?',
-          a: 'हां। अभ्यास का कार्य नियम। कोई नाम, फोटो, या केस विवरण कभी प्रकाशित नहीं। चिकित्सक तक सीधी लाइन — कोई बिचौलिया नहीं।',
-        },
-        {
-          q: 'कार्यालय समय क्या हैं?',
-          a: 'परामर्श कॉल सुबह 9 बजे – रात 8 बजे IST स्वीकार किए जाते हैं। व्यक्तिगत यात्राओं के लिए, कामाख्या कार्यालय मंदिर के समय (सुबह 5:30 – रात 10 बजे) का पालन करता है, मायोंग आश्रम केवल अपॉइंटमेंट पर। पुष्टि के लिए पहले कॉल करें।',
+          q: 'क्या पहला परामर्श सच में निःशुल्क है?',
+          a: 'हां। पहली बातचीत निःशुल्क है और कोई बाध्यता नहीं रखती। किसी विशिष्ट उपाय का शुल्क काम शुरू होने से पहले पूरी तरह बता दिया जाता है।',
         },
       ],
-      testimonial: null,
-      related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'real-tantrik-astrologer-assam', 'black-magic-removal-kamakhya', 'verify', 'tantrik-consultation-guide'],
+      related: ['best-tantrik-mayong', 'tantrik-baba-guwahati', 'verify', 'kundli-consultation'],
     },
   },
-  // =====================================================================
-  // The trust page. Both competitors ranking against you (ayushrudhra.com,
-  // mayongtantrik.org) run an anti-fraud / "verify official platforms" page
-  // and it is the single most important thing neither the technical work nor
-  // the reviews can replace. This niche attracts impersonation, and this
-  // practitioner has in fact had his name and copy used without permission.
-  // That makes the page an honest warning, not marketing.
+
   verify: {
     slug: 'verify',
     file: 'verify',
     kind: 'default',
-    priority: '0.9',
+    priority: '0.8',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-04-12',
+    dateModified: '2026-12-20',
 
-    title: 'Verify Deepak Tantrik | Beware of Fake Tantriks',
-    desc:
-      'How to confirm you are talking to the real Deepak Tantrik, Mayong and Kamakhya. One number only: +91 9706801250. Both addresses and scam warnings.',
-    // This page owns: is THIS person real, and how do I check.
-    // /real-tantrik-astrologer-assam owns: how do I evaluate ANY practitioner.
-    // They must not share terms or they compete for the same query.
+    title: 'Verify Deepak Tantrik: Checks Before You Call Anyone',
+    desc: 'How to verify Deepak Tantrik and check any tantrik before paying: one phone number, two addresses, lineage and red flags. +91 9706801250.',
     keywords: [
       'verify deepak tantrik',
-      'is deepak tantrik real',
-      'beware of fake tantrik',
-      'kamakhya temple tantrik fraud',
-      'mayong tantrik fake number',
-      'impersonation tantrik india',
-      'deepak tantrik official website',
+      'genuine tantrik checks',
+      'avoid fake tantrik',
+      'spiritual practitioner verification',
+      'tantrik red flags',
+      'deepak tantrik identity',
     ],
     h1: 'Verify Deepak Tantrik: How to Spot a Fake',
-    sub: 'Impersonation using his name is happening. Here is the only number, the two real addresses, and exactly what he will never ask you for.',
-
+    sub: 'Practical checks for identity, lineage, fees and pressure, so you can decide with a clear head before paying anyone.',
     lead: {
-      h2: 'There is only one number',
+      h2: 'Why Verification Matters',
       p: [
-        'If you are reading this because you were contacted by someone claiming to be Deepak Tantrik, treat that as a warning sign. The only number for this practice is +91 9706801250. Call it yourself. Do not use a number handed to you by a stranger, a WhatsApp forward, a social media message, or a "consultant" offering to arrange an appointment.',
-        'Impersonation in this field is common and it is getting worse. Fake practitioners use a real person\'s name, lift their photographs and their written descriptions, publish a convincing-looking site, and collect payments. Some of the material written about him has been copied verbatim onto other websites. Copied text is a reliable tell. If a page about Deepak Tantrik appears on a domain that is not assamtantrik.co, it is not him.',
+        `People often contact a tantrik at a difficult moment, which makes them vulnerable to pressure. Every genuine practitioner should be willing to be checked. This page explains how to verify Deepak Tantrik and offers a simple set of questions that are useful for any spiritual practitioner in Assam or elsewhere.`,
+        `Deepak Tantrik's details are deliberately consistent across the whole site. The contact number is +91 9706801250. The two addresses are Kamakhya Temple Road, Malakhuwa, Guwahati, Assam 781010, and Mayong Ashram, Mayong, Morigaon district, Assam 782411. The email is deepaktantrik@assamtantrik.co. If someone contacts you claiming to be him from a different number, do not send money until you have called the published number and confirmed.`,
       ],
     },
-
-    // The three things a fake will ask for. This is the substance of the page
-    // and the reason it earns links rather than reads as marketing.
     redFlags: [
       {
-        h2: '1. Payment before any conversation',
+        h2: '1. Pressure, Secrecy and Money First',
         p: [
-          'A genuine practitioner speaks with you first, understands the situation, and then explains what is involved and what it costs. A fraudster wants money before that happens, and manufactures urgency to get it. Nobody who has not first discussed your situation has any basis for quoting you anything. If a payment link, UPI request or QR code arrives before a conversation, stop there.',
+          `A dishonest operator often creates urgency or fear. They may say your family is in danger, that a deadline is closing, or that you must not tell anyone. They may demand payment before listening, ask for a large deposit without explaining the work, or send an unverified payment link. Genuine practice does not depend on panic.`,
+          `A trustworthy practitioner will speak with you first, explain what they propose and give you time to decide. Deepak Tantrik's first consultation is free, and any fee is fixed and stated in advance. If someone refuses to let you call the official number or insists you deal only through an agent, treat that as a warning.`,
         ],
       },
       {
-        h2: '2. Guarantees, and anyone who will "remove" someone',
+        h2: '2. Fixed Results and Control Over Others',
         p: [
-          'Be suspicious of any promise of a guaranteed outcome, a fixed date by which your problem will be solved, or 100% results. Deepak Tantrik makes no such claim, and the reason is straightforward: an astrologer or tantrik cannot honestly promise control over another person or over events. Any practitioner who does is telling you what they think you want to hear.',
-          'Treat an offer to harm, control, "target" or remove a specific person as an absolute disqualifier. There is no version of tantra where that is legitimate, and no genuine practitioner will propose it. A real consultation is about your own situation and what you can reasonably do about it.',
+          `Be sceptical of promises such as a guaranteed result within a fixed number of days, a ritual that will force someone to return, or an offer to harm an enemy. No honest practitioner can control another person's will or guarantee an outcome. Claims like these are a sign that you are being sold a fantasy, not given guidance.`,
+          `Deepak Tantrik makes no fixed-outcome promise. He declines requests to harm, bind or manipulate anyone, including through vashikaran. His work is protective and reconciliatory, and he will tell you when a problem needs a doctor, lawyer or counsellor rather than a ritual.`,
         ],
       },
       {
-        h2: '3. No location, no lineage, no way to meet',
+        h2: '3. Missing Identity and Inconsistent Details',
         p: [
-          'This practice has two physical addresses that anyone may visit without an appointment: the office near the Kamakhya Temple at Malakhuwa, Guwahati, postal code 781010, and the Mayong Ashram in Morigaon, postal code 782411. A genuine practitioner will give you those without being asked.',
-          'Anyone who cannot name a location, cannot say who initiated them or in which family they were raised, and will not take a call directly, is not operating a real practice. That includes anyone whose only channel is a messaging app.',
+          `Check whether the practitioner has a full name, a stated lineage and a physical place you can visit. Be cautious if the only contact is a social media profile, if the address changes every week, or if the name and number differ between pages. Ask who trained them and where the practice is based.`,
+          `For Deepak Tantrik, the lineage is a seven-generation family practice in Mayong, and the initiation was at Kamakhya Temple in Guwahati. The practice is based at the Mayong Ashram and the Kamakhya Temple Road office. You can read more on the about page, which explains the training and limits in detail.`,
+        ],
+      },
+      {
+        h2: '4. Fear, Dependency and Package Pressure',
+        p: [
+          `A practitioner should not keep you dependent on repeated payments or use fear to stop you asking questions. Be cautious of endless add-on rituals, sudden new problems discovered after you have paid, or pressure to keep everything secret from family. A remedy should have a clear purpose and a point at which it ends.`,
+          `Deepak Tantrik does not use monthly packages to keep clients tied in. If a remedy is agreed, its duration and fee are explained before it starts. You are free to ask for a second opinion, to delay, or to say no.`,
         ],
       },
     ],
-
-    // Written by hand because it is a factual statement about what this
-    // practice will and will not do. It is the trust signal, and it is also
-    // the thing a fraudster cannot copy convincingly.
     promise: {
-      h2: 'What Deepak Tantrik will and will not do',
+      h2: 'What You Get From This Practice',
       p: [
-        'The number +91 9706801250 reaches him directly. There is no assistant, no call centre, and no agent taking a commission on any fee. The first consultation is free and carries no obligation, including the decision to do nothing at all.',
-        'Fees for a specific remedy are explained in full before any work begins, and they do not change afterwards. What is discussed is confidential, and no visitor is asked to be named or photographed. The practice is located in two places, both walk-in, and both are ordinary rooms where a conversation takes place privately rather than a staged setting.',
-        'What he will not do: promise a guaranteed result, ask anyone to harm another person, quote a fee he has not first discussed, ask for payment through an unverified link from a stranger, or permit anyone to act on his behalf without saying so. He also does not claim that the Kamakhya Temple administration authorises this or any other online consultation, because it does not. This practice is independent of the temple and is not an official temple service.',
-        'If anyone contacts you claiming to be him on a different number, or asks for money in his name, please report that number. It is the single most useful thing you can do for anyone who searches for him later.',
+        `A free first consultation, an honest assessment and a clear answer about whether traditional guidance is appropriate. If a remedy is suggested, you will know what it is, where it will be performed and what it costs. The work is confidential and carried out only at the two stated locations or, where agreed, on your behalf.`,
+        `What you will not get: a promise of a fixed result, a ritual to harm someone, a secret ritual on an unwilling person, or a request to pay through an unverified link. If you ever receive a message that contradicts these points, verify it by calling +91 9706801250 directly.`,
       ],
     },
-
     deep: [
       {
-        h2: 'Why this page exists',
+        h2: 'How to Check the Official Number',
         p: [
-          'Search for a tantrik in Kamakhya or Mayong and you will find several dozen websites carrying a phone number and a name. Many are one page long. Some are impersonations. A few are legitimate competing practices with their own genuine practitioners, and they deserve your custom as much as anyone. The difficulty for an ordinary person is telling them apart without any way to check.',
-          'This page is the check. It exists so that a person who lands here can confirm in thirty seconds whether the number in front of them is the right one, and so that anyone searching later finds the confirmation from the source rather than from another aggregator. <a href="/real-tantrik-astrologer-assam">The longer guide to identifying a genuine practitioner in Assam</a> covers the general principles, including the five red flags and five genuine signs, and is worth reading whether or not you came here looking for anyone in particular.',
+          `Save the number +91 9706801250 from this page or from the contact page. When someone calls or messages claiming to be Deepak Tantrik, end the conversation and call the saved number yourself. Ask a simple question about the practice or the published addresses. Genuine contact will be able to confirm them.`,
+          `This site publishes the same number in the footer of every page. If you found the site through a search result, check that the address begins with assamtantrik.co. Be careful of lookalike pages or paid advertisements that use a different number or ask you to pay online.`,
         ],
       },
       {
-        h2: 'How this site is different from the others',
+        h2: 'Questions Worth Asking Any Practitioner',
         p: [
-          'It publishes a permanent address at two locations rather than "available worldwide", it names a lineage that local elders in Mayong can confirm, and it states plainly on the <a href="/about">about page</a> that no genuine practitioner guarantees results. This site does not publish client testimonials that it cannot independently verify. What it does publish is the lineage, the two addresses, the direct number and the limits of the practice, because those are the things a person can actually check.',
-          'None of that is a marketing position. It is simply what happens when a site is built to be accurate rather than to win a search. You can judge the rest of this site by the same standard: every page is written and checked by an automated audit, the Hindi pages are real pages rather than a translation widget, and the contact details on every single page are the same two addresses and the same one number.',
+          `Before paying anyone, ask: What is your lineage and who trained you? Where can I meet you in person? Is the first conversation free? What exactly will the remedy involve, where will it happen and what is the total fee? What will you not do? A clear, calm answer to these questions tells you more than any testimonial.`,
+          `You can also ask what ordinary causes might explain your problem and whether another professional should be consulted. A practitioner who is comfortable saying I do not know or you should see a doctor is usually safer than one who claims to solve everything.`,
+        ],
+      },
+      {
+        h2: 'Reporting a Problem',
+        p: [
+          `If someone misuses Deepak Tantrik's name, asks you for money from a different number or makes threats, do not pay. Keep a record of the messages and report the matter to the relevant platform or local authorities where appropriate. You can also inform him through the official number so that the impersonation is known.`,
+          `If you have already paid someone and feel unsafe or defrauded, seek advice from local consumer or police services. No spiritual practice should make you feel trapped, and no legitimate practitioner will ask you to hide a crime.`,
         ],
       },
     ],
-
     faqs: [
       {
-        q: 'What is the real Deepak Tantrik contact number?',
-        a: '+91 9706801250. It is the only number for this practice. Call or WhatsApp it directly. If anyone gives you a different number claiming to be him, it is not him.',
+        q: 'How can I verify that I am speaking to Deepak Tantrik?',
+        a: 'Call the only published number, +91 9706801250, yourself. The number and both addresses appear on every page of assamtantrik.co.',
       },
       {
-        q: 'Are there other sites with his name and phone number?',
-        a: 'There may be older or lookalike sites, and there is at least one that has copied his written descriptions verbatim. assamtantrik.co is the official site. If his name, his number and his photographs appear on a different domain, that domain is not authorised by him.',
+        q: 'What are the warning signs of a fake tantrik?',
+        a: 'Pressure to pay before listening, threats about curses or deadlines, promised outcomes within fixed days, offers to harm or control someone, no physical address and inconsistent contact details.',
       },
       {
-        q: 'Does the Kamakhya Temple authorise this practice?',
-        a: 'No. The practice is independent of the Kamakhya Temple and is not an official temple service. The temple administration has stated publicly that many online puja and tantra websites are not authorised by them, so be sceptical of any website that implies otherwise.',
+        q: 'Does Deepak Tantrik promise results?',
+        a: 'No. He offers an honest assessment and, where appropriate, a traditional remedy with a clear explanation of its limits and a fixed fee agreed in advance.',
       },
       {
-        q: 'Is the first consultation really free?',
-        a: 'Yes, and there is no obligation afterwards. You get an honest assessment of the situation, a full explanation of cost, and a straight answer if a remedy is not appropriate.',
+        q: 'Are both addresses real?',
+        a: 'Yes. The Kamakhya Temple Road office is in Malakhuwa, Guwahati 781010, and the Mayong Ashram is in Morigaon district 782411. Call before visiting.',
+      },
+      {
+        q: 'What should I do if someone uses his name to ask for money?',
+        a: 'Do not send money. Verify by calling +91 9706801250. Report the message to the platform and, if it is a crime or threat, to the appropriate authorities.',
       },
     ],
-    testimonial: null,
     related: ['real-tantrik-astrologer-assam', 'contact', 'about', 'best-tantrik-mayong'],
-
     hi: {
-      title: 'नकली तांत्रिकों से कैसे बचें | दीपक तांत्रिक की पहचान',
-      desc:
-        'दीपक तांत्रिक से बात कर रहे हैं या नहीं, यह कैसे जाँचें। केवल एक नंबर: +91 9706801250। पूरा पता, समय और धोखाधड़ी की चेतावनी यहाँ।',
+      title: 'तांत्रिक की पहचान कैसे करें: दीपक तांत्रिक की जांच',
+      desc: 'दीपक तांत्रिक और किसी भी तांत्रिक की पहचान कैसे जांचें: एक फोन नंबर, दो पते, वंश और खतरे के संकेत। +91 9706801250 पर संपर्क करें।',
       keywords: [
-        'दीपक तांत्रिक की पहचान',
-        'नकली तांत्रिक से बचें',
-        'असली तांत्रिक कांटैक्ट नंबर',
-        'कामाख्या मंदिर तांत्रिक ठगी',
-        'असम तांत्रिक धोखाधड़ी',
-        'मायोंग तांत्रिक नकली नंबर',
+        'तांत्रिक की पहचान कैसे करें',
+        'असली तांत्रिक की जांच',
+        'नकली तांत्रिक से बचाव',
+        'तांत्रिक सत्यापन',
+        'धोखाधड़ी के संकेत',
+        'असम तांत्रिक पहचान',
       ],
-      h1: 'दीपक तांत्रिक की पहचान: नकली तांत्रिक कैसे पहचानें',
-      sub: 'उनके नाम से धोखाधड़ी हो रही है। यहाँ केवल असली नंबर, दोनों असली पते, और वे कभी क्या नहीं माँगेंगे, यह सब बताया गया है।',
+      h1: 'तांत्रिक की पहचान कैसे करें: दीपक तांत्रिक की जांच',
+      sub: 'पहचान, वंश, शुल्क और दबाव की व्यावहारिक जांच, ताकि आप किसी को भुगतान करने से पहले साफ मन से निर्णय ले सकें।',
       lead: {
-        h2: 'केवल एक ही नंबर है',
+        h2: 'पहचान की जांच क्यों जरूरी है',
         p: [
-          'यदि आप यह पढ़ रहे हैं क्योंकि किसी ने दीपक तांत्रिक बनकर आपसे संपर्क किया है, तो इसे चेतावनी का संकेत मानें। इस अभ्यास के लिए केवल एक नंबर है: +91 9706801250। इसे स्वयं कॉल करें। किसी अजनबी, व्हाट्सएप फॉरवर्ड, सोशल मीडिया संदेश या "कंसल्टेंट" द्वारा दिया गया नंबर न उपयोग करें।',
-          'इस क्षेत्र में प्रतिरूपण सामान्य है और बढ़ता जा रहा है। नकली चिकित्सक किसी वास्तविक व्यक्ति का नाम, उसकी तस्वीरें और लिखा गया विवरण लेकर एक आकर्षक वेबसाइट बनाते हैं और भुगतान लेते हैं। दीपक तांत्रिक के बारे में लिखा गया कुछ सामग्री शब्दशः दूसरी वेबसाइटों पर कॉपी की गई है। कॉपी किया गया टेक्स्ट एक भरोसेमंद संकेत है। यदि assamtantrik.co के अलावा किसी अन्य डोमेन पर दीपक तांत्रिक का पेज दिखे, तो वह उनका नहीं है।',
+          `लोग अक्सर कठिन समय में किसी तांत्रिक से संपर्क करते हैं, और इस स्थिति में दबाव का शिकार होना आसान है। हर असली तांत्रिक को जांच के लिए तैयार रहना चाहिए। यह पृष्ठ बताता है कि दीपक तांत्रिक की पहचान कैसे करें और असम या कहीं भी किसी आध्यात्मिक तांत्रिक से पूछे जा सकने वाले सरल सवाल क्या हैं।`,
+          `दीपक तांत्रिक की जानकारी पूरी साइट पर जानबूझकर एक ही रखी गई है। संपर्क नंबर +91 9706801250 है। दो पते कामाख्या मंदिर मार्ग, मलाखुवा, गुवाहाटी, असम 781010, और मायोंग आश्रम, मायोंग, मोरिगांव जिला, असम 782411 हैं। ईमेल deepaktantrik@assamtantrik.co है। यदि कोई अन्य नंबर से दीपक तांत्रिक होने का दावा करे, तो प्रकाशित नंबर पर कॉल कर पुष्टि किए बिना पैसा न भेजें।`,
         ],
       },
       redFlags: [
         {
-          h2: '1. बातचीत से पहले भुगतान',
+          h2: '1. दबाव, गोपनीयता और पहले पैसा',
           p: [
-            'असली चिकित्सक पहले आपकी बात सुनता है, परिस्थिति समझता है, फिर बताता है कि इसमें क्या शामिल है और उसकी लागत क्या होगी। ठगी बातचीत से पहले पैसा चाहता है और जल्दबाजी बनाकर लेता है। जिसने आपकी परिस्थिति पर पहले चर्चा नहीं की है, उसके पास शुल्क बताने का कोई आधार नहीं है। यदि बातचीत से पहले कोई भुगतान लिंक, UPI अनुरोध या QR कोड आए, तो वहीं रुक जाएं।',
+            `बेईमान व्यक्ति अक्सर जल्दबाजी या भय पैदा करता है। वह कह सकता है कि परिवार खतरे में है, समय निकला जा रहा है या किसी को बताना मना है। वह सुनने से पहले भुगतान मांग सकता है, बिना काम समझाए बड़ी राशि मांग सकता है या असत्यापित भुगतान लिंक भेज सकता है। असली अभ्यास घबराहट पर नहीं टिकता।`,
+            `भरोसेमंद तांत्रिक पहले बात करेगा, अपना प्रस्ताव समझाएगा और निर्णय का समय देगा। दीपक तांत्रिक का पहला परामर्श निःशुल्क है और कोई भी शुल्क पहले से तय तथा समझाया गया होता है। यदि कोई आधिकारिक नंबर पर कॉल करने से रोके या केवल एजेंट के जरिए बात कराए, तो यह चेतावनी है।`,
           ],
         },
         {
-          h2: '2. गारंटी, और जो किसी को "हटा" दे',
+          h2: '2. निश्चित परिणाम और दूसरों पर नियंत्रण',
           p: [
-            'पूर्ण गारंटी, किसी निश्चित तिथि तक समस्या हल होने का वादा, या 100% परिणाम वाले दावों पर सावधान रहें। दीपक तांत्रिक ऐसा कोई दावा नहीं करते, और कारण सीधा है: कोई ज्योतिषी या तांत्रिक ईमानदार रूप से किसी दूसरे व्यक्ति या घटनाओं पर नियंत्रण का वादा नहीं कर सकता। ऐसा वादा करने वाला आपको वही बता रहा है जो सुनना चाहता है।',
-            'किसी विशेष व्यक्ति को नुकसान पहुँचाने, नियंत्रित करने, "टारगेट" करने या हटाने की पेशकश को पूर्ण तरीके से अयोग्य मानें। तंत्र का कोई भी वैध रूप यह नहीं है, और कोई असली चिकित्सक ऐसा प्रस्ताव नहीं करेगा। असली परामर्श आपकी अपनी परिस्थिति के बारे में होता है।',
+            `ऐसे वादों पर संदेह करें कि तय दिनों में परिणाम मिल जाएगा, कोई अनुष्ठान किसी को लौटने पर मजबूर कर देगा या किसी दुश्मन को नुकसान पहुंचाया जाएगा। कोई ईमानदार तांत्रिक दूसरे की इच्छा नियंत्रित नहीं कर सकता और परिणाम की पुष्टि नहीं कर सकता। ऐसे दावे कल्पना बेचते हैं, मार्गदर्शन नहीं देते।`,
+            `दीपक तांत्रिक निश्चित परिणाम का वादा नहीं करते। वे किसी को नुकसान पहुंचाने, बांधने या वश में करने की मांग अस्वीकार करते हैं, जिसमें वशीकरण भी शामिल है। उनका काम सुरक्षा और सामंजस्य का है और वे साफ बताते हैं कि कब डॉक्टर, वकील या काउंसलर जरूरी है, अनुष्ठान नहीं।`,
           ],
         },
         {
-          h2: '3. कोई स्थान नहीं, कोई वंश नहीं, मिलने का कोई तरीका नहीं',
+          h2: '3. पहचान की कमी और अलग-अलग जानकारी',
           p: [
-            'इस अभ्यास के दो भौतिक पते हैं जहां बिना किसी अपॉइंटमेंट के कोई भी जा सकता है: गुवाहाटी के मलाखुवा में कामाख्या मंदिर के पास का कार्यालय, पिन कोड 781010, और मोरिगांव का मायोंग आश्रम, पिन कोड 782411। असली चिकित्सक ये पते पूछे बिना बता देगा।',
-            'जो न स्थान बता सके, न यह बता सके कि दीक्षा किससे मिली या किस परिवार में पले, और सीधे बात न करे, वह वास्तविक अभ्यास नहीं चला रहा। इसमें वह भी शामिल है जिसका एकमात्र माध्यम कोई मैसेजिंग ऐप हो।',
+            `देखें कि तांत्रिक का पूरा नाम, बताया हुआ वंश और मिलने की भौतिक जगह है या नहीं। यदि संपर्क केवल सोशल मीडिया प्रोफाइल है, पता हर हफ्ते बदलता है या नाम और नंबर पृष्ठों पर अलग हैं, तो सावधान रहें। पूछें कि उन्हें किसने सिखाया और अभ्यास कहां आधारित है।`,
+            `दीपक तांत्रिक का वंश मायोंग की सात पीढ़ियों की पारिवारिक परंपरा है और दीक्षा गुवाहाटी के कामाख्या मंदिर में हुई। अभ्यास मायोंग आश्रम और कामाख्या मंदिर मार्ग कार्यालय में आधारित है। परिचय पृष्ठ प्रशिक्षण और सीमाओं को विस्तार से समझाता है।`,
+          ],
+        },
+        {
+          h2: '4. भय, निर्भरता और पैकेज का दबाव',
+          p: [
+            `तांत्रिक आपको बार-बार भुगतान और निर्भरता में नहीं रखना चाहिए और सवाल पूछने से रोकने के लिए भय का इस्तेमाल नहीं करना चाहिए। लगातार नए अनुष्ठान, भुगतान के बाद अचानक नई समस्याएं या परिवार से गुप्त रखने का दबाव चेतावनी है। उपाय का एक स्पष्ट उद्देश्य और अंत होना चाहिए।`,
+            `दीपक तांत्रिक मासिक पैकेज से ग्राहकों को बांधे नहीं रखते। यदि उपाय तय होता है तो उसकी अवधि और शुल्क पहले बता दिया जाता है। आप दूसरी राय लेने, समय लेने या मना करने के लिए स्वतंत्र हैं।`,
           ],
         },
       ],
       promise: {
-        h2: 'दीपक तांत्रिक क्या करेंगे और क्या नहीं',
+        h2: 'इस अभ्यास से आपको क्या मिलता है',
         p: [
-          '+91 9706801250 नंबर सीधे उन तक पहुँचाता है। कोई सहायक नहीं, कोई कॉल सेंटर नहीं, और कोई एजेंट नहीं जो किसी शुल्क पर कमीशन लेता हो। पहली बातचीत निःशुल्क है और कोई बाध्यता नहीं है, इसमें कुछ न करने का निर्णय शामिल है।',
-          'किसी विशेष उपाय की शुल्क कार्य शुरू होने से पूरी तरह बता दी जाती है और बाद में नहीं बदलती। चर्चा किया गया सब गोपनीय रहता है, और किसी मेहमान का नाम लेने या फोटो लेने के लिए कहा नहीं जाता। अभ्यास दो स्थानों पर है, दोनों में सीधे जा सकते हैं, और दोनों साधारण कमरे हैं जहां निजी तौर पर बात होती है, कोई मंचबद्ध व्यवस्था नहीं।',
-          'वे यह नहीं करेंगे: परिणाम की गारंटी देना, किसी को नुकसान पहुँचाने को कहना, बिना चर्चा किए शुल्क बताना, किसी अजनबी के असत्यापित लिंक से भुगतान माँगना, या किसी को अपनी ओर से बिना बताए काम करने देना। वे यह भी नहीं कहते कि कामाख्या मंदिर प्रशासन इस अभ्यास या किसी अन्य ऑनलाइन परामर्श को प्राधिकृत करता है, क्योंकि वह नहीं करता। यह अभ्यास मंदिर से स्वतंत्र है और मंदिर की आधिकारिक सेवा नहीं है।',
-          'यदि कोई दूसरे नंबर से उनका बहाना बनकर आपसे संपर्क करे, या उनके नाम से पैसे माँगे, तो कृपया उस नंबर की शिकायत करें। यह वह सबसे उपयोगी काम है जो आप बाद में उनकी खोज करने वाले किसी व्यक्ति के लिए कर सकते हैं।',
+          `निःशुल्क पहला परामर्श, ईमानदार आकलन और साफ जवाब कि पारंपरिक मार्गदर्शन उपयुक्त है या नहीं। यदि उपाय सुझाया जाए तो आपको पता होगा कि वह क्या है, कहां किया जाएगा और शुल्क क्या है। काम गोपनीय रहता है और केवल दो बताए स्थानों पर या सहमति से आपकी ओर से किया जाता है।`,
+          `आपको यह नहीं मिलेगा: निश्चित परिणाम का वादा, किसी को नुकसान पहुंचाने वाला अनुष्ठान, अनिच्छुक व्यक्ति पर गुप्त अनुष्ठान, या असत्यापित लिंक से भुगतान की मांग। यदि कोई संदेश इन बातों के विपरीत लगे तो सीधे +91 9706801250 पर कॉल कर पुष्टि करें।`,
         ],
       },
       deep: [
         {
-          h2: 'यह पृष्ठ क्यों है',
+          h2: 'आधिकारिक नंबर की जांच कैसे करें',
           p: [
-            'कामाख्या या मायोंग में तांत्रिक खोजें और आपको कई दर्जन वेबसाइट मिलेंगे जिन पर एक फोन नंबर और नाम लिखा है। बहुत से केवल एक पन्ने के हैं। कुछ प्रतिरूपण हैं। कुछ वैध प्रतिस्पर्धी अभ्यास हैं जिनके अपने सच्चे चिकित्सक हैं, और वे भी उतने ही हकदार हैं। एक सामान्य व्यक्ति के लिए कठिनाई यह है कि बिना किसी जाँच के उन्हें अलग करना संभव नहीं है।',
-            'यह पृष्ठ वही जाँच है। यह इसलिए मौजूद है कि कोई व्यक्ति तीस सेकंड में पुष्टि कर सके कि सामने का नंबर सही है, और ताकि बाद में खोजने वाले को यह पुष्टि किसी एग्रीगेटर से नहीं, सीधे स्रोत से मिले। <a href="/hi/real-tantrik-astrologer-assam">असम में असली चिकित्सक की पहचान का लंबा गाइड</a> सामान्य सिद्धांतों को कवर करता है, और उसे पढ़ना चाहिए चाहे आप किसी विशेष व्यक्ति की तलाश में आए हों या नहीं।',
+            `नंबर +91 9706801250 को इस या संपर्क पृष्ठ से सेव करें। जब कोई दीपक तांत्रिक होने का दावा करते हुए कॉल या संदेश करे, तो बातचीत रोकें और स्वयं उस सेव किए नंबर पर कॉल करें। अभ्यास या प्रकाशित पतों के बारे में सरल सवाल पूछें। असली संपर्क उन्हें पुष्ट कर सकेगा।`,
+            `यह साइट हर पृष्ठ के फुटर में वही नंबर दिखाती है। यदि आप खोज परिणाम से साइट पर आए हैं तो देखें कि पता assamtantrik.co से शुरू होता है। मिलती-जुलती दिखने वाली साइट या भुगतान वाले विज्ञापनों से सावधान रहें जो दूसरा नंबर दें।`,
           ],
         },
         {
-          h2: 'यह साइट दूसरों से कैसे अलग है',
+          h2: 'किसी भी तांत्रिक से पूछने योग्य सवाल',
           p: [
-            'यह "दुनिया भर में उपलब्ध" के बजाय दो स्थानों का स्थायी पता प्रकाशित करता है, एक ऐसी वंश बताता है जिसकी पुष्टि मायोंग के स्थानीय बुज़ुर्ग कर सकते हैं, और <a href="/hi/about">परिचय पृष्ठ</a> पर साफ़ लिखता है कि कोई असली चिकित्सक परिणाम की गारंटी नहीं देता। यह साइट ऐसी ग्राहक कहानियां प्रकाशित नहीं करती जिन्हें स्वतंत्र रूप से सत्यापित नहीं किया जा सकता।',
-            'उनमें से कोई भी बात एक मार्केटिंग स्थिति नहीं है। यह बस तब होता है जब कोई साइट सही होने के लिए बनाई जाती है, न कि किसी सर्च को जीतने के लिए। आप इस साइट का बाकी हिस्सा भी उसी मानदंड से आंक सकते हैं: हर पृष्ठ स्वचालित ऑडिट से गुजरता है, हिंदी पृष्ठ वास्तविक पृष्ठ हैं न कि अनुवाद विजेट, और हर एक पृष्ठ पर संपर्क विवरण एक ही दो पते और एक ही नंबर हैं।',
+            `किसी को भी भुगतान करने से पहले पूछें: आपका वंश क्या है और आपको किसने सिखाया? मैं आपसे व्यक्तिगत रूप से कहां मिल सकता हूं? क्या पहली बातचीत निःशुल्क है? उपाय में ठीक क्या होगा, कहां होगा और कुल शुल्क क्या है? आप क्या नहीं करेंगे? इन सवालों का शांत और साफ जवाब किसी भी प्रशंसापत्र से अधिक बताता है।`,
+            `यह भी पूछें कि समस्या के कौन से सामान्य कारण हो सकते हैं और क्या किसी अन्य पेशेवर से सलाह लेनी चाहिए। जो तांत्रिक यह कहने में सहज हो कि मुझे नहीं पता या डॉक्टर से मिलें, वह अक्सर उससे अधिक सुरक्षित होता है जो हर समस्या का हल होने का दावा करे।`,
+          ],
+        },
+        {
+          h2: 'समस्या की शिकायत कहां करें',
+          p: [
+            `यदि कोई दीपक तांत्रिक के नाम का दुरुपयोग करे, दूसरे नंबर से पैसा मांगे या धमकी दे, तो भुगतान न करें। संदेशों का रिकॉर्ड रखें और उचित होने पर संबंधित प्लेटफॉर्म या स्थानीय अधिकारियों को सूचित करें। आप आधिकारिक नंबर पर दीपक तांत्रिक को भी बता सकते हैं ताकि उन्हें इसकी जानकारी हो।`,
+            `यदि आपने किसी को भुगतान कर दिया है और असुरक्षित या ठगा हुआ महसूस करते हैं, तो उपभोक्ता या पुलिस सहायता से सलाह लें। कोई भी आध्यात्मिक अभ्यास आपको फंसा हुआ महसूस नहीं कराना चाहिए और कोई असली तांत्रिक किसी अपराध को छिपाने के लिए नहीं कहेगा।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'दीपक तांत्रिक का असली कांटैक्ट नंबर क्या है?',
-          a: '+91 9706801250। यह इस अभ्यास के लिए केवल नंबर है। इसे सीधे कॉल या व्हाट्सएप करें। यदि कोई दूसरा नंबर बताकर उनका बहाना बनाए, तो वह उनका नंबर नहीं है।',
+          q: 'कैसे पता चले कि मैं दीपक तांत्रिक से ही बात कर रहा हूं?',
+          a: 'एकमात्र प्रकाशित नंबर +91 9706801250 पर स्वयं कॉल करें। यह नंबर और दोनों पते assamtantrik.co के हर पृष्ठ पर हैं।',
         },
         {
-          q: 'क्या उनके नाम और फोन नंबर वाली अन्य साइटें हैं?',
-          a: 'पुरानी या मिलती-जुलती साइटें हो सकती हैं, और उनके लिखित विवरण तो शब्दशः कॉपी किए गए कम से कम एक साइट मौजूद है। assamtantrik.co आधिकारिक साइट है। यदि उनका नाम, नंबर और तस्वीरें किसी अन्य डोमेन पर दिखें, तो वह डोमेन उनके द्वारा अधिकृत नहीं है।',
+          q: 'नकली तांत्रिक के चेतावनी संकेत क्या हैं?',
+          a: 'सुनने से पहले भुगतान का दबाव, शाप या समय-सीमा की धमकी, तय दिनों में परिणाम का वादा, किसी को नुकसान या नियंत्रित करने की पेशकश, भौतिक पते का अभाव और अलग-अलग संपर्क विवरण।',
         },
         {
-          q: 'क्या कामाख्या मंदिर इस अभ्यास को प्राधिकृत करता है?',
-          a: 'नहीं। अभ्यास कामाख्या मंदिर से स्वतंत्र है और मंदिर की आधिकारिक सेवा नहीं है। मंदिर प्रशासन ने सार्वजनिक रूप से कहा है कि कई ऑनलाइन पूजा और तंत्र वेबसाइट उनके द्वारा अधिकृत नहीं हैं, इसलिए ऐसी किसी भी वेबसाइट पर संदेह करें जो इसका इशारा करे।',
+          q: 'क्या दीपक तांत्रिक परिणाम का वादा करते हैं?',
+          a: 'नहीं। वे ईमानदार आकलन और जहां उपयुक्त हो पारंपरिक उपाय देते हैं, जिसकी सीमाएं साफ बताई जाती हैं और शुल्क पहले तय किया जाता है।',
         },
         {
-          q: 'क्या पहली बातचीत वाकई निःशुल्क है?',
-          a: 'हां, और उसके बाद कोई बाध्यता नहीं है। आपको स्थिति का ईमानदार आकलन, लागत का पूर्ण विवरण, और यदि उपाय उपयुक्त नहीं हो तो सीधा उत्तर मिलेगा।',
+          q: 'क्या दोनों पते असली हैं?',
+          a: 'हां। कामाख्या मंदिर मार्ग कार्यालय मलाखुवा, गुवाहाटी 781010 में और मायोंग आश्रम मोरिगांव जिला 782411 में है। आने से पहले कॉल करें।',
+        },
+        {
+          q: 'यदि कोई उनके नाम से पैसा मांगे तो क्या करें?',
+          a: 'पैसा न भेजें। +91 9706801250 पर कॉल कर पुष्टि करें। संदेश की शिकायत प्लेटफॉर्म पर करें और यदि यह अपराध या धमकी है तो उचित अधिकारियों को बताएं।',
         },
       ],
-      testimonial: null,
       related: ['real-tantrik-astrologer-assam', 'contact', 'about', 'best-tantrik-mayong'],
     },
   },
 };
+
+module.exports = CORE;

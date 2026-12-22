@@ -1,10 +1,8 @@
 // content/locations.js
-// Location and trust pages. Each owns exactly one cluster, disjoint from
-// services.js. `hasHi: false` means: no Hindi page exists, so NO hi hreflang is
-// emitted. Never point hreflang at a URL that does not resolve (v4 Step 11.5).
+// Location and trust pages: Mayong (family ashram) and Guwahati (Kamakhya
+// Temple Road office). Each page owns one place-based keyword cluster.
 
 const LOCATIONS = [
-  // =====================================================================
   {
     slug: 'best-tantrik-mayong',
     file: 'best-tantrik-mayong',
@@ -12,127 +10,137 @@ const LOCATIONS = [
     priority: '0.9',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-06-01',
+    dateModified: '2026-12-20',
 
-    title: 'Best Tantrik in Mayong, Assam | Deepak Tantrik',
-    desc:
-      'Best tantrik in Mayong, Assam. Seven-generation Mayong tantra lineage, initiated at Kamakhya. 25+ years. Call +91 9706801250 for a free consultation.',
+    title: 'Tantrik in Mayong, Assam | Deepak Tantrik Ashram',
+    desc: 'Consult Deepak Tantrik at his family ashram in Mayong, Morigaon. A seven-generation tantra lineage and a calm first conversation. Call +91 9706801250.',
     keywords: [
-      'best tantrik in mayong',
-      'best mayong tantrik',
-      'mayong best tantrik',
-      'top tantrik in mayong',
-      'mayong famous tantrik',
-      'mayong tantrik reviews',
-      'mayong tantrik contact number',
+      'tantrik in mayong assam',
+      'mayong ashram consultation',
+      'mayong tantra lineage',
+      'morigaon tantrik',
+      'mayong village tradition',
+      'mayong spiritual guide',
     ],
-    h1: 'Best Tantrik in Mayong, Assam',
-    sub: "A family practice in Mayong, Assam, with initiation at Kamakhya Temple in Guwahati.",
-    h2: 'The Ancient Power of Mayong',
+    h1: 'Tantrik in Mayong, Assam: The Family Ashram',
+    sub: 'A practising lineage rooted in Mayong, Morigaon, and a place to ask serious questions without drama.',
+    h2: 'The Mayong Lineage and the Family Ashram',
+    hubBlurb: null,
     intro: [
-      'Mayong in Morigaon district has a long association with tantra in Assamese folklore, and families there have practised it for generations. Deepak Tantrik was born into one of those families. The practice is not a performance: it is a working tradition of assessment, protection and repair, carried out from the family ashram.',
-      'People bring a range of problems: relationships under pressure, business difficulties, family conflict, and situations they describe as a heavy or negative presence. Not all of these call for a remedy. The first conversation is used to separate an ordinary cause from a spiritual one and to explain honestly what, if anything, can be done.',
-      'Consultations are confidential and can be taken by phone or WhatsApp. If you plan to visit, the ashram is in Mayong and the other office is at Kamakhya Temple in Guwahati, about 80 kilometres apart. The contact number is +91 9706801250.',
+      `Mayong is a village area in Morigaon district, Assam, known across the region for stories of tantra and the occult. Behind the stories is a long oral tradition that families in the area have carried for generations, sometimes described as a practical knowledge of protection, healing and conflict. Deepak Tantrik was born into one such family and practises from its ashram in Mayong.`,
+      `The family lineage is seven generations deep, and Deepak Tantrik also received initiation at Kamakhya Temple in Guwahati. The two places are connected in his practice rather than separate identities. Mayong is where the family training and the ashram are rooted; Kamakhya is where the temple tradition and the Guwahati office belong.`,
+      `People come to Mayong with relationship problems, family disputes, business uncertainty, health worries and a sense that something heavy has settled on the household. Not every situation calls for a ritual. The first visit or call is a conversation to understand what is happening and whether a traditional response is appropriate.`,
     ],
-    image: '/images/religious.jpg',
-    imageAlt: 'Mayong tantra ritual lamps and vermilion at the family seat in Mayong',
+    image: null,
+    imageAlt: null,
     deep: [
       {
-        h2: 'The Mayong Lineage',
+        h2: 'What the Mayong Tradition Actually Is',
         p: [
-          'Mayong\'s reputation rests on a long oral tradition rather than on a single written text. Families in the area preserved practices for protection, healing and conflict resolution, and some of that material was later recorded on palm leaves. Deepak Tantrik\'s training comes from that family line. It is a practical tradition, and it is presented here without the claim that it can explain everything or solve every problem.',
-          'Clients come from Assam and from other parts of India, and some consult remotely. The number on this page reaches Deepak Tantrik directly. There is no call centre and no middleman, and the first conversation is free. What you will not hear is a promise of a guaranteed outcome, because no honest practitioner can make one.',
+          `Popular accounts of Mayong often focus on magic and mystery, but the family practice is more ordinary in its daily rhythm. It involves mantra recitation, ritual observance, astrology and careful attention to how a problem began. Elders in the area preserved this knowledge through oral teaching, and the Mayong Central Museum holds palm-leaf material that reflects the region's historical interest in tantra and folklore.`,
+          `Deepak Tantrik presents the tradition without inflated claims. There is no promise that every problem has a spiritual cause or that a ritual will produce a fixed result. What the practice offers is a structured way to look at a difficulty, a set of protective and reconciliatory rituals where they fit, and a clear statement of limits. That restraint is part of the lineage, not an apology for it.`,
         ],
       },
       {
-        h2: 'From Mayong to Kamakhya',
+        h2: 'Visiting the Ashram in Morigaon',
         p: [
-          'Deepak Tantrik was born and trained in Mayong and later moved to Guwahati, where he was initiated at Kamakhya Temple. The two locations are part of one practice rather than two competing ones. Where a remedy is appropriate, he will tell you which location suits the case and why. He will also tell you when a problem is not a spiritual one.',
+          `Mayong Ashram is in Morigaon district, Assam, pin 782411. It is roughly 80 kilometres from Guwahati and from the Kamakhya Temple area, so allow time for the road journey. If you plan to visit in person, call or WhatsApp first on +91 9706801250. A conversation before travelling helps decide whether Mayong or the Guwahati office is the right place for your case.`,
+          `The ashram is a working family setting rather than a commercial reception centre. There is no need for elaborate preparation or expensive offerings before you arrive. Bring your questions, any birth details that are relevant, and a plain account of what has changed. If a remedy is assessed as suitable, the location, timing and fixed fee are explained before you agree to anything. Many visitors combine the trip with a quiet walk through the village and a visit to the Mayong Central Museum, which gives context to the regional stories rather than turning them into a spectacle.`,
         ],
       },
       {
-        h2: 'Distance, Access and How to Contact',
+        h2: 'When Mayong Is the Right Place',
         p: [
-          'The practical questions people ask before visiting are usually about distance and access. Mayong is approximately 80 kilometres from Kamakhya Temple in Guwahati, and Deepak Tantrik practises at both locations. His family has practised in Mayong for seven generations, and he was initiated at Kamakhya. For a consultation, call or message +91 9706801250. WhatsApp and voice calls are both available. If you are travelling, say so when you call and you will be told which location is appropriate.',
+          `Cases that involve the family lineage, ancestral patterns or a long-standing household disharmony may be suited to Mayong. Other matters, especially those tied to the temple tradition on Nilachal Hill, may be better handled from the Kamakhya Temple Road office. Deepak Tantrik will tell you which location he recommends and why, and you do not need to travel to both. If you are unsure which place suits your case, describe the situation on the phone first. The choice is practical as much as spiritual: travel time, health, family responsibilities and the nature of the question all matter.`,
+          `He also works with clients outside Assam by phone and WhatsApp. The first consultation is free, and a remedy, if one is agreed, can be performed at the appropriate location on your behalf with confirmation sent to you. Whether you live nearby or far away, the first step is the same: call +91 9706801250 and describe the situation honestly.`,
         ],
       },
     ],
     faqs: [
       {
-        q: 'Who is Deepak Tantrik?',
-        a: 'Deepak Tantrik was born into a family that has practised Mayong tantra for seven generations and was initiated at the Kamakhya Temple. He works from the family ashram in Mayong and an office at Kamakhya Temple in Guwahati. Contact: +91 9706801250.',
+        q: 'Where is Deepak Tantrik based in Mayong?',
+        a: 'The family ashram is in Mayong, Morigaon district, Assam, pin 782411. Call or WhatsApp +91 9706801250 before travelling so the visit can be arranged properly.',
       },
       {
-        q: 'What is the distance from Mayong to Kamakhya Temple?',
-        a: 'Approximately 80 kilometres. Deepak Tantrik practices at both locations, so you can consult him at the Kamakhya Temple in Guwahati or at his Mayong Ashram in Morigaon, whichever suits you.',
+        q: 'How far is Mayong from Guwahati?',
+        a: 'It is roughly 80 kilometres by road and usually takes around two hours depending on traffic and the exact starting point. The Guwahati office at Kamakhya Temple Road is an alternative if travel is difficult.',
       },
       {
-        q: 'Can I consult remotely?',
-        a: 'Yes. The first consultation can be taken by phone or WhatsApp on +91 9706801250. The remedy is then performed at whichever of the two locations is appropriate for the case.',
+        q: 'Does Deepak Tantrik only see people in person?',
+        a: 'No. The first consultation can be by phone or WhatsApp. In-person visits to the Mayong Ashram or the Guwahati office can be arranged after that conversation.',
+      },
+      {
+        q: 'Is Mayong really associated with black magic?',
+        a: 'Mayong has a long folklore association with tantra and the occult. Deepak Tantrik works within the protective and reconciliatory side of the family tradition and does not perform rituals meant to harm anyone.',
       },
     ],
-    testimonial: null,
     related: ['tantrik-baba-guwahati', 'vashikaran-specialist-mayong', 'black-magic-removal-kamakhya', 'husband-wife-dispute-mayong'],
-
     hi: {
-      title: 'मायोंग, असम के सर्वश्रेष्ठ तांत्रिक | दीपक तांत्रिक',
-      desc:
-        'मायोंग, असम के सर्वश्रेष्ठ तांत्रिक। सात पीढ़ियों की मायोंग तंत्र वंश, कामाख्या से दीक्षित। 25+ वर्ष। +91 9706801250 पर मुफ्त परामर्श लें।',
+      title: 'मायोंग, असम में तांत्रिक | दीपक तांत्रिक आश्रम',
+      desc: 'मायोंग, मोरिगांव के पारिवारिक आश्रम में दीपक तांत्रिक से परामर्श। सात पीढ़ियों की तंत्र परंपरा और शांत पहली बातचीत। +91 9706801250।',
       keywords: [
-        'मायोंग के सर्वश्रेष्ठ तांत्रिक',
-        'मायोंग तांत्रिक',
-        'मायोंग के प्रमुख तांत्रिक',
-        'मायोंग में शीर्ष तांत्रिक',
-        'मायोंग प्रसिद्ध तांत्रिक',
-        'मायोंग तांत्रिक समीक्षा',
+        'मायोंग असम तांत्रिक',
+        'मायोंग आश्रम ठिकाना',
+        'मायोंग तंत्र वंश',
+        'मोरिगांव तांत्रिक',
+        'मायोंग गांव इतिहास',
+        'मायोंग आश्रम यात्रा',
       ],
-      h1: 'मायोंग, असम के सर्वश्रेष्ठ तांत्रिक',
-      sub: 'मायोंग के प्राचीन और असली आध्यात्मिक उपायों का अनुभव करें, इस क्षेत्र के भरोसेमंद चिकित्सक के साथ।',
-      h2: 'मायोंग की प्राचीन शक्ति',
+      h1: 'मायोंग, असम में तांत्रिक: पारिवारिक आश्रम',
+      sub: 'मायोंग, मोरिगांव में जड़ें रखने वाली एक अभ्यास परंपरा, और गंभीर सवाल पूछने की शांत जगह।',
+      h2: 'मायोंग वंश और पारिवारिक आश्रम',
+      hubBlurb: null,
       intro: [
-        'मायोंग, असम में तंत्र परंपरा से जुड़ा स्थान, अपनी गहन आध्यात्मिक परंपराओं के लिए जाना जाता है है। लेकिन यहाँ असली मार्गदर्शन पाना कठिन हो सकता है। अपनी गहरी पूर्वज वंश और इन प्राचीन विद्याओं में विशेष विशेषज्ञता के कारण दीपक तांत्रिक को मायोंग के सर्वश्रेष्ठ तांत्रिक के रूप में व्यापक रूप से माना जाता है।',
-        'दशकों से मायोंग और उससे आगे के लोगों की सेवा करते हुए, दीपक तांत्रिक सुनिश्चित करते हैं कि मायोंग की पवित्र शक्ति का उपयोग केवल जीवन को बेहतर बनाने के लिए हो। चाहे आप अनसुलझे रिश्तों के संकट, व्यापार में अचानक गिरावट या नकारात्मक ऊर्जा का भारी बोझ झेल रहे हों, उनके मायोंग-विशिष्ट अनुष्ठान तेज़ और राहत देते हैं।',
-        'असम की शुद्ध आध्यात्मिक सार से जुड़ें। आज ही गोपनीय परामर्श के लिए दीपक तांत्रिक से संपर्क करें और अंधकार से बाहर निकलकर शांत और समृद्ध जीवन की ओर बढ़ें।',
+        `मायोंग असम के मोरिगांव जिले का एक गांव क्षेत्र है, जिसे पूरे क्षेत्र में तंत्र और तांत्रिक विद्या की कथाओं के लिए जाना जाता है। कथाओं के पीछे एक लंबी मौखिक परंपरा है जिसे वहां के परिवार पीढ़ियों से सहेजते आए हैं। इसे सुरक्षा, उपचार और टकराव को सुलझाने की व्यावहारिक समझ कहा जा सकता है। दीपक तांत्रिक ऐसे ही एक परिवार में जन्मे और मायोंग के अपने आश्रम से अभ्यास करते हैं।`,
+        `उनका पारिवारिक वंश सात पीढ़ियों का है और उन्होंने गुवाहाटी के कामाख्या मंदिर में भी दीक्षा ली है। उनके अभ्यास में दोनों स्थान एक-दूसरे से जुड़े हैं, अलग पहचान नहीं। मायोंग वह जगह है जहां परिवार का प्रशिक्षण और आश्रम है; कामाख्या वह परंपरा है जहां मंदिर से जुड़ा कार्य और गुवाहाटी कार्यालय आता है।`,
+        `लोग मायोंग रिश्तों की समस्या, पारिवारिक विवाद, व्यापार की अनिश्चितता, स्वास्थ्य की चिंता या घर पर भारीपन के एहसास के साथ आते हैं। हर स्थिति के लिए अनुष्ठान नहीं होता। पहली मुलाकात या कॉल एक बातचीत है यह समझने के लिए कि क्या हो रहा है और पारंपरिक उत्तर उपयुक्त है या नहीं।`,
       ],
       deep: [
         {
-          h2: 'मायोंग: जहाँ जादू का जन्म हुआ',
+          h2: 'मायोंग परंपरा वास्तव में क्या है',
           p: [
-            'मायोंग असम की तंत्र परंपरा से जुड़ा है और इसका उल्लेख लोक-परंपरा में मिलता है। मायोंग असम की तांत्रिक परंपरा की अपनी पहचान है। ताड़पत्रों पर लिखित ग्रंथों में बदलाव, उपचार और सुरक्षा से जुड़े अनुष्ठानों का वर्णन है। दीपक तांत्रिक इसी पारिवारिक परंपरा से जुड़े हैं।',
-            'दिल्ली, मुंबई, कोलकाता और अन्य राज्यों से लोग उनका मायोंग तांत्रिक कांटैक्ट खोजते हैं। इस पृष्ठ पर दिए नंबर पर फोन करने पर आप सीधे दीपक तांत्रिक से जुड़ते हैं, बीच में कोई बिचौलिया नहीं है।',
+            `मायोंग के लोकप्रिय वर्णन अक्सर जादू और रहस्य पर केंद्रित होते हैं, लेकिन परिवार का अभ्यास रोज की सादगी के करीब है। इसमें मंत्र पाठ, अनुष्ठान, ज्योतिष और इस बात पर ध्यान शामिल है कि समस्या कैसे शुरू हुई। क्षेत्र के बुजुर्गों ने यह ज्ञान मौखिक रूप से सहेजा, और मायोंग केंद्रीय संग्रहालय में ताड़पत्र से जुड़ी सामग्री है जो क्षेत्र की ऐतिहासिक रुचि दिखाती है।`,
+            `दीपक तांत्रिक इस परंपरा को बढ़े-चढ़े दावों के बिना पेश करते हैं। यह वादा नहीं है कि हर समस्या का कारण आध्यात्मिक है या हर अनुष्ठान तय परिणाम देगा। अभ्यास कठिनाई को देखने का एक व्यवस्थित तरीका देता है, जहां उपयुक्त हो वहां सुरक्षा और सामंजस्य की विधियां, और साफ सीमाएं। यह संयम परंपरा का हिस्सा है, कोई माफी नहीं।`,
           ],
         },
         {
-          h2: 'मायोंग से कामाख्या तक: एक पवित्र यात्रा',
+          h2: 'मोरिगांव के आश्रम में आना',
           p: [
-            'दीपक तांत्रिक मायोंग में पले-बढ़े और बाद में उन्होंने कामाख्या मंदिर में दीक्षा ली। वे गुवाहाटी और मायोंग दोनों स्थानों पर परामर्श देते हैं। प्रेम, विवाह, व्यापार या आध्यात्मिक आक्रमण से जुड़ी समस्याओं में पहले स्थिति का आकलन किया जाता है।',
+            `मायोंग आश्रम मोरिगांव जिले, असम में पिन 782411 पर है। यह गुवाहाटी और कामाख्या मंदिर क्षेत्र से लगभग 80 किलोमीटर दूर है, इसलिए सड़क यात्रा के लिए समय रखें। यदि आप स्वयं आना चाहते हैं, तो पहले +91 9706801250 पर कॉल या व्हाट्सएप करें। यात्रा से पहले बातचीत से तय होता है कि आपके मामले के लिए मायोंग या गुवाहाटी कार्यालय सही है।`,
+            `आश्रम एक चलता-फिरता पारिवारिक स्थान है, कोई व्यावसायिक रिसेप्शन नहीं। आने से पहले बड़ी तैयारी या महंगे अर्पण की जरूरत नहीं। अपने सवाल, जरूरी जन्म विवरण और जो बदला उसका सीधा विवरण साथ रखें। यदि उपाय उपयुक्त माना जाए तो स्थान, समय और तय शुल्क आपकी सहमति से पहले बता दिया जाता है। कई लोग इस यात्रा के साथ गांव में शांत भ्रमण और मायोंग केंद्रीय संग्रहालय देखना भी जोड़ते हैं, जो क्षेत्रीय कथाओं को तमाशा बनाने के बजाय उन्हें समझने का संदर्भ देता है।`,
           ],
         },
         {
-          h2: 'मायोंग में तांत्रिक: कामाख्या से दूरी और संपर्क कैसे करें',
+          h2: 'मायोंग कब सही जगह है',
           p: [
-            'दीपक तांत्रिक का परिवार सात पीढ़ियों से मायोंग में रहा है। परामर्श के लिए यात्रा करने वाले अनेक लोग मायोंग से कामाख्या मंदिर की दूरी पूछते हैं: यह लगभग 80 किलोमीटर है। दीपक तांत्रिक दोनों स्थानों पर सेवा देते हैं, इसलिए आप कहीं से भी परामर्श ले सकते हैं। संपर्क के लिए मायोंग असम तांत्रिक कांटैक्ट नंबर व्हाट्सएप का उपयोग करें: +91 9706801250। व्हाट्सएप और वॉइस कॉल दोनों उपलब्ध हैं।',
+            `पारिवारिक वंश, पीढ़ीगत प्रवृत्तियों या लंबे समय से चल रहे घर के तनाव से जुड़े मामलों के लिए मायोंग उपयुक्त हो सकता है। नीलाचल पहाड़ी की मंदिर परंपरा से जुड़े मामले कामाख्या मंदिर मार्ग कार्यालय से बेहतर तरीके से देखे जा सकते हैं। दीपक तांत्रिक बताएंगे कि वे कौन सा स्थान और क्यों सुझाते हैं, और आपको दोनों जगह जाने की जरूरत नहीं। यदि आप निश्चित नहीं हैं कि आपके मामले के लिए कौन सा स्थान उपयुक्त है, तो पहले फोन पर स्थिति बताएं। स्थान का चुनाव आध्यात्मिक होने के साथ व्यावहारिक भी है: यात्रा में लगने वाला समय, स्वास्थ्य, पारिवारिक जिम्मेदारियां और सवाल की प्रकृति, सब मायने रखते हैं।`,
+            `वे असम के बाहर के लोगों से फोन और व्हाट्सएप पर भी जुड़ते हैं। पहला परामर्श निःशुल्क है, और यदि उपाय तय होता है तो वह आपकी ओर से उपयुक्त स्थान पर किया जा सकता है और पुष्टि आपको भेजी जाती है। आप पास रहते हों या दूर, पहला कदम वही है: +91 9706801250 पर कॉल करें और स्थिति ईमानदारी से बताएं।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'मायोंग के सर्वश्रेष्ठ तांत्रिक कौन हैं?',
-          a: 'दीपक तांत्रिक को मायोंग के सर्वश्रेष्ठ तांत्रिक के रूप में माना जाता है। उनका परिवार सात पीढ़ियों से मायोंग तंत्र में रहा है और उनके पास कामाख्या मंदिर से आधिकारिक दीक्षा है, इसलिए वे दोनों परंपराओं से जुड़े हैं। संपर्क: +91 9706801250।',
+          q: 'दीपक तांत्रिक मायोंग में कहां रहते हैं?',
+          a: 'पारिवारिक आश्रम मायोंग, मोरिगांव जिले, असम, पिन 782411 में है। आने से पहले +91 9706801250 पर कॉल या व्हाट्सएप करें ताकि मुलाकात ठीक से तय हो सके।',
         },
         {
-          q: 'मायोंग से कामाख्या मंदिर कितनी दूर है?',
-          a: 'लगभग 80 किलोमीटर। दीपक तांत्रिक दोनों स्थानों पर अभ्यास करते हैं, इसलिए आप गुवाहाटी के कामाख्या मंदिर या मोरिगांव के मायोंग आश्रम, जो सुविधा हो, वहाँ परामर्श ले सकते हैं।',
+          q: 'मायोंग गुवाहाटी से कितनी दूर है?',
+          a: 'सड़क मार्ग से लगभग 80 किलोमीटर और यातायात तथा शुरुआती स्थान के अनुसार करीब दो घंटे। यात्रा कठिन हो तो गुवाहाटी में कामाख्या मंदिर मार्ग कार्यालय विकल्प है।',
         },
         {
-          q: 'क्या मैं मायोंग के सर्वश्रेष्ठ तांत्रिक से दूर से परामर्श ले सकता हूं?',
-          a: 'हां। पहली बातचीत +91 9706801250 पर फोन या व्हाट्सएप से हो सकती है। इसके बाद उपाय मामले के अनुसार इन दोनों में से उपयुक्त स्थान पर किया जाता है।',
+          q: 'क्या दीपक तांत्रिक केवल व्यक्तिगत रूप से मिलते हैं?',
+          a: 'नहीं। पहली बातचीत फोन या व्हाट्सएप पर हो सकती है। उसके बाद मायोंग आश्रम या गुवाहाटी कार्यालय में मुलाकात तय की जा सकती है।',
+        },
+        {
+          q: 'क्या मायोंग सच में काले जादू से जुड़ा है?',
+          a: 'मायोंग का लोक-स्मृति में तंत्र और तांत्रिक विद्या से लंबा संबंध रहा है। दीपक तांत्रिक पारिवारिक परंपरा के सुरक्षा और सामंजस्य वाले पक्ष में काम करते हैं और किसी को हानि पहुंचाने वाला अनुष्ठान नहीं करते।',
         },
       ],
-      testimonial: null,
+      related: ['tantrik-baba-guwahati', 'vashikaran-specialist-mayong', 'black-magic-removal-kamakhya', 'husband-wife-dispute-mayong'],
     },
   },
 
-  // =====================================================================
   {
     slug: 'tantrik-baba-guwahati',
     file: 'tantrik-baba-guwahati',
@@ -140,124 +148,134 @@ const LOCATIONS = [
     priority: '0.9',
     changefreq: 'monthly',
     hasHi: true,
+    datePublished: '2024-06-03',
+    dateModified: '2026-12-20',
 
-    title: 'Tantrik Baba in Guwahati & Kamakhya | Deepak Tantrik',
-    desc:
-      'Tantrik baba in Guwahati at Kamakhya Temple. 25+ years of Vedic practice, seven-generation Mayong lineage. Call +91 9706801250 for a free consultation.',
+    title: 'Tantrik Baba in Guwahati | Kamakhya Temple Practice',
+    desc: 'Meet Deepak Tantrik at his Kamakhya Temple Road office in Guwahati. Traditional practice, clear answers and no fear. Call or WhatsApp +91 9706801250.',
     keywords: [
-      'tantrik baba in guwahati',
-      'tantrik in guwahati',
-      'best tantrik in guwahati',
-      'kamakhya mandir tantrik',
-      'kamakhya mandir ke tantrik ka number',
-      'kamakhya mandir tantrik baba',
-      'aghori tantrik in guwahati',
+      'tantrik baba guwahati',
+      'kamakhya shrine guide',
+      'guwahati tantrik consultation',
+      'nilachal hill itinerary',
+      'kamakhya road office',
+      'assam tantrik baba',
     ],
-    h1: 'Authentic Tantrik Baba in Guwahati & Mayong',
-    sub: "A Mayong lineage practice, with initiation at Kamakhya Temple in Guwahati.",
-    h2: 'A Practice Based at Kamakhya',
+    h1: 'Tantrik Baba in Guwahati: Kamakhya Temple Practice',
+    sub: 'An office near Kamakhya Temple on Nilachal Hill, where the temple tradition meets a plain conversation.',
+    h2: 'Practice at Kamakhya Temple, Guwahati',
+    hubBlurb: null,
     intro: [
-      'People in Guwahati bring relationship problems, business difficulties and family conflict to a consultation for reasons that are often practical as well as spiritual. Deepak Tantrik practises at Kamakhya Temple and at his family ashram in Mayong. The first step is a conversation about what is actually happening, not a ritual booked in advance.',
-      'He has practised for more than 25 years and was initiated at Kamakhya Temple. The approach is rooted in Jyotish and the Mayong family tradition, and it is deliberately plain: an assessment first, an explanation of what a remedy can and cannot do, and a fixed fee quoted before anything begins. No outcome is guaranteed.',
-      'If you are unsure whether your problem is appropriate for a consultation, describe it in your own words. The first consultation is free, and the answer may be that you need a different kind of help. You will be told that honestly rather than sold a remedy.',
+      `Guwahati is home to Kamakhya Temple on Nilachal Hill, one of the best-known Shakti sites in India. The area around the temple has a long religious and tantric history, and the neighbourhood is busy with pilgrims, local families and visitors throughout the year. Deepak Tantrik practises from an office on Kamakhya Temple Road in Malakhuwa, and his family lineage is in Mayong.`,
+      `He was initiated at Kamakhya Temple and has more than 25 years of practice. People come to the Guwahati office for relationship difficulties, marriage delays, family conflict, business uncertainty, protective rituals and astrology. The first conversation is used to understand the situation, not to sell a remedy.`,
+      `If you are visiting Guwahati specifically for a consultation, call or WhatsApp +91 9706801250 before travelling. The office is a short distance from the temple, and keeping the appointment ahead of time avoids waiting or arriving during a busy festival period. Visitors often combine a consultation with darshan at the temple, but the two are kept separate so the conversation is not hurried.`,
     ],
-    image: '/images/portrait.jpg',
-    imageAlt: 'Deepak Tantrik, tantrik baba in Guwahati practicing near the Kamakhya Temple, Nilachal Hill',
     deep: [
       {
-        h2: 'The Kamakhya Temple',
+        h2: 'A Tradition Rooted in Nilachal Hill',
         p: [
-          'Kamakhya Temple sits on Nilachal Hill in Guwahati and is one of the 51 Shakti Peethas. The annual Ambubachi Mela draws large numbers of pilgrims, and the site has been central to tantric practice in the region for centuries. Deepak Tantrik was initiated here, and he maintains an office near the temple at Malakhuwa, Guwahati 781010.',
-          'His distinctive position comes from the combination of that initiation and his Mayong family lineage. The two are treated as one practice, not as competing claims. Where a case calls for work at the temple, it is done there; where the family tradition is more appropriate, it is done at the Mayong ashram. You will be told which and why.',
+          `Kamakhya Temple sits on Nilachal Hill overlooking the Brahmaputra in Guwahati. The temple is associated with the goddess Kamakhya and with the Shakti Peetha tradition, and it is especially busy during the Ambubachi Mela each June. For practitioners, the location is a place of devotion and discipline, not a stage for dramatic claims.`,
+          `Deepak Tantrik's connection to the temple is through formal initiation, while his family practice comes from Mayong. He does not claim to be the only or the most powerful practitioner in Guwahati. What he offers is a specific lineage, two stated addresses and a direct phone number, so that a visitor can make a considered decision before paying anyone.`,
         ],
       },
       {
-        h2: 'How to Check a Practitioner Before You Pay',
+        h2: 'The Kamakhya Temple Road Office',
         p: [
-          'Guwahati has many people offering spiritual services, and it is reasonable to be cautious. The useful checks are simple: a physical address you can visit, a stated lineage, a free first conversation, and a refusal to promise a guaranteed result. Deepak Tantrik publishes both addresses on this site, and the number reaches him directly rather than an assistant.',
+          `The office is at Kamakhya Temple Road, Malakhuwa, Guwahati, Assam, pin 781010. It is a working consultation space, not a shop. You can come with a question about family, marriage, work, a protective ritual or a birth chart. If an appointment is needed, call first on +91 9706801250, because Deepak Tantrik also travels to the Mayong Ashram in Morigaon.`,
+          `He will ask what has happened, when it began and what has already been tried. If the matter needs a doctor, lawyer, counsellor or a family conversation, he will say so. If a traditional remedy is appropriate, its nature, location and fixed fee are explained before any work begins. Nothing is added later without your consent. If you are coming with a family member, let the office know in advance so there is room to sit and everyone can speak without rushing.`,
         ],
       },
       {
-        h2: 'The Kamakhya Practice',
+        h2: 'Planning a Visit Around Kamakhya',
         p: [
-          'The Kamakhya practice is centred on the rituals associated with the temple and the family tradition, and it is described in plain language rather than with superlatives. If you are looking for a specific ritual, describe it when you call and you will be told whether it is something he performs, where it would take place, and what it involves. The direct number is +91 9706801250.',
+          `A visit to the Kamakhya Temple Road office is easiest when planned around the temple's daily rhythm. Mornings and late afternoons are usually calmer, while festival days and the June Ambubachi Mela bring heavy crowds and slower movement on Nilachal Hill. Call or WhatsApp ahead with the reason for your visit so a time can be set aside and you do not have to wait near a busy road.`,
+          `If you are travelling from outside Guwahati, allow extra time for city traffic and for the climb up Nilachal Hill if you plan to visit the temple as well. The office is a short distance from the temple area. Bring a note of your main question, any birth details if astrology is involved, and a list of what has already been tried. Clear information makes the first conversation more useful.`,
+          `The consultation itself is a private conversation in a working office, not a shop or a waiting hall full of pressure. You can ask what the tradition can offer, what it cannot, and whether the next step belongs to a ritual, a family discussion or another kind of help. Everything about a suggested remedy, including location, timing and fixed fee, is stated before you decide.`,
         ],
       },
     ],
     faqs: [
       {
-        q: 'Who is Deepak Tantrik?',
-        a: 'Deepak Tantrik has practised for more than 25 years and was initiated at the Kamakhya Temple. He was born into a seven-generation Mayong tantra lineage and works at both Kamakhya and Mayong. Call +91 9706801250.',
+        q: 'Where is the Guwahati office?',
+        a: 'It is on Kamakhya Temple Road, Malakhuwa, Guwahati, Assam, pin 781010, near Kamakhya Temple on Nilachal Hill. Call +91 9706801250 before visiting to arrange a time.',
       },
       {
-        q: 'Where can I meet a tantrik baba in Guwahati in person?',
-        a: 'He practises at the Kamakhya Temple in Malakhuwa, Guwahati (pin 781010) and at his Mayong Ashram in Morigaon (pin 782411). Both are walk-in locations. You can also call or WhatsApp +91 9706801250 to fix a time.',
+        q: 'Is Deepak Tantrik initiated at Kamakhya Temple?',
+        a: 'Yes. He received initiation at Kamakhya Temple and belongs to a family tantra lineage from Mayong that has practised for seven generations.',
       },
       {
-        q: 'What does a tantrik baba in Guwahati charge?',
-        a: 'Fees depend on the remedy required and are explained fully before any work begins. The first consultation is free, and the mayong assam tantrik contact number on this page reaches him directly, with no middleman adding a fee.',
+        q: 'Can I visit during Ambubachi Mela?',
+        a: 'The temple area is extremely busy during the June Mela and access is slower. If you must travel then, call well in advance. At other times an appointment is easier to arrange.',
+      },
+      {
+        q: 'How should I arrange a visit to the Guwahati office?',
+        a: 'Call or WhatsApp +91 9706801250 before travelling. The office is on Kamakhya Temple Road, Malakhuwa, Guwahati 781010, near Kamakhya Temple on Nilachal Hill, and an appointment helps avoid waiting during busy periods.',
       },
     ],
-    testimonial: null,
     related: ['best-tantrik-mayong', 'black-magic-removal-kamakhya', 'love-problem-solution-kamakhya', 'husband-wife-dispute-mayong'],
-
     hi: {
-      title: 'गुवाहाटी में तांत्रिक बाबा दीपक तांत्रिक | कामाख्या मंदिर',
-      desc:
-        'कामाख्या मंदिर में गुवाहाटी के तांत्रिक बाबा। 25+ वर्ष का वैदिक अभ्यास, सात पीढ़ियों की मायोंग वंश। प्रेम, काला जादू, विवाह। +91 9706801250।',
+      title: 'गुवाहाटी में तांत्रिक बाबा | कामाख्या मंदिर परंपरा',
+      desc: 'गुवाहाटी में कामाख्या मंदिर मार्ग कार्यालय पर दीपक तांत्रिक से मिलें। पारंपरिक अभ्यास, साफ जवाब और बिना भय। +91 9706801250 पर संपर्क करें।',
       keywords: [
-        'गुवाहाटी में तांत्रिक बाबा',
-        'गुवाहाटी में तांत्रिक',
-        'गुवाहाटी के प्रमुख तांत्रिक',
+        'गुवाहाटी तांत्रिक बाबा',
         'कामाख्या मंदिर तांत्रिक',
-        'कामाख्या मंदिर तांत्रिक बाबा',
-        'कामाख्या मंदिर के प्रमुख तांत्रिक',
-        'अघोरी तांत्रिक गुवाहाटी',
+        'गुवाहाटी तांत्रिक परामर्श',
+        'नीलाचल परंपरा',
+        'कामाख्या मार्ग कार्यालय',
+        'असम तांत्रिक बाबा',
       ],
-      h1: 'गुवाहाटी और मायोंग में प्रामाणिक तांत्रिक बाबा',
-      sub: 'गुवाहाटी और मायोंग में भरोसेमंद तांत्रिक मार्गदर्शन के लिए परामर्श लें।',
-      h2: 'गुवाहाटी में असली आध्यात्मिक चिकित्सा',
+      h1: 'गुवाहाटी में तांत्रिक बाबा: कामाख्या मंदिर अभ्यास',
+      sub: 'नीलाचल पहाड़ी पर कामाख्या मंदिर के पास कार्यालय, जहां मंदिर परंपरा एक सीधी बातचीत से मिलती है।',
+      h2: 'कामाख्या मंदिर, गुवाहाटी में अभ्यास',
+      hubBlurb: null,
       intro: [
-        'गुवाहाटी जैसे तेज़ रफ़्तार शहर में तनाव, रिश्तों में टूटना और व्यापार में असफलता आम बात है। जब ये समस्याएं आपकी कोशिशों के बावजूद बनी रहती हैं, तो आध्यात्मिक मार्गदर्शन लिया जा सकता है। दीपक तांत्रिक गुवाहाटी और मायोंग दोनों स्थानों पर परामर्श देते हैं।',
-        '25 वर्षों से अधिक के अनुभव में उन्होंने कामाख्या और मायोंग की परंपरा के अनुसार परामर्श दिया है। उनका दृष्टिकोण ज्योतिष और पारिवारिक परंपरा पर आधारित है।',
-        'प्रेम, सुरक्षा या करियर से जुड़ी समस्या में पहले स्थिति का आकलन किया जाता है और फिर बताया जाता है कि उपाय उपयुक्त है या नहीं। परामर्श के लिए संपर्क करें।',
+        `गुवाहाटी में नीलाचल पहाड़ी पर कामाख्या मंदिर है, जो भारत के प्रमुख शक्ति स्थलों में गिना जाता है। मंदिर के आसपास का क्षेत्र धार्मिक और तांत्रिक इतिहास से जुड़ा है, और यह पड़ोस साल भर तीर्थयात्रियों, स्थानीय परिवारों और आगंतुकों से भरा रहता है। दीपक तांत्रिक मलाखुवा में कामाख्या मंदिर मार्ग पर एक कार्यालय से अभ्यास करते हैं और उनका पारिवारिक वंश मायोंग का है।`,
+        `उन्होंने कामाख्या मंदिर में दीक्षा ली है और 25+ वर्षों से अभ्यास कर रहे हैं। लोग गुवाहाटी कार्यालय में रिश्तों की कठिनाई, विवाह में देरी, पारिवारिक टकराव, व्यापार की अनिश्चितता, सुरक्षा अनुष्ठान और ज्योतिष के लिए आते हैं। पहली बातचीत स्थिति समझने के लिए होती है, उपाय बेचने के लिए नहीं।`,
+        `यदि आप केवल परामर्श के लिए गुवाहाटी आ रहे हैं, तो यात्रा से पहले +91 9706801250 पर कॉल या व्हाट्सएप करें। कार्यालय मंदिर से थोड़ी दूरी पर है और पहले से समय तय करने से इंतजार या व्यस्त पर्व के समय परेशानी से बचा जा सकता है। कई लोग परामर्श के साथ मंदिर में दर्शन भी जोड़ते हैं, लेकिन दोनों को अलग रखा जाता है ताकि बातचीत में जल्दबाजी न हो।`,
       ],
       deep: [
         {
-          h2: 'कामाख्या मंदिर के बारे में: शक्ति का स्रोत',
+          h2: 'नीलाचल पहाड़ी में जड़ें',
           p: [
-            'गुवाहाटी के नीलाचल पहाड़ी पर स्थित कामाख्या मंदिर भारत के 51 शक्ति पीठों में से एक है, देवी उपासना के पवित्र स्थलों में से एक। यह शक्ति का प्रमुख स्थान है, और वार्षिक अम्बुबाची मेला लाखों भक्तों को आकर्षित करता है। यहाँ की आध्यात्मिक परंपरा इस क्षेत्र की पहचान है।',
-            'दीपक तांत्रिक की परंपरा मायोंग और कामाख्या दोनों से जुड़ी है। वे दोनों स्थानों पर परामर्श देते हैं। काला जादू, प्रेम या व्यापार से जुड़ी समस्या में पहले स्थिति का आकलन किया जाता है।',
+            `कामाख्या मंदिर गुवाहाटी में ब्रह्मपुत्र नदी के ऊपर नीलाचल पहाड़ी पर है। मंदिर देवी कामाख्या और शक्तिपीठ परंपरा से जुड़ा है, और हर जून अंबुबाची मेले के दौरान यहां विशेष भीड़ रहती है। साधकों के लिए यह स्थान भक्ति और अनुशासन का है, नाटकीय दावों का मंच नहीं।`,
+            `दीपक तांत्रिक का मंदिर से संबंध औपचारिक दीक्षा से है, जबकि उनका पारिवारिक अभ्यास मायोंग से आता है। वे यह दावा नहीं करते कि गुवाहाटी में केवल वही या सबसे शक्तिशाली तांत्रिक हैं। वे एक स्पष्ट वंश, दो बताए हुए पते और सीधा फोन नंबर देते हैं ताकि आगंतुक किसी को भुगतान करने से पहले सोच-समझकर फैसला कर सकें।`,
           ],
         },
         {
-          h2: 'गुवाहाटी के सर्वश्रेष्ठ तांत्रिक को क्यों चुनें?',
+          h2: 'कामाख्या मंदिर मार्ग कार्यालय',
           p: [
-            'गुवाहाटी आध्यात्मिक महत्व का शहर है। लेकिन कई लोग गुवाहाटी के प्रमुख तांत्रिक होने का दावा करते हैं, इसलिए असली चिकित्सक ढूंढना एक चुनौती है। कामाख्या मंदिर में 25+ वर्षों के अभ्यास और मायोंग असम तांत्रिक के रूप में पूर्वजों की जड़ों के कारण दीपक तांत्रिक पूरी तरह अलग हैं। इस वेबसाइट पर दिया मायोंग असम तांत्रिक कांटैक्ट नंबर आपको सीधे उनसे जोड़ता है। कोई सहायक नहीं, कोई देरी नहीं।',
+            `कार्यालय कामाख्या मंदिर मार्ग, मलाखुवा, गुवाहाटी, असम, पिन 781010 में है। यह एक सादा परामर्श स्थान है, दुकान नहीं। आप परिवार, विवाह, काम, सुरक्षा अनुष्ठान या जन्म कुंडली से जुड़ा सवाल लेकर आ सकते हैं। समय चाहिए तो पहले +91 9706801250 पर कॉल करें, क्योंकि दीपक तांत्रिक मोरिगांव के मायोंग आश्रम भी जाते हैं।`,
+            `वे पूछेंगे कि क्या हुआ, कब शुरू हुआ और अब तक क्या आजमाया गया। यदि मामले के लिए डॉक्टर, वकील, काउंसलर या पारिवारिक बातचीत जरूरी है, तो वे साफ कहेंगे। यदि पारंपरिक उपाय उपयुक्त है, तो उसका स्वरूप, स्थान और तय शुल्क काम शुरू होने से पहले बता दिया जाता है। आपकी सहमति के बाद कुछ भी अतिरिक्त नहीं जोड़ा जाता। यदि आप किसी परिवार के सदस्य के साथ आ रहे हैं, तो पहले कार्यालय को बता दें ताकि बैठने की जगह रहे और सब बिना जल्दबाजी बात कर सकें।`,
           ],
         },
         {
-          h2: 'कामाख्या मंदिर तांत्रिक: गुवाहाटी के सुलभ आध्यात्मिक प्राधिकारी',
+          h2: 'कामाख्या के पास यात्रा की योजना',
           p: [
-            'दीपक तांत्रिक 25 वर्षों से अधिक समय से कामाख्या और मायोंग की परंपरा में काम कर रहे हैं। वे कामाख्या मंदिर के पास और मायोंग आश्रम में परामर्श देते हैं। किसी भी समस्या में पहले स्थिति का आकलन किया जाता है और फिर उपाय, स्थान और लागत स्पष्ट बताई जाती है। संपर्क: +91 9706801250।',
+            `कामाख्या मंदिर मार्ग कार्यालय की यात्रा मंदिर की दैनिक लय के अनुसार तय करना आसान होता है। सुबह और देर दोपहर आमतौर पर शांत रहती हैं, जबकि पर्व के दिनों और जून के अंबुबाची मेले में नीलाचल पहाड़ी पर भारी भीड़ और धीमी आवाजाही रहती है। आने का कारण पहले कॉल या व्हाट्सएप पर बता दें ताकि समय तय किया जा सके और आपको व्यस्त सड़क के पास इंतजार न करना पड़े।`,
+            `यदि आप गुवाहाटी के बाहर से आ रहे हैं, तो शहर के यातायात और यदि मंदिर भी देखना है तो नीलाचल पहाड़ी की चढ़ाई के लिए अतिरिक्त समय रखें। कार्यालय मंदिर क्षेत्र से थोड़ी दूरी पर है। मुख्य सवाल, ज्योतिष से जुड़ा हो तो जन्म विवरण, और अब तक क्या आजमाया गया है, इसकी सूची साथ रखें। साफ जानकारी से पहली बातचीत अधिक उपयोगी बनती है।`,
+            `परामर्श एक चलते कार्यालय में निजी बातचीत है, कोई दुकान या दबाव से भरा प्रतीक्षालय नहीं। आप पूछ सकते हैं कि परंपरा क्या दे सकती है, क्या नहीं, और अगला कदम अनुष्ठान है, पारिवारिक बातचीत या किसी अन्य सहारे की जरूरत है। सुझाए गए उपाय का स्थान, समय और तय शुल्क आपके निर्णय से पहले बता दिया जाता है।`,
           ],
         },
       ],
       faqs: [
         {
-          q: 'गुवाहाटी में प्रमुख तांत्रिक बाबा कौन हैं?',
-          a: 'दीपक तांत्रिक के पास 25+ वर्ष का अनुभव है और वे सात पीढ़ियों की मायोंग तंत्र वंश में जन्मे हैं। वे गुवाहाटी और मायोंग दोनों स्थानों पर परामर्श देते हैं। +91 9706801250 पर कॉल करें।',
+          q: 'गुवाहाटी कार्यालय कहां है?',
+          a: 'यह कामाख्या मंदिर मार्ग, मलाखुवा, गुवाहाटी, असम, पिन 781010 में नीलाचल पहाड़ी के कामाख्या मंदिर के पास है। समय तय करने के लिए +91 9706801250 पर कॉल करें।',
         },
         {
-          q: 'क्या मैं गुवाहाटी में तांत्रिक बाबा से व्यक्तिगत रूप से मिल सकता हूं?',
-          a: 'वे गुवाहाटी के मलाखुवा में कामाख्या मंदिर (पिन 781010) और मोरिगांव के मायोंग आश्रम (पिन 782411) में अभ्यास करते हैं। दोनों स्थानों पर सीधे जा सकते हैं। आप +91 9706801250 पर कॉल या व्हाट्सएप करके समय भी तय कर सकते हैं।',
+          q: 'क्या दीपक तांत्रिक को कामाख्या मंदिर से दीक्षा मिली है?',
+          a: 'हां। उन्होंने कामाख्या मंदिर में दीक्षा ली है और वे मायोंग के सात पीढ़ियों के पारिवारिक तंत्र वंश से जुड़े हैं।',
         },
         {
-          q: 'गुवाहाटी में तांत्रिक बाबा की कितनी फीस होती है?',
-          a: 'शुल्क आवश्यक उपाय के अनुसार तय होता है और कार्य शुरू होने से पहले पूरी तरह बता दिया जाता है। पहली बातचीत निःशुल्क है, और यहां दिया मायोंग असम तांत्रिक कांटैक्ट नंबर सीधे उनसे जोड़ता है, बीच में कोई बिचौलिया शुल्क नहीं जोड़ता।',
+          q: 'क्या मैं अंबुबाची मेले के दौरान आ सकता हूं?',
+          a: 'जून के मेले में मंदिर क्षेत्र में बहुत भीड़ रहती है और आना-जाना धीमा होता है। यदि तब ही आना हो तो पहले से कॉल करें। अन्य समय में समय तय करना आसान होता है।',
+        },
+        {
+          q: 'गुवाहाटी कार्यालय में मुलाकात कैसे तय करें?',
+          a: 'यात्रा से पहले +91 9706801250 पर कॉल या व्हाट्सएप करें। कार्यालय कामाख्या मंदिर मार्ग, मलाखुवा, गुवाहाटी 781010 में नीलाचल पहाड़ी के कामाख्या मंदिर के पास है, और समय तय करने से व्यस्त समय में इंतजार से बचा जा सकता है।',
         },
       ],
-      testimonial: null,
+      related: ['best-tantrik-mayong', 'black-magic-removal-kamakhya', 'love-problem-solution-kamakhya', 'husband-wife-dispute-mayong'],
     },
   },
 ];

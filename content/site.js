@@ -1,6 +1,6 @@
 // content/site.js
 // Single source of truth for site-wide constants. Every fact here already
-// appears on the live site - nothing is invented. See "Final VIP SEO.md" Step 1.
+// appears on the live site - nothing is invented.
 
 const SITE = {
   // --- Identity ---
@@ -24,7 +24,7 @@ const SITE = {
   lineage: 'Seven-generation Mayong tantra lineage',
 
   // --- Locations: TWO physical addresses. Both are PostalAddress objects,
-  //     never a single mashed-together string. (v4 Step 8.1) ---
+  //     never a single mashed-together string. ---
   addresses: [
     {
       street: 'Kamakhya Temple Road, Malakhuwa',
@@ -47,26 +47,21 @@ const SITE = {
   ],
   areaServed: ['Guwahati', 'Mayong', 'Morigaon', 'Assam', 'Kamakhya'],
 
-  // --- Reviews. OFF BY DEFAULT. ---------------------------------------
-  // Google requires aggregateRating to reflect reviews that are genuinely
-  // shown to a user, and treats unattributable self-serving review markup as a
-  // structured-data violation. Shipping a number that is not verifiable on the
-  // page is a manual-action risk in a YMYL-adjacent niche, and it is exactly
-  // what several competitors in this SERP are doing.
-  //
-  // TO TURN ON: put the real, current figures here. `source` must be a URL a
-  // visitor can read and that shows the same count, e.g. a Google Business
-  // Profile URL. verify.js fails the build if enabled without one.
+  // Verified external profiles only. Leave empty until a profile is genuinely
+  // under the practitioner's control and can be confirmed by a visitor.
+  sameAs: [],
+
+  // Reviews remain off. No review or rating claim is emitted anywhere.
   reviews: {
     enabled: false,
-    ratingValue: null, // e.g. '4.9'
-    reviewCount: null, // e.g. 214
-    source: null, // e.g. 'https://g.page/yourGBPid'
+    ratingValue: null,
+    reviewCount: null,
+    source: null,
   },
 
-  // --- SEO / entity description, woven with the primary keyword cluster ---
+  // --- Entity description ---
   description:
-    'Deepak Tantrik practises tantra at Kamakhya Temple and in Mayong, Assam. Born into a seven-generation Mayong tantra lineage and initiated at Kamakhya Temple, Guwahati, he offers black magic removal, vashikaran, love problem solutions and husband wife dispute help with 25+ years of experience. Call +91 9706801250.',
+    'Deepak Tantrik is a traditional practitioner from Mayong, Assam, connected with the Kamakhya Temple tradition in Guwahati. Consultation by phone or WhatsApp on +91 9706801250.',
 
   knowsAbout: [
     'Tantra Shastra',
@@ -74,37 +69,31 @@ const SITE = {
     'Mayong Tantra',
     'Vedic Astrology',
     'Vashikaran',
-    'Black Magic Removal',
-    'Nadi Palm Leaf Reading',
+    'Kundli Consultation',
   ],
 
-  // --- Theme (mirrors css/style.css :root) ---
-  theme: '#0b121e',
-  accent: '#ff6600',
+  // --- Warm ivory heritage-editorial palette (mirrors css/style.css :root) ---
+  theme: '#FAF7F2',
+  accent: '#6E2C27',
 
-  // --- Social share image. Must be exactly 1200x630, because every page
-  //     declares og:image:width/height and a mismatch makes social platforms
-  //     crop or letterbox. portrait.jpg is 600x804, the wrong shape entirely.
+  // --- Social share image. Must stay 1200x630. ---
   ogImage: '/images/og-cover.jpg',
   ogWidth: 1200,
   ogHeight: 630,
 
   // --- Font CSS, async-loaded in every page head ---
   fontCss:
-    'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap',
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap',
   fontCssHi:
-    'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap',
+    'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap',
 
-  // --- Canonical URL for a slug. Homepage is "/" (never "/index.html").
-  //     Cloudflare 307s "/x.html" -> "/x", so every canonical uses clean URLs
-  //     and the sitemap submits no URL that redirects. (v4 Step 6) ---
+  // --- Canonical URL for a slug. Homepage is "/" (never "/index.html"). ---
   url: (slug) => (slug === '' ? `${SITE.domain}/` : `${SITE.domain}/${slug}`),
 
   wa: (text) => `https://wa.me/${SITE.telDigits}?text=${encodeURIComponent(text)}`,
 };
 
-// Stable @id anchors. Google builds its entity graph from these cross-references,
-// so they must never change. (v4 Step 8.2)
+// Stable @id anchors. Google builds its entity graph from these cross-references.
 SITE.ids = {
   business: `${SITE.domain}/#business`,
   person: `${SITE.domain}/#deepak-tantrik`,

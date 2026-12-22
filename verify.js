@@ -53,7 +53,7 @@ const noindexFiles = new Set(noindex.map((p) => norm(p.file + '.html')));
 const htmlFiles = [];
 (function walk(dir, base) {
   for (const f of fs.readdirSync(dir)) {
-    if (f === 'node_modules' || f === '.git' || f === '.kilo' || f === 'content') continue;
+    if (f === 'node_modules' || f === '.git' || f === '.kilo' || f === 'content' || f === 'graphify-out') continue;
     const full = path.join(dir, f);
     if (fs.statSync(full).isDirectory()) walk(full, path.join(base, f));
     else if (f.endsWith('.html')) htmlFiles.push(path.join(base, f));
@@ -62,7 +62,7 @@ const htmlFiles = [];
 
 // ---------------------------------------------------------------------------
 section('1. Support files');
-for (const f of ['robots.txt', 'sitemap.xml', 'manifest.json', '_redirects', 'css/style.css', 'js/script.js', '404.html', 'favicon.ico', 'favicon.png', 'favicon-48.png', 'favicon-192.png', 'images/og-cover.jpg']) {
+for (const f of ['robots.txt', 'sitemap.xml', 'manifest.json', '_redirects', 'css/style.css', 'js/script.js', 'functions/[[path]].js', '404.html', 'favicon.ico', 'favicon.png', 'favicon-48.png', 'favicon-192.png', 'images/logo.png', 'images/og-cover.jpg']) {
   if (exists(f)) ok(f);
   else fail('missing ' + f);
 }
@@ -144,7 +144,7 @@ if (noindex.length) ok(noindex.length + ' noindex page(s) correctly absent from 
 }
 
 // ---------------------------------------------------------------------------
-section('4. Every referenced asset exists');
+section('4. Every referenced asset exists; unverified photos are fully retired');
 const assets = new Set();
 for (const f of htmlFiles) {
   const c = read(f);
@@ -154,7 +154,34 @@ for (const f of htmlFiles) {
 for (const a of assets) {
   if (!exists(a.replace(/^\//, ''))) fail('referenced asset missing: ' + a);
 }
-if (!failures) ok(assets.size + ' referenced assets present');
+const RETIRED_IMAGES = ['images/portrait.jpg', 'images/religious.jpg', 'images/hero_bg.jpg', 'images/mandala.png'];
+for (const f of RETIRED_IMAGES) {
+  if (exists(f)) fail('unverified or unused image still on disk: ' + f);
+}
+const RETIRED_RE = /(?:portrait\.jpg|religious\.jpg|hero_bg\.jpg|\bportrait-img\b|\btemple-img\b|\bhero-figure\b)/i;
+for (const f of htmlFiles.concat(['css/style.css', 'manifest.json'])) {
+  const c = read(f);
+  if (RETIRED_RE.test(c)) fail(f + ': retired unverified image or figure reference remains');
+}
+for (const f of htmlFiles) {
+  const c = read(f);
+  if (!c.includes('src="/images/logo.png"')) fail(f + ': missing the clean emblem logo.png');
+}
+for (const p of pages) {
+  const c = read(p.file + '.html');
+  const og = SITE.domain + SITE.ogImage;
+  if (!c.includes(`property="og:image" content="${og}"`) || !c.includes(`name="twitter:image" content="${og}"`)) {
+    fail(p.file + ': social image is not the typographic og-cover.jpg');
+  }
+}
+const cssContract = read('css/style.css');
+if (!/\.hero-emblem-card\s*\{[^}]*background:\s*#F2ECE2/.test(cssContract) ||
+    !/\.hero-emblem-card\s*\{[^}]*border:\s*1px solid #DDD3C3/.test(cssContract) ||
+    !/\.hero-emblem-rule\s*\{[^}]*background:\s*#9A7435/.test(cssContract)) {
+  fail('css/style.css: home emblem card contract missing (warm stone #F2ECE2, #DDD3C3 border, #9A7435 rule)');
+}
+if (!assets.has('/images/logo.png')) fail('images/logo.png is not referenced by any page');
+if (!failures) ok(assets.size + ' referenced assets present; retired photos absent, clean emblem + typographic OG contract intact');
 
 // ---------------------------------------------------------------------------
 section('5. CSS');
@@ -414,10 +441,50 @@ if (!failures) ok('hreflang is reciprocal');
   if (!dangling) ok('all ' + rules + ' redirect rules are 301s to a real page');
 }
 
+// Retired URLs with no replacement must answer 410, not an endless 404 or a
+// misleading redirect. Cloudflare _redirects cannot express 410, so the Pages
+// Function owns this list. Assert every retired clean + .html path is there
+// and that merged categories remain 301s, not 410s.
+{
+  const fn = read('functions/[[path]].js');
+  const setBlock = (fn.match(/const GONE = new Set\(\[([\s\S]*?)\]\);/) || [])[1];
+  if (!setBlock) {
+    fail('functions/[[path]].js: GONE set not found');
+  } else {
+    const entries = [...setBlock.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    const retired = [
+      '/ambubachi-mela-2025-guide', '/hi/ambubachi-mela-2025-guide',
+      '/about-kamakhya-temple-guwahati', '/ambubachi-mela-kamakhya',
+      '/mayong-to-kamakhya-distance', '/hi/mayong-to-kamakhya-distance',
+      '/kamakhya-temple-timings-guide', '/hi/kamakhya-temple-timings-guide',
+      '/how-to-reach-kamakhya-temple', '/hi/how-to-reach-kamakhya-temple',
+      '/mayong-village-travel-guide', '/hi/mayong-village-travel-guide',
+      '/kamakhya-shakti-peetha-significance', '/hi/kamakhya-shakti-peetha-significance',
+      '/black-magic-symptoms-signs', '/hi/black-magic-symptoms-signs',
+      '/vashikaran-myths-vs-reality', '/hi/vashikaran-myths-vs-reality',
+      '/tantrik-consultation-guide', '/hi/tantrik-consultation-guide',
+      '/developer-declaration',
+    ];
+    const wanted = new Set(retired.flatMap((u) => [u, u + '.html']));
+    const got = new Set(entries);
+    let bad = 0;
+    for (const u of wanted) {
+      if (!got.has(u)) { bad++; fail('functions/[[path]].js: missing 410 entry ' + u); }
+    }
+    for (const u of got) {
+      if (!wanted.has(u)) { bad++; fail('functions/[[path]].js: unexpected 410 entry ' + u); }
+    }
+    if (!/export async function onRequest/.test(fn)) fail('functions/[[path]].js: no onRequest export');
+    if (!/status:\s*410/.test(fn)) fail('functions/[[path]].js: response status is not 410');
+    if (!/X-Robots-Tag['"]\s*:\s*['"]noindex/.test(fn)) fail('functions/[[path]].js: missing X-Robots-Tag: noindex');
+    if (!bad) ok('410 handler covers all ' + got.size + ' retired URL forms and passes the rest through');
+  }
+}
+
 // ---------------------------------------------------------------------------
 section('7. Encoding: no BOM, no mojibake, no replacement chars');
 const MOJIBAKE = /[\u00C2\u00C3\u00E2][\u0080-\u00BF]|[\uFFFD]|â€|Ã¢/;
-for (const f of [...htmlFiles, 'css/style.css', 'js/script.js', 'sitemap.xml', 'robots.txt', 'manifest.json']) {
+for (const f of [...htmlFiles, 'css/style.css', 'js/script.js', 'functions/[[path]].js', 'sitemap.xml', 'robots.txt', 'manifest.json']) {
   const buf = fs.readFileSync(path.join(ROOT, f));
   if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) fail(f + ': has a UTF-8 BOM');
   const text = buf.toString('utf8');

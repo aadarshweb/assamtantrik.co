@@ -8,3 +8,13 @@ seo strategy v2 final.md
 
 # .kilo/ is a tool worktree directory, not site source.
 .kilo/
+
+# Internal analysis, tooling and search-console exports.
+graphify-out/
+.opencode/
+perf-dec5/
+assamtantrik.co-Performance-on-Search-*/
+issues/
+seo reference/
+*.zip
+*.csv

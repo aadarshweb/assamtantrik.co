@@ -1,9 +1,5 @@
 // content/ui.js
 // Shared components and the schema emitters.
-//
-// RULE (v4 Step 8): schema is emitted by a FLAG gated on a page property, never
-// hand-placed per page. That makes "duplicate LocalBusiness on one page"
-// structurally impossible rather than something an auditor has to catch.
 
 const SITE = require('./site');
 const SERVICES = require('./services');
@@ -14,17 +10,10 @@ const GUIDES_EXT = require('./guides-extended');
 const CORE = require('./core');
 const LEGAL = require('./legal');
 
-// All service pages, extended set included. The nav, the services hub, the
-// footer link grid, the related-links block and the ItemList schema are all
-// derived from these two arrays - nothing is maintained twice.
 const ALL_SERVICES = [...SERVICES, ...SERVICES_EXT];
 const ALL_GUIDES = [...GUIDES, ...GUIDES_EXT];
 
-// ---------------------------------------------------------------------------
-// Glyphs. HTML entities only, never raw Unicode (v4 Step 14 - the v3 postmortem
-// records a page shipping "a-o" instead of the hamburger glyph because a shell
-// rewrote the bytes). Entities cannot be corrupted by a round-trip.
-// ---------------------------------------------------------------------------
+// HTML entities only, never raw Unicode.
 const GLYPH = {
   menu: '&#9776;',
   star: '&#9733;',
@@ -35,7 +24,6 @@ const GLYPH = {
   emDash: '&mdash;',
 };
 
-// Icon set. Inlined so no extra network request and no icon font.
 const ICONS = {
   heart: '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>',
   shield: '<path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>',
@@ -53,20 +41,72 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// Content strings in the registries intentionally contain <strong> markup.
-// Escape the text, then re-allow the one inline tag we author ourselves.
-const rich = (s) => esc(s).replace(/&lt;(\/?strong|em)&gt;/g, '<$1>');
+const reallow = (s) =>
+  s.replace(/&lt;(\/?strong|\/?em)&gt;/g, '<$1>');
+
+const inlineFormat = (s) =>
+  reallow(esc(String(s)).replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>'));
+
+// Rich visible copy: escape everything, then allow only:
+//   - **bold** markdown
+//   - authored <strong> and <em>
+//   - safe internal/contact/external <a href="..."> anchors
+function rich(s) {
+  const anchors = [];
+  const tokenised = String(s).replace(
+    /<a\s+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
+    (m, href, inner) => {
+      if (!/^(\/(?!\/)|https:\/\/|tel:|mailto:)/i.test(href)) return m;
+      anchors.push(`<a href="${esc(href)}">${inlineFormat(inner)}</a>`);
+      return `\u0000${anchors.length - 1}\u0000`;
+    }
+  );
+  let out = inlineFormat(tokenised);
+  out = out.replace(/\u0000(\d+)\u0000/g, (m, i) => anchors[Number(i)]);
+  return out;
+}
+
+const NAMED_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '-',
+  ndash: '-',
+  rarr: '->',
+  larr: '<-',
+  hellip: '...',
+  copy: '(c)',
+};
+
+const decodeEntities = (s) =>
+  String(s).replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (m, e) => {
+    if (e[0] === '#') {
+      const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+    }
+    const v = NAMED_ENTITIES[e.toLowerCase()];
+    return v === undefined ? m : v;
+  });
+
+// Plain text for JSON-LD and schema fields: no tags, no entities, no markdown.
+function plain(s) {
+  return decodeEntities(
+    String(s)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\*\*/g, '')
+  )
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const stars = (n = 5) => GLYPH.star.repeat(n);
 
 // ---------------------------------------------------------------------------
-// Page index: every generated page, in one place, so nav/footer/sitemap/link
-// counts can all be derived and cross-checked.
-//
-// `noindex` is the single flag that keeps a page out of the sitemap. There is
-// deliberately no second `inSitemap` field: two flags describing one decision
-// is how a page ends up listed in a sitemap it asks not to be indexed from.
-// indexablePages() below is the only place that decision is read.
+// Page index: every generated page, in one place.
 // ---------------------------------------------------------------------------
 function allPages() {
   const list = [];
@@ -89,11 +129,9 @@ function allPages() {
     });
     if (src.hasHi) {
       list.push({
-        kind: src.kind,
+        kind: src.kind || kind,
         slug: 'hi/' + src.slug,
         file: 'hi/' + src.file,
-        // Carried through so a Hindi twin can never be indexable while its
-        // English original is not.
         noindex: src.noindex === true,
         title: src.hi.title,
         desc: src.hi.desc,
@@ -118,43 +156,31 @@ function allPages() {
   ALL_SERVICES.forEach((s) => push(s, 'default'));
   LOCATIONS.forEach((l) => push(l, 'default'));
   ALL_GUIDES.forEach((g) => push(g, 'article'));
-  // The four governance documents. Built, linked and crawlable, but noindex and
-  // absent from sitemap.xml - see the header of content/legal.js for why.
   LEGAL.forEach((p) => push(p, 'legal'));
 
   return list;
 }
 
-// The only definition of "may appear in the sitemap". build.js sitemap() and
-// verify.js section 3 both read this, so a noindex page cannot leak in through
-// a second code path.
 const indexablePages = () => allPages().filter((p) => !p.noindex);
 const noindexPages = () => allPages().filter((p) => p.noindex);
 
-
-// Given a page slug, find its source object (for body rendering). The Hindi
-// twin resolves to the same source object; the locale is carried by the slug,
-// not by the source, so English and Hindi can never drift apart.
 function sourceFor(slug) {
-  const plain = slug.replace(/^hi\//, '');
-  if (plain === CORE.home.slug) return { kind: 'home', src: CORE.home };
-  if (plain === CORE.about.slug) return { kind: 'about', src: CORE.about };
-  if (plain === CORE.servicesPage.slug) return { kind: 'services', src: CORE.servicesPage };
-  if (plain === CORE.contact.slug) return { kind: 'contact', src: CORE.contact };
-  if (plain === CORE.verify.slug) return { kind: 'verify', src: CORE.verify };
-  for (const s of ALL_SERVICES) if (s.slug === plain) return { kind: 'service', src: s };
-  for (const l of LOCATIONS) if (l.slug === plain) return { kind: 'location', src: l };
-  for (const g of ALL_GUIDES) if (g.slug === plain) return { kind: 'article', src: g };
-  for (const l of LEGAL) if (l.slug === plain) return { kind: 'legal', src: l };
+  const plainSlug = slug.replace(/^hi\//, '');
+  if (plainSlug === CORE.home.slug) return { kind: 'home', src: CORE.home };
+  if (plainSlug === CORE.about.slug) return { kind: 'about', src: CORE.about };
+  if (plainSlug === CORE.servicesPage.slug) return { kind: 'services', src: CORE.servicesPage };
+  if (plainSlug === CORE.contact.slug) return { kind: 'contact', src: CORE.contact };
+  if (plainSlug === CORE.verify.slug) return { kind: 'verify', src: CORE.verify };
+  for (const s of ALL_SERVICES) if (s.slug === plainSlug) return { kind: 'service', src: s };
+  for (const l of LOCATIONS) if (l.slug === plainSlug) return { kind: 'location', src: l };
+  for (const g of ALL_GUIDES) if (g.slug === plainSlug) return { kind: 'article', src: g };
+  for (const l of LEGAL) if (l.slug === plainSlug) return { kind: 'legal', src: l };
   return null;
 }
 
 const isHi = (slug) => slug.startsWith('hi/');
-// Localised path used inside body copy (links, hrefs) on a Hindi page.
 const L = (enPath) => (enPath === '/' ? '/hi/' : '/hi' + enPath);
 
-// The twin page in the other language, or null when there is no translation.
-// Never returns a URL that would 404 - that is the v3 hreflang bug.
 function twinOf(slug) {
   if (isHi(slug)) {
     const en = slug.slice(3);
@@ -166,10 +192,28 @@ function twinOf(slug) {
 }
 
 // ---------------------------------------------------------------------------
-// SCHEMA EMITTERS. One @type per call, gated by a page flag.
+// SCHEMA EMITTERS. One @type per call, scoped to the pages that need it.
 // ---------------------------------------------------------------------------
+function cleanValue(v) {
+  if (Array.isArray(v)) return v.map(cleanValue);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const k of Object.keys(v)) out[k] = cleanValue(v[k]);
+    return out;
+  }
+  if (typeof v === 'string') return plain(v);
+  return v;
+}
+
 const ld = (obj) =>
-  '<script type="application/ld+json">\n' + JSON.stringify(obj, null, 2) + '\n</script>';
+  '<script type="application/ld+json">\n' +
+  JSON.stringify(cleanValue(obj), null, 2) +
+  '\n</script>';
+
+const LOCAL_BUSINESS_SLUGS = new Set(['', 'hi/', 'about', 'hi/about', 'contact', 'hi/contact']);
+const PERSON_SLUGS = new Set(['', 'hi/', 'about', 'hi/about']);
+const FAQ_SCHEMA_SLUGS = new Set(['about', 'hi/about', 'services', 'hi/services', 'verify', 'hi/verify']);
+const ARTICLE_SLUGS = new Set(['history-of-mayong-black-magic-assam', 'real-tantrik-astrologer-assam']);
 
 function schemaLocalBusiness() {
   return ld({
@@ -181,8 +225,9 @@ function schemaLocalBusiness() {
     telephone: SITE.phone,
     email: SITE.email,
     url: SITE.url(''),
-    image: SITE.domain + '/images/logo.png',
+    image: SITE.domain + '/images/og-cover.jpg',
     logo: SITE.domain + '/images/logo.png',
+    ...(SITE.sameAs && SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
     address: SITE.addresses.map((a) => ({
       '@type': 'PostalAddress',
       streetAddress: a.street,
@@ -191,22 +236,6 @@ function schemaLocalBusiness() {
       postalCode: a.postal,
       addressCountry: a.country,
     })),
-    areaServed: SITE.areaServed.map((a) => ({ '@type': 'Place', name: a })),
-    // aggregateRating is emitted ONLY when real, citable review data is
-    // configured in site.js. Shipping a number nobody can verify is a
-    // structured-data violation, and it is what several competitors here do.
-    ...(SITE.reviews.enabled && SITE.reviews.ratingValue && SITE.reviews.reviewCount
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: SITE.reviews.ratingValue,
-            reviewCount: String(SITE.reviews.reviewCount),
-            bestRating: '5',
-            worstRating: '1',
-            ...(SITE.reviews.source ? { url: SITE.reviews.source } : {}),
-          },
-        }
-      : {}),
   });
 }
 
@@ -231,8 +260,9 @@ function schemaPerson() {
     name: SITE.name,
     jobTitle: SITE.jobTitle,
     description:
-      'Deepak Tantrik practises tantra at Kamakhya Temple and in Mayong, Assam. Born into a seven-generation Mayong tantra lineage and formally initiated at Kamakhya Temple, Guwahati, he has 25+ years of experience in black magic removal, vashikaran, love problem solutions and husband wife dispute work.',
+      'Deepak Tantrik is a traditional practitioner from Mayong, Assam, connected with the Kamakhya Temple tradition in Guwahati. He works from Mayong Ashram and the Kamakhya Temple Road office.',
     url: SITE.url('about'),
+    image: SITE.domain + '/images/og-cover.jpg',
     telephone: SITE.phone,
     knowsAbout: SITE.knowsAbout,
     worksFor: { '@id': SITE.ids.business },
@@ -246,12 +276,16 @@ function schemaPerson() {
 }
 
 function schemaBreadcrumb(slug) {
-  const s = sourceFor(slug).src;
-  const body = s.hi && isHi(slug) ? s.hi : s;
-  const label = body.h1.replace(/&amp;/g, '&');
-  const trail = [{ name: 'Home', item: SITE.url('') }];
-  if (slug !== '') {
-    trail.push({ name: label, item: SITE.url(slug) });
+  const found = sourceFor(slug);
+  if (!found) return '';
+  const s = found.src;
+  const hi = isHi(slug);
+  const body = hi && s.hi ? s.hi : s;
+  const homeName = hi ? 'मुख्य पृष्ठ' : 'Home';
+  const homeItem = hi ? SITE.url('hi/') : SITE.url('');
+  const trail = [{ name: homeName, item: homeItem }];
+  if (slug !== '' && slug !== 'hi/') {
+    trail.push({ name: body.h1, item: SITE.url(slug) });
   }
   return ld({
     '@context': 'https://schema.org',
@@ -271,8 +305,8 @@ function schemaFaqPage(faqs) {
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
-      name: esc(f.q),
-      acceptedAnswer: { '@type': 'Answer', text: esc(f.a).replace(/&amp;(strong|em);/g, '') },
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   });
 }
@@ -283,13 +317,10 @@ function schemaArticle(slug) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     '@id': SITE.url(slug) + '#article',
-    headline: s.h1.replace(/&amp;/g, '&'),
+    headline: s.h1,
     description: s.desc,
     author: { '@id': SITE.ids.person },
-    publisher: {
-      '@id': SITE.ids.business,
-      logo: { '@type': 'ImageObject', url: SITE.domain + '/images/logo.png' },
-    },
+    publisher: { '@id': SITE.ids.business },
     datePublished: s.datePublished,
     dateModified: s.dateModified,
     inLanguage: 'en',
@@ -311,7 +342,7 @@ function schemaItemList(slug) {
     return {
       '@type': 'ListItem',
       position: i + 1,
-      name: name.replace(/&amp;/g, '&'),
+      name,
       url: SITE.url(path),
     };
   });
@@ -319,81 +350,67 @@ function schemaItemList(slug) {
   return ld({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: body.h1.replace(/&amp;/g, '&'),
+    name: body.h1,
     itemListElement: items,
   });
 }
 
-// Service + OfferCatalog. Google uses this to understand what is actually being
-// sold, and it is the structured-data equivalent of the services hub in words.
-function schemaServiceCatalog() {
+// OfferCatalog is emitted only on the services hub and individual service pages.
+function schemaServiceCatalog(slug) {
+  const hi = isHi(slug);
+  const catalogPath = hi ? 'hi/services' : 'services';
   return ld({
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    '@id': SITE.domain + '/services#catalog',
-    name: SITE.name + ' services',
-    itemListElement: ALL_SERVICES.map((s, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Service',
-        name: s.h1.replace(/&amp;/g, '&'),
-        serviceType: s.keywords[0],
-        description: s.desc,
-        url: SITE.url(s.slug),
-        provider: { '@id': SITE.ids.business },
-        areaServed: SITE.areaServed.map((a) => ({ '@type': 'Place', name: a })),
-        availableChannel: {
-          '@type': 'ServiceChannel',
-          serviceUrl: SITE.url('contact'),
-          servicePhone: SITE.phone,
+    '@id': SITE.domain + '/' + catalogPath + '#catalog',
+    name: SITE.name + (hi ? ' सेवाएं' : ' services'),
+    itemListElement: ALL_SERVICES.map((s, i) => {
+      const body = hi && s.hi ? s.hi : s;
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Service',
+          name: body.h1,
+          serviceType: (hi && s.hi ? s.hi.keywords : s.keywords)[0],
+          description: body.desc,
+          url: SITE.url(hi ? 'hi/' + s.slug : s.slug),
+          provider: { '@id': SITE.ids.business },
+          availableChannel: {
+            '@type': 'ServiceChannel',
+            serviceUrl: SITE.url(hi ? 'hi/contact' : 'contact'),
+            servicePhone: SITE.phone,
+          },
         },
-      },
-    })),
+      };
+    }),
   });
 }
 
-// Place for each of the two real locations. Google reads these for local
-// results, which is where the clicks in this niche actually are.
-function schemaPlaces() {
-  return SITE.addresses
-    .map((a, i) =>
-      ld({
-        '@context': 'https://schema.org',
-        '@type': 'Place',
-        '@id': SITE.domain + '/#location-' + (i + 1),
-        name: a.label,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: a.street,
-          addressLocality: a.locality,
-          addressRegion: a.region,
-          postalCode: a.postal,
-          addressCountry: a.country,
-        },
-      })
-    )
-    .join('\n');
-}
-
-// One call, one flag set. This is the whole point of the v4 architecture.
 function schemaFor(slug, kind) {
-  const s = sourceFor(slug).src;
+  if (kind === 'legal') return '';
+  const found = sourceFor(slug);
+  if (!found) return '';
+  const s = found.src;
   const body = s.hi && isHi(slug) ? s.hi : s;
-  const blocks = [schemaLocalBusiness()];
+  const blocks = [];
+
+  if (LOCAL_BUSINESS_SLUGS.has(slug)) blocks.push(schemaLocalBusiness());
   if (kind === 'home') blocks.push(schemaWebSite());
-  if (kind === 'home' || kind === 'about' || kind === 'article') blocks.push(schemaPerson());
-  if (slug !== '') blocks.push(schemaBreadcrumb(slug));
-  if (body.faqs && body.faqs.length) blocks.push(schemaFaqPage(body.faqs));
-  if (kind === 'article' && !isHi(slug)) blocks.push(schemaArticle(slug));
-  // The service catalogue and both places go on every page: they describe the
-  // business, not the page, and a business described once on every page is
-  // more robustly understood than one described on a single hub.
-  blocks.push(schemaServiceCatalog());
-  blocks.push(schemaPlaces());
+  if (PERSON_SLUGS.has(slug)) blocks.push(schemaPerson());
+  blocks.push(schemaBreadcrumb(slug));
+
+  if (FAQ_SCHEMA_SLUGS.has(slug) && body.faqs && body.faqs.length) {
+    blocks.push(schemaFaqPage(body.faqs));
+  }
+  if (ARTICLE_SLUGS.has(slug)) blocks.push(schemaArticle(slug));
+  if (kind === 'service' || slug === 'services' || slug === 'hi/services') {
+    blocks.push(schemaServiceCatalog(slug));
+  }
   const il = schemaItemList(slug);
   if (il) blocks.push(il);
-  return blocks.join('\n');
+
+  return blocks.filter(Boolean).join('\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -408,24 +425,11 @@ const NAV = [
 
 function header(slug) {
   const hi = isHi(slug);
-  const plain = hi ? slug.slice(3) : slug;
+  const plainSlug = hi ? slug.slice(3) : slug;
   const home = hi ? '/hi/' : '/';
-  // NOTE: nav slugs are stored WITHOUT a leading slash, so the prefix must
-  // carry one. '/hi' + 'about' produced '/hiabout', which 404s.
-  const link = (n) => (hi ? '/hi/' + n.slug : n.slug ? n.slug : '/');
-
+  const link = (n) =>
+    hi ? (n.slug ? '/hi/' + n.slug : '/hi/') : n.slug ? '/' + n.slug : '/';
   const twin = twinOf(slug);
-
-  // The language switcher is only offered when the other language ACTUALLY
-  // EXISTS. This used to be built unconditionally as '/hi/' + slug, so every
-  // English page without a Hindi translation shipped a link to a 404 - the
-  // five long-form guides, and the four governance documents. That is the same
-  // v3 hreflang bug in a different place, and it survived the audit because
-  // this href is an absolute URL and audit section 8 only matches root-relative
-  // ones. verify.js section 6 now checks it.
-  //
-  // twinOf() is the single guard, so the visible link and the rel=alternate in
-  // the head can no longer disagree about whether a translation exists.
   const langLinks = hi
     ? twin
       ? `<a class="lang-link" href="${twin}" hreflang="en" lang="en">English</a>`
@@ -433,8 +437,6 @@ function header(slug) {
     : twin
     ? `<a class="lang-link" href="${twin}" hreflang="hi" lang="hi">हिन्दी</a>`
     : '';
-  // With no twin there is nothing to switch to, so the nav is dropped rather
-  // than left empty - an empty labelled landmark is worse than no landmark.
   const langNav = langLinks
     ? `
         <nav class="lang-switch" aria-label="Language">
@@ -446,7 +448,7 @@ function header(slug) {
     <div class="container header-container">
       <div class="header-left">
         <a href="${home}" class="logo-wrapper">
-          <img src="/images/logo.png" width="200" height="200" alt="${esc(SITE.name)} - Best Tantrik in Kamakhya Temple and Mayong, Assam" fetchpriority="high" decoding="async">
+          <img src="/images/logo.png" width="200" height="200" alt="Deepak Tantrik emblem" decoding="async">
           <span class="brand-name">${esc(hi ? 'दीपक तांत्रिक' : SITE.name)}</span>
         </a>${langNav}
       </div>
@@ -454,7 +456,7 @@ function header(slug) {
       <nav class="nav-links" aria-label="Main">
         ${NAV.map(
           (n) =>
-            `<a href="${link(n)}"${n.slug === plain ? ' aria-current="page"' : ''}>${hi ? n.labelHi : n.label}</a>`
+            `<a href="${link(n)}"${n.slug === plainSlug || (plainSlug === '' && n.slug === '') ? ' aria-current="page"' : ''}>${hi ? n.labelHi : n.label}</a>`
         ).join('\n        ')}
       </nav>
 
@@ -463,10 +465,6 @@ function header(slug) {
   </header>`;
 }
 
-// Localised path to ANOTHER page. Falls back to the English URL when the target
-// has no Hindi translation, so a Hindi page never links to a URL that 404s.
-// The three guides are untranslated, so from /hi/ they correctly point at the
-// English article with a Hindi anchor.
 function localizedPath(slug, hi) {
   if (!hi) return slug === '' ? '/' : '/' + slug;
   const s = sourceFor(slug);
@@ -474,51 +472,34 @@ function localizedPath(slug, hi) {
   return slug === '' ? '/' : '/' + slug;
 }
 
-// Anchor text for a target page, in the requested locale. A page with no
-// translation of its own still gets a Hindi anchor string, so a Hindi page can
-// link to the English guide without falling back to English anchor text.
 function anchorFor(src, hi) {
   if (hi) return src.hi ? src.hi.h1 : src.hiAnchor || null;
   return src.h1;
 }
-// The footer link grid is DERIVED from the registries, never hand-maintained.
-function linkIndex(slug) {
-  const hi = isHi(slug);
-  const all = LINK_INDEX_SOURCES();
-  return all
-    .map((src) => {
-      const text = anchorFor(src, hi);
-      if (!text) return '';
-      return `<a href="${localizedPath(src.slug, hi)}">${rich(text)}</a>`;
-    })
-    .filter(Boolean)
-    .join('\n        ');
-}
-const LINK_INDEX_SOURCES = () => [
-  ...ALL_SERVICES,
-  ...LOCATIONS,
-  ...ALL_GUIDES,
-  CORE.about,
-  CORE.servicesPage,
-  CORE.contact,
-  CORE.verify,
+
+const CORE_FOOTER_LINKS = [
+  { slug: '', en: 'Home', hi: 'मुख्य पृष्ठ' },
+  { slug: 'about', en: 'About', hi: 'हमारे बारे में' },
+  { slug: 'services', en: 'Services', hi: 'सेवाएं' },
+  { slug: 'contact', en: 'Contact', hi: 'संपर्क करें' },
+  { slug: 'verify', en: 'Verify identity', hi: 'पहचान की जांच' },
+  { slug: 'history-of-mayong-black-magic-assam', en: 'Mayong tradition', hi: null },
+  { slug: 'real-tantrik-astrologer-assam', en: 'Finding a real practitioner', hi: null },
 ];
 
-// The governance documents, in the footer strip rather than in the Quick Links
-// column. That column mirrors the header nav deliberately and stays four items
-// long; a legal list is a different kind of list and belongs somewhere else.
-//
-// DERIVED from the legal registry, so a fifth document is a registry entry and
-// nothing else. ENGLISH ONLY, and that is a decision rather than an omission:
-// none of these documents has a Hindi translation, so hasHi is false, no hi
-// hreflang is emitted and /hi/privacy-policy does not exist. A Hindi-speaking
-// visitor is better served by a page that does not pretend to be in their
-// language. verify.js section 13 asserts this scope instead of trusting it.
+const SERVICE_FOOTER_LABELS = {
+  'black-magic-removal-kamakhya': { en: 'Black magic assessment', hi: 'काला जादू आकलन' },
+  'love-problem-solution-kamakhya': { en: 'Love problem guidance', hi: 'प्रेम समस्या मार्गदर्शन' },
+  'husband-wife-dispute-mayong': { en: 'Husband-wife dispute', hi: 'पति-पत्नी विवाद' },
+  'vashikaran-specialist-mayong': { en: 'Vashikaran guidance', hi: 'वशीकरण मार्गदर्शन' },
+  'kundli-consultation': { en: 'Kundli consultation', hi: 'कुंडली परामर्श' },
+};
+
 function legalLinks(hi) {
   if (hi) return '';
   return `
         <nav aria-label="Legal and site notices">
-          <h3 class="footer-legal-title">Legal and Site Notices</h3>
+          <h3 class="footer-legal-title">Legal</h3>
           <ul class="footer-legal">
             ${LEGAL.map((p) => `<li><a href="/${p.slug}">${esc(p.navLabel)}</a></li>`).join('\n            ')}
           </ul>
@@ -527,63 +508,53 @@ function legalLinks(hi) {
 
 function footer(slug) {
   const hi = isHi(slug);
-  const home = hi ? '/hi/' : '/';
-  const link = (p) => (hi ? '/hi' + p : p);
   const addrs = hi ? SITE.addresses.map((a) => a.labelHi) : SITE.addresses.map((a) => a.label);
 
   return `<footer>
     <div class="container">
-      <div class="section-header">
-        <h2>${hi ? 'अधिक आध्यात्मिक मार्गदर्शन खोजें' : 'Explore More Spiritual Guidance'}</h2>
-      </div>
-
-      <nav class="seo-links-grid" aria-label="All services and guides">
-        ${linkIndex(slug)}
-      </nav>
-
-      <div class="map-wrapper">
-        <iframe title="Kamakhya Temple, Guwahati, location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14321.464731872393!2d91.69671971708892!3d26.16450626027581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5ad8fdb30e79%3A0xc4eb786fec74bd18!2sKamakhya%20Temple!5e0!3m2!1sen!2sin!4v1711200000000!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-
-      <div class="footer-main">
-        <div class="footer-col">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--brand">
           <div class="footer-brand">
-            <img src="/images/logo.png" width="200" height="200" alt="${esc(SITE.name)} logo - Tantrik Baba in Guwahati and Mayong" loading="lazy" decoding="async">
+            <img src="/images/logo.png" width="200" height="200" alt="Deepak Tantrik emblem" loading="lazy" decoding="async">
             <span class="brand-name">${esc(hi ? 'दीपक तांत्रिक' : SITE.name)}</span>
           </div>
-          <p>${rich(
+          <p class="footer-blurb">${rich(
             hi
-              ? 'दीपक तांत्रिक का जन्म मायोंग, असम में सात पीढ़ियों के तंत्र परिवार में हुआ और उन्हें कामाख्या मंदिर, गुवाहाटी में दीक्षा मिली। परामर्श गुवाहाटी और मायोंग दोनों स्थानों पर उपलब्ध है।'
-              : 'Deepak Tantrik was born in Mayong, Assam, into a family that has practised tantra for seven generations, and was initiated at Kamakhya Temple in Guwahati. Consultations are available at both locations.'
+              ? 'मायोंग, असम की सात पीढ़ियों की तंत्र परंपरा और कामाख्या मंदिर, गुवाहाटी से जुड़ा पारिवारिक अभ्यास। परामर्श गुवाहाटी और मायोंग दोनों स्थानों पर उपलब्ध है।'
+              : 'A family tantra practice rooted in Mayong, Assam, and connected with the Kamakhya Temple tradition in Guwahati. Consultations are available at both locations.'
           )}</p>
-        </div>
-
-        <div class="footer-col">
-          <h3>${hi ? 'त्वरित लिंक' : 'Quick Links'}</h3>
-          <ul class="footer-links">
-            ${NAV.map((n) => `<li><a href="${link(n.slug ? '/' + n.slug : '/')}">${hi ? n.labelHi : n.label}</a></li>`).join('\n            ')}
+          <ul class="contact-list">
+            <li><i class="ci" aria-hidden="true">${GLYPH.pin}</i><div><strong>${hi ? 'कामाख्या कार्यालय' : 'Kamakhya office'}</strong>
+              <span>${esc(SITE.addresses[0].street)}, ${esc(SITE.addresses[0].locality)} ${esc(SITE.addresses[0].postal)}</span>
+            </div></li>
+            <li><i class="ci" aria-hidden="true">${GLYPH.pin}</i><div><strong>${hi ? 'मायोंग आश्रम' : 'Mayong Ashram'}</strong>
+              <span>${esc(SITE.addresses[1].street)}, ${esc(addrs[1])} ${esc(SITE.addresses[1].postal)}</span>
+            </div></li>
+            <li><i class="ci" aria-hidden="true">${GLYPH.phone}</i><div><strong>${hi ? 'फोन और व्हाट्सएप' : 'Phone and WhatsApp'}</strong>
+              <a href="${SITE.phoneHref}">${esc(SITE.phone)}</a>
+            </div></li>
+            <li><i class="ci" aria-hidden="true">${GLYPH.mail}</i><div><strong>${hi ? 'ईमेल' : 'Email'}</strong>
+              <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
+            </div></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>${hi ? 'संपर्क करें' : 'Contact Us'}</h3>
-          <ul class="contact-list">
-            <li><i class="ci" aria-hidden="true">${GLYPH.pin}</i><div><strong>${hi ? 'मुख्य कार्यालय और आश्रम' : 'Head Office &amp; Ashram'}</strong>
-                <span>${esc(addrs[0])} ${GLYPH.emDash} ${esc(SITE.addresses[0].postal)}</span>
-              </div>
-            </li>
-            <li><i class="ci" aria-hidden="true">${GLYPH.pin}</i><div><strong>${hi ? 'मायोंग आश्रम' : 'Mayong Ashram'}</strong>
-                <span>${esc(addrs[1])} ${GLYPH.emDash} ${esc(SITE.addresses[1].postal)}</span>
-              </div>
-            </li>
-            <li><i class="ci" aria-hidden="true">${GLYPH.phone}</i><div><strong>${hi ? 'फोन' : 'Phone'}</strong>
-                <a href="${SITE.phoneHref}">${esc(SITE.phone)}</a>
-              </div>
-            </li>
-            <li><i class="ci" aria-hidden="true">${GLYPH.mail}</i><div><strong>${hi ? 'ईमेल' : 'Email'}</strong>
-                <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
-              </div>
-            </li>
+          <h3>${hi ? 'मुख्य पृष्ठ' : 'Core Pages'}</h3>
+          <ul class="footer-links">
+            ${CORE_FOOTER_LINKS.filter((l) => !hi || l.hi)
+              .map((l) => `<li><a href="${localizedPath(l.slug, hi)}">${esc(hi ? l.hi : l.en)}</a></li>`)
+              .join('\n            ')}
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>${hi ? 'सेवाएं' : 'Services'}</h3>
+          <ul class="footer-links">
+            ${ALL_SERVICES.map((s) => {
+              const label = SERVICE_FOOTER_LABELS[s.slug] || { en: s.h1, hi: s.hi ? s.hi.h1 : s.h1 };
+              return `<li><a href="${localizedPath(s.slug, hi)}">${esc(hi ? label.hi : label.en)}</a></li>`;
+            }).join('\n            ')}
           </ul>
         </div>
       </div>
@@ -596,23 +567,17 @@ function footer(slug) {
   </footer>
 
   <div class="floating-buttons">
-    <a href="${SITE.phoneHref}" class="float-btn float-call" aria-label="${hi ? 'अभी कॉल करें' : 'Call now'}">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
-    </a>
-    <a href="${SITE.wa('Hello Deepak Tantrik Ji, I need help')}" target="_blank" rel="noopener" class="float-btn float-wa" aria-label="${hi ? 'व्हाट्सएप पर चैट करें' : 'Chat on WhatsApp'}">
+    <a href="${SITE.wa(hi ? 'नमस्ते दीपक तांत्रिक जी, मुझे मार्गदर्शन चाहिए' : 'Hello Deepak Tantrik Ji, I would like some guidance')}" target="_blank" rel="noopener" class="float-btn float-wa" aria-label="${hi ? 'व्हाट्सएप पर संपर्क करें' : 'Contact on WhatsApp'}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.373-.043c.098-.115.427-.497.543-.668.115-.173.231-.144.391-.087.159.058 1.012.477 1.185.564.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
     </a>
   </div>
 
-  <!-- Sticky bottom bar. Phones convert on the tap, and on a handset the
-       floating buttons sit in the far corner where a thumb does not reach
-       easily. This keeps call and WhatsApp under the thumb on every page. -->
   <nav class="mobile-cta-bar" aria-label="${hi ? 'त्वरित संपर्क' : 'Quick contact'}">
     <a href="${SITE.phoneHref}" class="mcta mcta--call">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
       <span>${hi ? 'कॉल करें' : 'Call'}</span>
     </a>
-    <a href="${SITE.wa('Hello Deepak Tantrik Ji, I need help')}" target="_blank" rel="noopener" class="mcta mcta--wa">
+    <a href="${SITE.wa(hi ? 'नमस्ते दीपक तांत्रिक जी, मुझे मार्गदर्शन चाहिए' : 'Hello Deepak Tantrik Ji, I would like some guidance')}" target="_blank" rel="noopener" class="mcta mcta--wa">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.373-.043c.098-.115.427-.497.543-.668.115-.173.231-.144.391-.087.159.058 1.012.477 1.185.564.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
       <span>WhatsApp</span>
     </a>
@@ -633,6 +598,7 @@ module.exports = {
   ICONS,
   esc,
   rich,
+  plain,
   stars,
   allPages,
   indexablePages,
@@ -655,6 +621,6 @@ module.exports = {
   guides: GUIDES,
   guidesExtended: GUIDES_EXT,
   legal: LEGAL,
-  linkIndexSources: LINK_INDEX_SOURCES,
+  linkIndexSources: () => [...ALL_SERVICES, ...LOCATIONS, ...ALL_GUIDES, CORE.about, CORE.servicesPage, CORE.contact, CORE.verify],
   core: CORE,
 };
